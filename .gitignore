@@ -10,3 +10,5 @@ checkpoints/*
 runs/
 data/*
 !data/README.md
+!data/sandbar_splits/
+!data/sandbar_splits/*.txt
