@@ -184,3 +184,74 @@ data/recipe the 0.28M FUSION architecture does not beat NORES or P14.
 Caveat: FUSION has 6.7x fewer parameters (0.28M vs 1.90M) and is trained from
 scratch; this is a same-recipe capacity/transfer control, not a full-capacity
 test of the FUSION architecture.
+
+## Same-capacity external control: Semi-UIR (CVPR 2023, 1.675M, official weights)
+
+Semi-UIR (Huang et al., CVPR 2023) is the closest-capacity public UIE method
+with released weights: `AIMnet` **1,675,299 params** (0.88x P14), official
+`pretrained/model.pth` (epoch 200, sha256
+`4ccf77a11685a972964bc12445b12b976537251a05f51b9ad5f800fd680b871b`, repo commit
+`14eb75d`). Evaluated zero-shot on the same 1,352 test pairs with the same
+harness (`scripts/eval_semi_uir.py`): official inference `AIMnet(x, la)` with
+the classical multi-scale-Gaussian illumination map from
+`estimate_illumination.py` (no extra weights), one forward pass, output clamped
+to [0,1]. The repo's only heavy dependency, `mmcv.ops.modulated_deform_conv2d`
+(groups=1, deform_groups=1, 3x3), is shimmed with
+`torchvision.ops.deform_conv2d`; the original attention OOMs a 16GB V100 on the
+1800x1350 UIEB images, so the K axis of `NonLocalSparseAttention` is looped in
+slices (unit-tested bit-exact against the original module: max abs diff 0.0).
+No training or fine-tuning of any kind.
+
+| Metric | Semi-UIR (1.675M) | NORES base | P14 final | Semi-UIR - P14 [95% CI] |
+| --- | ---: | ---: | ---: | ---: |
+| PSNR | 19.1440 | 24.1371 | **24.3299** | -5.186 [-5.359, -5.009] |
+| SSIM | 0.78257 | 0.87191 | **0.87335** | -0.0908 [-0.0946, -0.0870] |
+| LPIPS | 0.29583 | 0.20756 | **0.20615** | +0.0897 [+0.0860, +0.0934] |
+| Edge-PSNR | 18.5938 | 22.7832 | **22.9273** | -4.334 [-4.490, -4.173] |
+| GradSim | 0.98205 | 0.98431 | **0.98438** | -0.00233 [-0.00275, -0.00198] |
+| UIQM | **0.53402** | 0.41268 | 0.41510 | +0.1189 [+0.1161, +0.1217] |
+| UCIQE | **0.35332** | 0.32305 | 0.32437 | +0.0290 [+0.0267, +0.0312] |
+
+Group PSNR (Semi-UIR vs P14, paired stratified bootstrap 20k):
+
+| Group | n | Semi-UIR | P14 | Delta [95% CI] |
+| --- | ---: | ---: | ---: | ---: |
+| coral | 74 | 25.714 | 37.530 | **-11.816** [-12.006, -11.621] |
+| UIEB | 89 | **24.597** | 21.118 | **+3.479** [+2.701, +4.327] |
+| EUVP | 1189 | 18.327 | 23.749 | **-5.422** [-5.611, -5.237] |
+
+EUVP sub-splits (PSNR): `dark` 17.880, `in` 18.784, `sc` 18.629, `test`
+18.575 (n=552/369/217/51). Semi-UIR group SSIM: 0.93594 / 0.91705 / 0.76296;
+group UIQM: 0.53689 / 0.32147 / 0.54976; group UCIQE: 0.34717 / 0.35699 /
+0.35342. Per-image arrays: `results/semiuir_full.npz`; paired contrasts:
+`results/semiuir_full_compare.json`.
+
+Reading:
+
+- **Harness validation and leakage check (UIEB).** Semi-UIR scores 24.5966 on
+  our 89 UIEB test pairs, reproducing the paper's reported testR (UIEB 90
+  pairs) PSNR 24.59. That independently validates both the official checkpoint
+  and our evaluation harness, and argues against UIEB-test leakage in training
+  (paper Sec. 4.2: 1,600 labeled pairs = UIEB + synthetic in 1:1 ratio; 1,600
+  unlabeled from EUVP unpaired). Training pair lists are not released, so a
+  name-level overlap audit is not possible; EUVP/coral scores show no
+  memorization signature.
+- **Not competitive on the 88%-EUVP protocol**, despite equal capacity: -5.19
+  dB overall, -5.42 on EUVP, -11.82 on coral. It wins only UIEB (+3.48 dB) and
+  the no-reference UIQM/UCIQE (EUVP UIQM 0.5498 vs 0.4247 while PSNR is -5.4 dB
+  lower, the over-enhancement signature). This is a domain-allocation effect:
+  Semi-UIR is trained on UIEB + unlabeled EUVP, and even its EUVP UIQM is high
+  while full-reference agreement is poor.
+- **Consequence for the capacity argument:** the 1-2M band is no longer empty,
+  and "more data/epochs on UIEB" does not buy the weighted protocol. Capacity
+  alone does not explain FUSION (-1.17) or SandBAR (+0.34 on clean): training
+  domain mix and the reliability gate matter more.
+- Caveats: Semi-UIR's LSH attention draws a random rotation matrix per forward,
+  so official single-pass inference is slightly stochastic (one pass reported
+  here). 1.675M vs 1.90M parameters (0.88x). PUIE-Net (1.40M, ECCV 2022) and
+  WaterNet (1.09M) weights are Google-Drive/Dropbox-only and were not
+  retrievable from this environment; HCLR-Net (IJCV 2024) ships no runnable
+  code (README + Baidu link); CWR's StyleGAN2 generator measures 27.98-46.85M
+  params, FUnIE-GAN 7.02M, Shallow-UWnet 0.22M, FiveA+ 9K (all outside the
+  band); WWE-UIE (0.73M) resizes every test set to 256x256 and was excluded as
+  protocol-incompatible.

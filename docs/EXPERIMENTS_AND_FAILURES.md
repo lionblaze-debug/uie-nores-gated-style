@@ -68,3 +68,13 @@ validation first and only run on test when validation passed.
   2026-12-22 11:15: PSNR **22.9688** (coral 33.184 / UIEB 19.317 / EUVP 22.606),
   -1.168 dB vs NORES base and -1.361 dB vs P14; all 7 metrics and all 3 groups
   worse. Caveat: 0.28M vs 1.90M parameters and trained from scratch.
+- Capacity scan (2026-12-22, params measured from official code):
+  PUIE-Net 1.40M (Google-Drive weights unreachable here), Semi-UIR 1.675M
+  (weights in repo, evaluated), WaterNet 1.09M (Dropbox weights unreachable),
+  WWE-UIE 0.73M (fixed 256x256 inference, excluded), CWR 28-47M, FUnIE-GAN
+  7.02M, Shallow-UWnet 0.22M, FiveA+ 9K, HCLR-Net (no runnable code).
+- Semi-UIR official weights zero-shot (2026-12-22): PSNR **19.1440** (coral
+  25.714 / UIEB 24.597 / EUVP 18.327), SSIM 0.7826, UIQM 0.5340, UCIQE 0.3533.
+  Wins UIEB (+3.479 dB vs P14) and UIQM/UCIQE, loses overall -5.186 dB
+  (EUVP -5.422, coral -11.816). UIEB 24.5966 matches paper testR 24.59
+  (harness validation, no leakage signature). Full table in `RESULTS.md`.

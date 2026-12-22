@@ -80,6 +80,11 @@ per-image PSNR (computed with the HPC protocol). Individual strips are under
   206/1189 EUVP, appear in SandBAR's train split). On the clean 1066-pair
   subset SandBAR scores weighted 24.668 vs P14 24.325 (-0.344 dB difference,
   driven by EUVP); the "26+" reference was an artifact.
+- Same-capacity external control (Semi-UIR, CVPR 2023, 1.675M, official
+  weights, zero-shot): PSNR **19.14** overall (coral 25.71 / UIEB 24.60 /
+  EUVP 18.33). It beats P14 on UIEB (+3.48 dB) and on UIQM/UCIQE, but loses
+  -5.19 dB overall (-5.42 EUVP, -11.82 coral); its UIEB 24.60 reproduces the
+  paper's reported 24.59 for UIEB testR. See `docs/RESULTS.md`.
 - Structural retraining arms all failed to beat the base under the EUVP
   guardrail: 3-band FDFEF (full and isolated), multi-scale FFT loss, zero-init
   bottleneck FFT branch (frozen backbone), Stage A2 global affine head, and
@@ -135,9 +140,18 @@ python scripts/probe_p14_fullmetrics.py \
 Retrain NORES from `Multi-V7-best.pt` (30 epochs, a100x4): see
 `scripts/run_F_nores.sh` and `configs/nores_run_config.json`.
 
-## Same-Data External Control
+## External Controls (same protocol)
 
-FUSION (CVPRW 2025, 0.283M params) was retrained from scratch on our 10,814
+**Semi-UIR (CVPR 2023, 1.675M, official weights, zero-shot).** The closest
+capacity match with public weights. On our 1,352 pairs it scores PSNR **19.14**
+(coral 25.71 / UIEB 24.60 / EUVP 18.33), SSIM 0.7826, LPIPS 0.2958, UIQM 0.5340,
+UCIQE 0.3533. It leads on UIEB (+3.48 dB vs P14) and on UIQM/UCIQE, but loses
+-5.19 dB overall and -5.42 dB on EUVP; its UIEB score matches the paper's
+reported 24.59. Evaluated by `scripts/eval_semi_uir.py` with the official
+checkpoint, a torchvision DCN shim and a bit-exact chunked attention for
+16GB GPUs; no training. Details and CIs in `docs/RESULTS.md`.
+
+**FUSION (CVPRW 2025, 0.283M params)** was retrained from scratch on our 10,814
 train pairs with the NORES recipe (40 epochs, same losses/sampling). On the
 1,352 test pairs it scores **PSNR 22.97 dB** (coral 33.18 / UIEB 19.32 /
 EUVP 22.61), i.e. **-1.17 dB vs the frozen NORES base** and -1.36 dB vs P14,
