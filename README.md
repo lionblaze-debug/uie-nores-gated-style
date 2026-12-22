@@ -91,6 +91,12 @@ per-image PSNR (computed with the HPC protocol). Individual strips are under
   weighted (24.3812) and classifier routing +0.029 dB (not significant).
   UIEB headroom is in backbone/domain allocation, but forgetting is the
   bottleneck. See `docs/RESULTS.md`.
+- UIEB-heavy mixed replay (UIEB 50 / EUVP 45 / coral 5, 30 ep): pure replay
+  reaches UIEB 21.21 (+1.37 vs base) but loses EUVP (-0.18), pooled 24.04;
+  adding an output anchor to the frozen base keeps EUVP (-0.02) but halves the
+  UIEB gain (20.69, +0.85 vs base) and still drifts coral (-0.21), pooled
+  24.16 (+0.02, n.s.). Neither beats P14; UIEB is 6.6% of the weighted metric.
+  See `docs/RESULTS.md`.
 - Structural retraining arms all failed to beat the base under the EUVP
   guardrail: 3-band FDFEF (full and isolated), multi-scale FFT loss, zero-init
   bottleneck FFT branch (frozen backbone), Stage A2 global affine head, and

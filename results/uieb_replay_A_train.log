@@ -1,0 +1,70 @@
+[rp-A] start 2026-12-22 17:12:37 host=g0138 gpu=NVIDIA A100-SXM4-40GB
+[replay] mix uieb/euvp/coral=['0.500', '0.450', '0.050'] anchor_w=0.0 anchor_groups={'coral', 'euvp'} lr=0.0001
+[model] FineSSM head ch=48 grid=16 state=16 expand=1 residual=False deg=True colour_op=full3x3 freq=False gate=False fadapter=False dcnres=off (inference returns J only)
+[replay] loaded runs/F_nores/best.pt params=1.902M trainable=1.902M epoch=30 val=0.05633091245992826
+[replay] train uieb pairs = 712
+[replay] train euvp pairs = 9515
+[replay] train coral pairs = 587
+[replay] steps/epoch = 30 samples/epoch = 1440
+[replay] val cache n=1352 groups={'coral': 73, 'uieb': 89, 'euvp': 1190} (8s)
+[replay] step0 val crop256 weighted=24.3928 groups={'coral': 35.0376, 'uieb': 20.4287, 'euvp': 24.027}
+[replay] ep 1/30 train=0.13010 val_w=24.1435 coral=34.773 uieb=20.881 euvp=23.726 lr=9.97e-05 train_s=82 total_s=262
+[replay] new best ep1 val_w=24.1435 -> runs/F_UIEB_RP_A/best.pt
+[replay] ep 2/30 train=0.12640 val_w=24.0307 coral=34.170 uieb=21.277 euvp=23.606 lr=9.90e-05 train_s=57 total_s=328
+[replay] ep 3/30 train=0.12664 val_w=23.9328 coral=32.552 uieb=21.105 euvp=23.608 lr=9.77e-05 train_s=57 total_s=394
+[replay] ep 4/30 train=0.12806 val_w=24.1891 coral=34.677 uieb=21.497 euvp=23.738 lr=9.59e-05 train_s=56 total_s=459
+[replay] new best ep4 val_w=24.1891 -> runs/F_UIEB_RP_A/best.pt
+[replay] ep 5/30 train=0.12593 val_w=24.1216 coral=35.602 uieb=21.383 euvp=23.612 lr=9.36e-05 train_s=63 total_s=532
+[replay] ep 6/30 train=0.12450 val_w=24.1991 coral=35.273 uieb=21.558 euvp=23.708 lr=9.09e-05 train_s=62 total_s=603
+[replay] new best ep6 val_w=24.1991 -> runs/F_UIEB_RP_A/best.pt
+[replay] ep 7/30 train=0.12542 val_w=24.2871 coral=35.534 uieb=21.535 euvp=23.793 lr=8.78e-05 train_s=61 total_s=675
+[replay] new best ep7 val_w=24.2871 -> runs/F_UIEB_RP_A/best.pt
+[replay] ep 8/30 train=0.12428 val_w=24.1812 coral=35.744 uieb=21.180 euvp=23.686 lr=8.43e-05 train_s=63 total_s=748
+[replay] ep 9/30 train=0.12712 val_w=24.1599 coral=34.027 uieb=21.376 euvp=23.754 lr=8.04e-05 train_s=63 total_s=820
+[replay] ep 10/30 train=0.12495 val_w=24.1406 coral=33.915 uieb=21.544 euvp=23.727 lr=7.62e-05 train_s=62 total_s=892
+[replay] ep 11/30 train=0.12475 val_w=24.1917 coral=35.048 uieb=21.767 euvp=23.698 lr=7.18e-05 train_s=62 total_s=963
+[replay] ep 12/30 train=0.12537 val_w=24.2911 coral=35.608 uieb=21.586 euvp=23.789 lr=6.72e-05 train_s=62 total_s=1033
+[replay] new best ep12 val_w=24.2911 -> runs/F_UIEB_RP_A/best.pt
+[replay] ep 13/30 train=0.12195 val_w=24.0413 coral=31.973 uieb=21.559 euvp=23.734 lr=6.24e-05 train_s=63 total_s=1106
+[replay] ep 14/30 train=0.12392 val_w=24.2828 coral=35.183 uieb=21.432 euvp=23.818 lr=5.75e-05 train_s=62 total_s=1177
+[replay] ep 15/30 train=0.12368 val_w=24.2927 coral=35.802 uieb=21.813 euvp=23.762 lr=5.25e-05 train_s=61 total_s=1247
+[replay] new best ep15 val_w=24.2927 -> runs/F_UIEB_RP_A/best.pt
+[replay] ep 16/30 train=0.12121 val_w=24.1749 coral=34.518 uieb=21.362 euvp=23.742 lr=4.75e-05 train_s=56 total_s=1312
+[replay] ep 17/30 train=0.12490 val_w=24.2539 coral=35.046 uieb=21.488 euvp=23.789 lr=4.26e-05 train_s=56 total_s=1376
+[replay] ep 18/30 train=0.12140 val_w=24.2515 coral=35.688 uieb=21.826 euvp=23.721 lr=3.78e-05 train_s=62 total_s=1448
+[replay] ep 19/30 train=0.12063 val_w=24.2963 coral=35.437 uieb=21.706 euvp=23.797 lr=3.32e-05 train_s=62 total_s=1518
+[replay] new best ep19 val_w=24.2963 -> runs/F_UIEB_RP_A/best.pt
+[replay] ep 20/30 train=0.12199 val_w=24.2003 coral=35.260 uieb=21.517 euvp=23.713 lr=2.88e-05 train_s=62 total_s=1589
+[replay] ep 21/30 train=0.12205 val_w=24.2642 coral=35.406 uieb=21.626 euvp=23.768 lr=2.46e-05 train_s=62 total_s=1659
+[replay] ep 22/30 train=0.12023 val_w=24.2661 coral=35.174 uieb=21.739 euvp=23.776 lr=2.07e-05 train_s=62 total_s=1729
+[replay] ep 23/30 train=0.12136 val_w=24.2973 coral=35.083 uieb=21.682 euvp=23.822 lr=1.72e-05 train_s=61 total_s=1800
+[replay] new best ep23 val_w=24.2973 -> runs/F_UIEB_RP_A/best.pt
+[replay] ep 24/30 train=0.12124 val_w=24.3130 coral=35.516 uieb=21.713 euvp=23.810 lr=1.41e-05 train_s=62 total_s=1873
+[replay] new best ep24 val_w=24.3130 -> runs/F_UIEB_RP_A/best.pt
+[replay] ep 25/30 train=0.12078 val_w=24.2952 coral=35.205 uieb=21.641 euvp=23.815 lr=1.14e-05 train_s=63 total_s=1945
+[replay] ep 26/30 train=0.12139 val_w=24.3195 coral=35.454 uieb=21.763 euvp=23.818 lr=9.11e-06 train_s=62 total_s=2016
+[replay] new best ep26 val_w=24.3195 -> runs/F_UIEB_RP_A/best.pt
+[replay] ep 27/30 train=0.12145 val_w=24.3204 coral=35.247 uieb=21.781 euvp=23.830 lr=7.32e-06 train_s=56 total_s=2080
+[replay] new best ep27 val_w=24.3204 -> runs/F_UIEB_RP_A/best.pt
+[replay] ep 28/30 train=0.11963 val_w=24.3082 coral=35.352 uieb=21.766 euvp=23.811 lr=6.04e-06 train_s=56 total_s=2145
+[replay] ep 29/30 train=0.12002 val_w=24.3412 coral=35.780 uieb=21.722 euvp=23.825 lr=5.26e-06 train_s=56 total_s=2210
+[replay] new best ep29 val_w=24.3412 -> runs/F_UIEB_RP_A/best.pt
+[replay] ep 30/30 train=0.12371 val_w=24.3023 coral=35.273 uieb=21.743 euvp=23.811 lr=5.00e-06 train_s=56 total_s=2275
+[replay] done 2275s best_ep=29 best_val=24.3412
+[model] FineSSM head ch=48 grid=16 state=16 expand=1 residual=False deg=True colour_op=full3x3 freq=False gate=False fadapter=False dcnres=off (inference returns J only)
+    [eval test] 100/1352 22s (0.22s/img)
+    [eval test] 200/1352 43s (0.22s/img)
+    [eval test] 300/1352 65s (0.22s/img)
+    [eval test] 400/1352 86s (0.21s/img)
+    [eval test] 500/1352 106s (0.21s/img)
+    [eval test] 600/1352 127s (0.21s/img)
+    [eval test] 700/1352 148s (0.21s/img)
+    [eval test] 800/1352 169s (0.21s/img)
+    [eval test] 900/1352 189s (0.21s/img)
+    [eval test] 1000/1352 212s (0.21s/img)
+    [eval test] 1100/1352 235s (0.21s/img)
+    [eval test] 1200/1352 268s (0.22s/img)
+    [eval test] 1300/1352 405s (0.31s/img)
+    [eval test] 1352/1352 499s (0.37s/img)
+[replay] TEST SUMMARY {"n": 1352, "psnr_pooled": 24.04029292875996, "psnr_weighted": 24.040292928759957, "psnr_groups": {"coral": 34.84403874610555, "uieb": 21.205417490257428, "euvp": 23.58009673325378}, "ssim_pooled": 0.8716221237940901, "ssim_weighted": 0.8716221237940901, "ssim_groups": {"coral": 0.9863753552372391, "uieb": 0.8775631952821539, "euvp": 0.8640355010108851}, "tag": "uieb_replay_best", "best_epoch": 29, "best_val_weighted_crop256": 24.3412133329711, "step0_val_weighted_crop256": 24.392761075130522, "step0_val_groups": {"coral": 35.03756988211854, "uieb": 20.428672629795717, "euvp": 24.026981445120164}, "step0_val_crop256_groups": {"coral": 35.03756988211854, "uieb": 20.428672629795717, "euvp": 24.026981445120164}, "mix": [0.5, 0.45, 0.05], "anchor_w": 0.0}
+[rp-A] exit=0 2026-12-22 17:59:16

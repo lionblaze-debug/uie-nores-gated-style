@@ -89,3 +89,13 @@ validation first and only run on test when validation passed.
   [+0.0108,+0.0926]); classifier routing (existing 3-class DomainClf)
   tau=0.99 best +0.0286 [-0.0113,+0.0695] (83 TP, 10 EUVP FP). Full tables
   in `RESULTS.md`; artifacts `results/uieb_expert_*`, `checkpoints/uieb_expert_best.pt`.
+- UIEB-heavy mixed replay fine-tune (2026-12-22, jobs 5284036/5284037,
+  30 ep, ~40 min each): from `nores_best.pt`, per epoch 30x48 = 1,440
+  samples at UIEB 50 / EUVP 45 / coral 5, lr 1e-4 cosine, full-val weighted
+  crop256 selection. A (no anchor): test PSNR 24.0403 (-0.097 vs base; UIEB
+  21.205 +1.366, EUVP 23.580 -0.180, coral 34.844 -0.528). B (output anchor
+  1.0 on EUVP/coral): test PSNR 24.1608 (+0.024 vs base, CI [-0.010,+0.059];
+  UIEB 20.693 +0.853, EUVP 23.736 -0.024, coral 35.161 -0.211). Neither beats
+  P14 (24.3299). Conclusion: anchor preserves EUVP but halves UIEB gain;
+  coral still drifts; UIEB (6.6% weight) cannot lift weighted PSNR enough.
+  Keep P14; see `RESULTS.md`.

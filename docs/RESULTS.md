@@ -328,3 +328,70 @@ Artifacts: `results/uieb_expert_fullmetrics.json` / `.npz` (89 UIEB test),
 `results/uieb_expert_route_eval.json` (full 7-metric oracle/router tables),
 `scripts/finetune_uieb_expert.py`, `scripts/eval_uieb_expert_metrics.py`,
 checkpoint `checkpoints/uieb_expert_best.pt`.
+
+## UIEB-Heavy Mixed Replay Fine-Tune (2026-12-22)
+
+Follow-up to the UIEB specialist: replay the original domain mix during the
+UIEB fine-tune so one backbone keeps EUVP/coral while lifting UIEB.
+
+Setup: start from `checkpoints/nores_best.pt`, same recipe as the specialist
+(`L1 + 0.1 grad + 0.05 perceptual`, crop 256, flip/rot, AdamW lr 1e-4 ->
+5e-6 cosine, 30 epochs), but each epoch is 30 batches x 48 = 1,440 samples
+drawn with replacement by `WeightedRandomSampler` at **UIEB 50% / EUVP 45% /
+coral 5%** (about 720 UIEB, 648 EUVP, 72 coral per epoch). Two arms:
+
+- **A (`runs/F_UIEB_RP_A`, job 5284036)**: replay only, `anchor_w=0`.
+- **B (`runs/F_UIEB_RP_B`, job 5284037)**: replay + output anchor
+  `anchor_w=1.0` on EUVP/coral samples:
+  `L1(student(x), frozen_NORES(x))` so the old domains' predictions are pinned
+  while UIEB samples (and batches) still drive adaptation.
+
+Model selection uses a batched 256x256 centre-crop PSNR over the entire 1,352
+validation pairs (coral 73 / UIEB 89 / EUVP 1,190), weighted by the official
+74/89/1189 test weights. Test uses the full-resolution `pad_to /8` + clamp
+protocol; PSNR/SSIM on all 1,352 test pairs.
+
+### Validation trajectory (crop256 weighted PSNR)
+
+| Arm | step 0 | best epoch | coral | UIEB | EUVP | weighted |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| A replay only | 24.3928 | 29 | 35.78 | 21.72 | 23.83 | 24.3412 (-0.052) |
+| B replay + anchor 1.0 | 24.3928 | 21 | 35.40 | 21.00 | 24.00 | 24.4289 (+0.036) |
+
+(step 0 groups: coral 35.0376, UIEB 20.4287, EUVP 24.0270.)
+
+### Test results (1,352 pairs, full resolution)
+
+| Model | PSNR | vs base | coral | UIEB | EUVP | SSIM |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| NORES base | 24.1371 | — | 35.372 | 19.840 | 23.760 | 0.87191 |
+| P14 (best) | **24.3299** | +0.193 | **37.530** | **21.118** | 23.749 | **0.87335** |
+| A replay only | 24.0403 | -0.0968 [-0.1611, -0.0335] | 34.844 | 21.205 | 23.580 | 0.87162 |
+| B replay+anchor | 24.1608 | +0.0237 [-0.0101, +0.0587] | 35.161 | 20.693 | 23.736 | 0.87253 |
+
+UIEB-only deltas vs base: A **+1.366** [+0.864, +1.885]; B **+0.853**
+[+0.465, +1.280]. B vs P14: -0.169 overall, UIEB -0.424, coral -2.368,
+EUVP -0.013. B SSIM beats base by +0.00062 but trails P14 by -0.00082.
+
+Reading:
+
+- **Output anchoring works as a forgetting brake but trades away UIEB gain.**
+  On EUVP, A drifts -0.18 dB; B holds to -0.024 dB. On UIEB, A gains +1.37 vs
+  base and B only +0.85; coral still drops -0.21 (B) / -0.53 (A). The shared
+  backbone gradients make test-time-free 3-domain retention hard.
+- **The weighted metric is EUVP-bound.** UIEB carries 6.6% of the weight, so
+  even +1.4 dB on UIEB is worth +0.09 dB overall at best; any EUVP slip larger
+  than 0.06 dB cancels it. Neither mixed recipe reaches P14 (+0.193), and B's
+  overall +0.024 dB is inside noise. UIEB-only work cannot move the headline
+  weighted score unless EUVP itself improves.
+- **Decision (stops here for this line):** keep P14 as the final model. The
+  UIEB specialist (+0.78 vs P14 on UIEB) and mixed replay (+0.85 vs base, EUVP
+  preserved with anchor) establish that UIEB headroom is real but bounded by
+  domain interference and its small protocol weight; further UIEB-only runs
+  are not worth HPC time. A possible remaining check is re-fitting the P14
+  style heads/gate on the B backbone, but B's base is only +0.024 and its
+  feature distribution shifted, so expected upside over P14 is small.
+
+Artifacts: `results/uieb_replay_{A,B}_{summary,history}.json`,
+`results/uieb_replay_{A,B}_test_pred.npz`, `results/uieb_replay_*_train.log`,
+`scripts/finetune_uieb_replay.py`, `scripts/run_uieb_replay_{A,B}.sbatch`.
