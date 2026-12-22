@@ -85,6 +85,12 @@ per-image PSNR (computed with the HPC protocol). Individual strips are under
   EUVP 18.33). It beats P14 on UIEB (+3.48 dB) and on UIQM/UCIQE, but loses
   -5.19 dB overall (-5.42 EUVP, -11.82 coral); its UIEB 24.60 reproduces the
   paper's reported 24.59 for UIEB testR. See `docs/RESULTS.md`.
+- UIEB-specialist fine-tune (UIEB-only 30 ep, backbone unfrozen) lifts UIEB
+  test from 21.12 to **21.90 PSNR** (+0.78 [+0.16,+1.42] CI, +0.021 SSIM) over
+  P14, but forgets EUVP/coral by 3-7 dB; oracle routing gives only +0.051 dB
+  weighted (24.3812) and classifier routing +0.029 dB (not significant).
+  UIEB headroom is in backbone/domain allocation, but forgetting is the
+  bottleneck. See `docs/RESULTS.md`.
 - Structural retraining arms all failed to beat the base under the EUVP
   guardrail: 3-band FDFEF (full and isolated), multi-scale FFT loss, zero-init
   bottleneck FFT branch (frozen backbone), Stage A2 global affine head, and

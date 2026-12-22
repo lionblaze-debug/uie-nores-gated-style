@@ -255,3 +255,76 @@ Reading:
   params, FUnIE-GAN 7.02M, Shallow-UWnet 0.22M, FiveA+ 9K (all outside the
   band); WWE-UIE (0.73M) resizes every test set to 256x256 and was excluded as
   protocol-incompatible.
+
+## UIEB-Specialist Fine-Tune (2026-12-22)
+
+Question: frozen NORES + output heads had only +0.057 dB oracle left, and
+UIEB is the weakest group (P14 21.118, base 19.840). If the gap is training
+domain allocation rather than frozen-feature capacity, unfreezing the
+backbone on UIEB data alone should recover a large part of it.
+
+Protocol: start from `checkpoints/nores_best.pt` (1.902M, all params
+trainable), train only on the 712 UIEB training pairs (crop 256, flip/rot
+aug, batch 48), same recipe as NORES (`L1 + 0.1 grad + 0.05 perceptual`,
+AdamW lr 1e-4 cosine to 5e-6, 30 epochs). Model selection uses the 89 UIEB
+validation pairs (256 centre-crop PSNR); the final test pass uses
+`pad_to /8`, clamp, no TTA and no style head, so it matches the P14 per-image
+protocol.
+
+Trajectory (val UIEB crop256 PSNR): step 0 **20.4256** -> ep1 21.3223 ->
+ep3 21.7766 -> best **ep30 22.3254** (+1.90 dB). Full-resolution UIEB val:
+**21.8976** PSNR / **0.89650** SSIM.
+
+Test results on the 89 UIEB test pairs:
+
+| Metric | NORES base | P14 | UIEB expert | Expert - P14 [95% CI] |
+| --- | ---: | ---: | ---: | ---: |
+| PSNR | 19.8398 | 21.1176 | **21.8956** | **+0.7780** [+0.164, +1.417] |
+| SSIM | 0.85189 | 0.87242 | **0.89317** | **+0.02075** [+0.0123, +0.0301] |
+| LPIPS | 0.20130 | 0.17533 | **0.15018** | **-0.02515** [-0.0352, -0.0151] |
+| Edge-PSNR | 19.4162 | 20.6890 | **21.4888** | **+0.7998** [+0.191, +1.436] |
+| GradSim | 0.99212 | 0.99248 | **0.99337** | **+0.00089** [+0.00061, +0.00121] |
+| UIQM | 0.25841 | 0.28467 | **0.30109** | **+0.01642** [+0.0101, +0.0233] |
+| UCIQE | 0.32924 | 0.34594 | 0.34695 | +0.00100 [-0.0036, +0.0056] |
+
+Forgetting is severe without UIEB replay: the specialist drops to coral
+30.354 (-7.176 vs P14) and EUVP 20.307 (-3.442 vs P14), pooled 20.961
+(-3.369 vs P14, -3.176 vs NORES base).
+
+Routing (P14 for non-UIEB, expert for UIEB):
+
+| Route | PSNR weighted | Delta vs P14 [95% CI] | Routed set |
+| --- | ---: | ---: | --- |
+| Oracle tag (true UIEB only) | **24.3812** | **+0.0512** [+0.0108, +0.0926], p=0.012 | 89 UIEB |
+| 3-class DomainClf, tau=0.5 | 24.3224 | -0.0075 [-0.0565, +0.0407] | 85 TP / 24 EUVP FP |
+| 3-class DomainClf, tau=0.9 | 24.3537 | +0.0238 [-0.0176, +0.0659] | 83 TP / 14 EUVP FP |
+| 3-class DomainClf, tau=0.99 | **24.3585** | **+0.0286** [-0.0113, +0.0695] | 83 TP / 10 EUVP FP |
+
+Oracle-route 7-metric weighted deltas vs P14: SSIM **+0.00137**
+[+0.00081, +0.00197], LPIPS **-0.00166** [-0.00232, -0.00101], Edge-PSNR
+**+0.0527** [+0.0135, +0.0940], GradSim **+0.00006** [+0.00004, +0.00008],
+UIQM **+0.00108** [+0.00067, +0.00153], UCIQE +0.00007 [-0.00024, +0.00037].
+The classifier route improves SSIM by +0.00106 [+0.00056, +0.00161] and
+LPIPS by -0.00127 due to the high precision of UIEB detections, while PSNR
+sits inside noise because each false-positive EUVP image costs about 3.4 dB.
+
+Reading:
+
+- **UIEB headroom is real, and it is in the backbone/domain allocation**, not
+  in the frozen-feature heads: a single-domain 30-epoch fine-tune gains +0.78
+  PSNR / +0.021 SSIM / -0.025 LPIPS / +0.80 Edge-PSNR over P14 on UIEB.
+- **However, one specialist cannot be used globally**: the forgetting on
+  EUVP/coral is 3-7 dB, and the existing 3-class domain classifier has ~10-24
+  false positives on EUVP at usable thresholds, which cancels the UIEB gain.
+  Even with the oracle domain tag, the overall weighted gain is only +0.05 dB
+  (UIEB is 6.6% of the weighted test set).
+- **Next step, if UIEB is the goal**: mixed fine-tune with UIEB replay
+  (UIEB-heavy sampling while keeping EUVP/coral in the batch) to obtain one
+  checkpoint that raises UIEB without the forgetting penalty; or route with a
+  much stricter UIEB detector calibrated on held-out domains. The current
+  result is a clean upper bound on the specialist-only route.
+
+Artifacts: `results/uieb_expert_fullmetrics.json` / `.npz` (89 UIEB test),
+`results/uieb_expert_route_eval.json` (full 7-metric oracle/router tables),
+`scripts/finetune_uieb_expert.py`, `scripts/eval_uieb_expert_metrics.py`,
+checkpoint `checkpoints/uieb_expert_best.pt`.

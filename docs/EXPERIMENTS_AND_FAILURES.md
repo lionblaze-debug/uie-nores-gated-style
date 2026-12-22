@@ -78,3 +78,14 @@ validation first and only run on test when validation passed.
   Wins UIEB (+3.479 dB vs P14) and UIQM/UCIQE, loses overall -5.186 dB
   (EUVP -5.422, coral -11.816). UIEB 24.5966 matches paper testR 24.59
   (harness validation, no leakage signature). Full table in `RESULTS.md`.
+- UIEB-specialist fine-tune (2026-12-22, job 5281653, 30 ep, 26 min):
+  from `nores_best.pt`, all 1.902M params unfrozen, train only UIEB 712
+  pairs. Val UIEB crop256 PSNR 20.4256 -> 22.3254 (+1.90, best ep30);
+  test UIEB 89: PSNR **21.8956** (base 19.8398 / P14 21.1176, +0.778 over
+  P14), SSIM 0.89317 (+0.0208), LPIPS 0.15018 (-0.0252), Edge-PSNR 21.4888
+  (+0.800), UIQM 0.30109 (+0.0164), UCIQE 0.34695 (+0.0010). Severe
+  forgetting: coral 30.354 (-7.18), EUVP 20.307 (-3.44), pooled 20.961.
+  Oracle routing (+P14 elsewhere): weighted PSNR 24.3812 (+0.0512
+  [+0.0108,+0.0926]); classifier routing (existing 3-class DomainClf)
+  tau=0.99 best +0.0286 [-0.0113,+0.0695] (83 TP, 10 EUVP FP). Full tables
+  in `RESULTS.md`; artifacts `results/uieb_expert_*`, `checkpoints/uieb_expert_best.pt`.

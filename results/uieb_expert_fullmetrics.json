@@ -1,0 +1,29 @@
+{
+  "tag": "uieb_expert_fullmetrics",
+  "n": 89,
+  "prefix": "uieb",
+  "seconds": 199.4,
+  "metrics": {
+    "psnr": {
+      "pooled": 21.895615983007318
+    },
+    "ssim": {
+      "pooled": 0.893166738949465
+    },
+    "lpips": {
+      "pooled": 0.15017786755990448
+    },
+    "edge_psnr": {
+      "pooled": 21.48879403325507
+    },
+    "grad_sim": {
+      "pooled": 0.9933737915168924
+    },
+    "uiqm": {
+      "pooled": 0.3010914402113613
+    },
+    "uciqe": {
+      "pooled": 0.3469467613858991
+    }
+  }
+}
