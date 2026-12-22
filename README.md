@@ -43,6 +43,29 @@ tag at inference. Without domain tags the deployable equivalent is raising
 `tau` to 0.9, worth only +0.002 dB on test (noise level). See
 `docs/RESULTS.md`.
 
+
+## Per-Dataset Results (base -> P14, delta)
+
+| Dataset | n | PSNR | SSIM | LPIPS | Edge-PSNR | GradSim | UIQM | UCIQE |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| coral | 74 | 35.37 -> **37.53** (+2.16) | 0.9874 -> **0.9887** (+0.0013) | 0.0179 -> **0.0150** (-0.0028) | 33.25 -> **34.51** (+1.26) | 0.99929 -> **0.99934** | 0.409 -> **0.418** (+0.0083) | 0.2826 -> **0.2886** (+0.0060) |
+| UIEB | 89 | 19.84 -> **21.12** (+1.28) | 0.8519 -> **0.8724** (+0.0205) | 0.2013 -> **0.1753** (-0.0260) | 19.42 -> **20.69** (+1.27) | 0.99212 -> **0.99248** | 0.258 -> **0.285** (+0.0263) | 0.3292 -> **0.3459** (+0.0167) |
+| EUVP | 1189 | 23.76 -> 23.75 (-0.01) | 0.8662 -> 0.8662 (+0.00002) | 0.2198 -> 0.2204 (+0.0005) | 22.38 -> 22.37 (-0.01) | 0.98279 -> **0.98285** | 0.4244 -> **0.4247** (+0.0003) | 0.32510 -> 0.32498 (-0.0001) |
+
+Full per-dataset tables with 95% CIs and the EUVP sub-splits
+(`dark/in/sc/test`) are in `docs/RESULTS.md` and
+`results/p14_group_metrics.json`. The P14.1 variant (gate off on EUVP) adds
+PSNR 24.3573 overall and 23.780 on EUVP.
+
+## Qualitative Examples
+
+![Qualitative comparison on coral / UIEB / EUVP](assets/qualitative_grid.jpg)
+
+Each strip shows Input, frozen NORES, P14 (ours) and ground truth with
+per-image PSNR (computed with the HPC protocol). Individual strips are under
+`assets/examples/`. The repository cover (`assets/cover.png`,
+`assets/social-preview.jpg`, 1280x640) is built by `scripts/make_figures.py`.
+
 ## Key Findings
 
 - Full-image style adaptation is the strongest single add-on: +0.19 dB overall

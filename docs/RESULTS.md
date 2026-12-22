@@ -31,6 +31,69 @@ EUVP 23.749 (-0.011). Group SSIM: 0.98867 / 0.87242 / 0.86624. Group LPIPS:
 Per-image arrays: `results/p14_fullmetrics.npz` (`names`, `groups`, `pdom`,
 `{base,tta,final}_{psnr,ssim,lpips,edge_psnr,grad_sim,uiqm,uciqe}`).
 
+
+## Per-dataset metrics: base vs P14
+
+Paired stratified bootstrap (20k) per group; `base` is frozen NORES, `P14` is
+the gated 5-head ensemble + hflip TTA. Delta CIs that cross zero are not
+significant; EUVP is the 88%-weight domain and is essentially unchanged
+(P14 redistributes gains to coral/UIEB without losing EUVP PSNR).
+
+### coral (n = 74, "video")
+
+| Metric | Base | P14 | Delta [95% CI] |
+| --- | ---: | ---: | ---: |
+| PSNR | 35.3718 | **37.5296** | +2.1578 [+1.8733, +2.4589] |
+| SSIM | 0.98741 | **0.98867** | +0.00127 [+0.00113, +0.00141] |
+| LPIPS | 0.01786 | **0.01505** | -0.00281 [-0.00334, -0.00234] |
+| Edge-PSNR | 33.2490 | **34.5075** | +1.2585 [+1.0624, +1.4648] |
+| GradSim | 0.99929 | **0.99934** | +0.00005 [+0.00005, +0.00005] |
+| UIQM | 0.40921 | **0.41751** | +0.00831 [+0.00748, +0.00916] |
+| UCIQE | 0.28262 | **0.28857** | +0.00595 [+0.00525, +0.00660] |
+
+### UIEB (n = 89)
+
+| Metric | Base | P14 | Delta [95% CI] |
+| --- | ---: | ---: | ---: |
+| PSNR | 19.8398 | **21.1176** | +1.2778 [+0.7204, +1.8182] |
+| SSIM | 0.85189 | **0.87242** | +0.02053 [+0.01263, +0.02900] |
+| LPIPS | 0.20130 | **0.17533** | -0.02597 [-0.03609, -0.01622] |
+| Edge-PSNR | 19.4162 | **20.6890** | +1.2728 [+0.7317, +1.7849] |
+| GradSim | 0.99212 | **0.99248** | +0.00036 [+0.00022, +0.00051] |
+| UIQM | 0.25841 | **0.28467** | +0.02627 [+0.02158, +0.03124] |
+| UCIQE | 0.32924 | **0.34594** | +0.01671 [+0.01217, +0.02126] |
+
+### EUVP (n = 1189; dark 552 / in 369 / sc 217 / test 51)
+
+| Metric | Base | P14 | Delta [95% CI] |
+| --- | ---: | ---: | ---: |
+| PSNR | 23.7596 | 23.7489 | -0.0107 [-0.0391, +0.0124] |
+| SSIM | 0.86622 | 0.86624 | +0.00002 [-0.00039, +0.00034] |
+| LPIPS | 0.21983 | 0.22035 | +0.00052 [+0.00032, +0.00075] |
+| Edge-PSNR | 22.3839 | 22.3741 | -0.0098 [-0.0367, +0.0119] |
+| GradSim | 0.98279 | 0.98285 | +0.00005 [+0.00004, +0.00007] |
+| UIQM | 0.42444 | 0.42472 | +0.00028 [+0.00004, +0.00057] |
+| UCIQE | 0.32510 | 0.32498 | -0.00012 [-0.00028, +0.00004] |
+
+EUVP PSNR by subset (base -> P14): `euvp_dark` 22.568 -> 22.584 (+0.016),
+`euvp_in` 24.186 -> 24.141 (-0.045), `euvp_sc` 25.367 -> 25.363 (-0.004),
+`euvp_test` 26.731 -> 26.655 (-0.076). On EUVP the gate is closed for almost
+all images, so P14 final on EUVP is the hflip-TTA output; the small LPIPS
+regression comes from TTA and the 13 EUVP gate opens.
+
+Machine-readable values: `results/p14_group_metrics.json`.
+
+### P14.1 per-dataset (gate off on EUVP)
+
+| Dataset | PSNR | SSIM | LPIPS | Edge-PSNR | GradSim | UIQM | UCIQE |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| coral | 37.5296 | 0.98867 | 0.01505 | 34.5075 | 0.99934 | 0.41751 | 0.28857 |
+| UIEB | 21.1176 | 0.87242 | 0.17533 | 20.6890 | 0.99248 | 0.28467 | 0.34594 |
+| EUVP | 23.7800 | 0.86666 | 0.22016 | 22.4037 | 0.98285 | 0.42439 | 0.32499 |
+
+P14.1 only changes 13 EUVP images (gate opens removed); UIQM on EUVP drops
+slightly (0.42472 -> 0.42439) while PSNR/SSIM/LPIPS/Edge-PSNR improve.
+
 ## P14.1: EUVP gate-off (val-selected rule)
 
 | Metric | Base (weighted/pooled) | P14 final | P14.1 | Delta vs P14 |
