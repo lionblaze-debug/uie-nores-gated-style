@@ -13,7 +13,7 @@ SHA-256 prefixes below; full hashes can be regenerated with `sha256sum`.
 | `d5_nores_heads.pt` | 1.70 | `93e8c2351115b449` | MSE-trained head; P14 `mse` member |
 | `p9_protect_heads.pt` | 3.34 | `0abb49caeca31743` | protected head (`neg`); P14 `neg` member |
 | `gate_clf_ens.pt` | 4.16 | `339860da7c6d4e4b` | 5-seed domain classifier ensemble (3-class) |
-| `fusion_ours_best.pt` | 3.57 | `435f0ee74fd7327f` | FUSION same-data control (snapshot checkpoint) |
+| `fusion_ours_best.pt` | 3.57 | `b1b314f31922bd49` | FUSION same-data control (final best, epoch 36) |
 
 Remote origins:
 
