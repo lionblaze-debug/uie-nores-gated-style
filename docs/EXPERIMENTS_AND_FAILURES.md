@@ -63,4 +63,8 @@ validation first and only run on test when validation passed.
 - FUSION (0.28M CVPRW 2025) has no public checkpoint; FUSION source is bundled
   under `scripts/fusion_src/` for same-data retraining. The first run crashed
   on an official CBAM bug (`gate_channels // reduction_ratio == 0` for C=1);
-  fixed with `max(1, ...)` and resubmitted (still training at snapshot time).
+  fixed with `max(1, ...)` and resubmitted.
+- Same-data FUSION retrain (0.283M, 40 epochs, NORES recipe) completed
+  2026-12-22 11:15: PSNR **22.9688** (coral 33.184 / UIEB 19.317 / EUVP 22.606),
+  -1.168 dB vs NORES base and -1.361 dB vs P14; all 7 metrics and all 3 groups
+  worse. Caveat: 0.28M vs 1.90M parameters and trained from scratch.

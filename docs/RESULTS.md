@@ -157,9 +157,30 @@ EUVP breakdown (P14 vs SandBAR, clean): `euvp_dark` 22.58 vs 22.17 (P14
 slightly better), `euvp_in` 24.09 vs 25.34, `euvp_sc` 25.25 vs 28.55,
 `euvp_test` 26.66 vs 30.95. The gap is on in/sc/test (n=514), not dark.
 
-## Same-data FUSION control (pending at snapshot)
+## Same-data FUSION control (completed 2026-12-22 11:15)
 
-FUSION (CVPRW 2025, 0.28M) was retrained from scratch on our 10,814 train pairs
-with the NORES recipe (`configs/fusion_ours_run_config.json`). Job submitted
-2026-12-22 morning; at snapshot time (09:35) it was at epoch 7/40. Results will
-be `results/FUSION_OURS__full.json` when the run finishes.
+FUSION (CVPRW 2025, 0.283M params) was retrained from scratch on our 10,814
+train pairs with the NORES recipe (`configs/fusion_ours_run_config.json`):
+40 epochs, crop 256, batch 48, AdamW lr 2e-4 wd 1e-4, L1 + 0.1 grad + 0.05
+perceptual, `video=5` sampling, AMP, seed 42. Best validation epoch was 36
+(val L1 0.06411); training took 40 epochs at 3.2 min/epoch on one A100-40G,
+then 7-metric evaluation on the 1,352 test pairs
+(`results/fusion_ours_full.json/.npz`).
+
+| Metric | FUSION (same data) | NORES base | P14 final | FUSION - NORES |
+| --- | ---: | ---: | ---: | ---: |
+| PSNR | 22.9688 | 24.1371 | **24.3299** | -1.1683 |
+| SSIM | 0.84793 | 0.87191 | **0.87335** | -0.02398 |
+| LPIPS | 0.23504 | 0.20756 | **0.20615** | +0.02749 |
+| Edge-PSNR | 22.0602 | 22.7832 | **22.9273** | -0.7231 |
+| GradSim | 0.98288 | 0.98431 | **0.98438** | -0.00143 |
+| UIQM | 0.40823 | 0.41268 | **0.41510** | -0.00445 |
+| UCIQE | 0.30941 | 0.32305 | **0.32437** | -0.01364 |
+
+Group PSNR (FUSION vs NORES): coral 33.184 vs 35.372 (-2.188), UIEB 19.317 vs
+19.840 (-0.523), EUVP 22.606 vs 23.760 (-1.153). All seven metrics and all
+three groups are worse than the frozen NORES base, so under the identical
+data/recipe the 0.28M FUSION architecture does not beat NORES or P14.
+Caveat: FUSION has 6.7x fewer parameters (0.28M vs 1.90M) and is trained from
+scratch; this is a same-recipe capacity/transfer control, not a full-capacity
+test of the FUSION architecture.

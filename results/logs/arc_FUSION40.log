@@ -72,3 +72,268 @@ Epoch 009/40 train=0.15104 val=0.11593 lr=2.00e-04 3.2min ETA 99min
 Epoch 010/40 train=0.14745 val=0.10173 lr=2.00e-04 3.2min ETA 96min
   [ep11] train 40/225  0.5min  0.79s/it
   [ep11] train 80/225  1.1min  0.79s/it
+  [ep11] train 120/225  1.6min  0.79s/it
+  [ep11] train 160/225  2.1min  0.79s/it
+  [ep11] train 200/225  2.6min  0.79s/it
+Epoch 011/40 train=0.14422 val=0.08966 lr=2.00e-04 3.2min ETA 93min
+        new best -> runs/F_FUSION_OURS/best.pt
+  [ep12] train 40/225  0.5min  0.79s/it
+  [ep12] train 80/225  1.1min  0.79s/it
+  [ep12] train 120/225  1.6min  0.79s/it
+  [ep12] train 160/225  2.1min  0.79s/it
+  [ep12] train 200/225  2.6min  0.79s/it
+Epoch 012/40 train=0.14397 val=0.07285 lr=2.00e-04 3.2min ETA 90min
+        new best -> runs/F_FUSION_OURS/best.pt
+  [ep13] train 40/225  0.5min  0.80s/it
+  [ep13] train 80/225  1.1min  0.79s/it
+  [ep13] train 120/225  1.6min  0.80s/it
+  [ep13] train 160/225  2.1min  0.80s/it
+  [ep13] train 200/225  2.6min  0.79s/it
+Epoch 013/40 train=0.14186 val=0.10153 lr=2.00e-04 3.2min ETA 87min
+  [ep14] train 40/225  0.5min  0.79s/it
+  [ep14] train 80/225  1.1min  0.79s/it
+  [ep14] train 120/225  1.6min  0.79s/it
+  [ep14] train 160/225  2.1min  0.79s/it
+  [ep14] train 200/225  2.6min  0.79s/it
+Epoch 014/40 train=0.14144 val=0.08074 lr=2.00e-04 3.2min ETA 83min
+  [ep15] train 40/225  0.5min  0.79s/it
+  [ep15] train 80/225  1.1min  0.79s/it
+  [ep15] train 120/225  1.6min  0.79s/it
+  [ep15] train 160/225  2.1min  0.79s/it
+  [ep15] train 200/225  2.6min  0.79s/it
+Epoch 015/40 train=0.13963 val=0.08330 lr=2.00e-04 3.2min ETA 80min
+  [ep16] train 40/225  0.5min  0.79s/it
+  [ep16] train 80/225  1.1min  0.79s/it
+  [ep16] train 120/225  1.6min  0.79s/it
+  [ep16] train 160/225  2.1min  0.79s/it
+  [ep16] train 200/225  2.6min  0.79s/it
+Epoch 016/40 train=0.13862 val=0.07205 lr=2.00e-04 3.2min ETA 77min
+        new best -> runs/F_FUSION_OURS/best.pt
+  [ep17] train 40/225  0.5min  0.79s/it
+  [ep17] train 80/225  1.1min  0.79s/it
+  [ep17] train 120/225  1.6min  0.79s/it
+  [ep17] train 160/225  2.1min  0.79s/it
+  [ep17] train 200/225  2.6min  0.79s/it
+Epoch 017/40 train=0.13756 val=0.07580 lr=2.00e-04 3.2min ETA 74min
+  [ep18] train 40/225  0.5min  0.79s/it
+  [ep18] train 80/225  1.1min  0.79s/it
+  [ep18] train 120/225  1.6min  0.79s/it
+  [ep18] train 160/225  2.1min  0.79s/it
+  [ep18] train 200/225  2.6min  0.79s/it
+Epoch 018/40 train=0.13724 val=0.07111 lr=2.00e-04 3.2min ETA 70min
+        new best -> runs/F_FUSION_OURS/best.pt
+  [ep19] train 40/225  0.5min  0.79s/it
+  [ep19] train 80/225  1.1min  0.79s/it
+  [ep19] train 120/225  1.6min  0.79s/it
+  [ep19] train 160/225  2.1min  0.79s/it
+  [ep19] train 200/225  2.6min  0.79s/it
+Epoch 019/40 train=0.13670 val=0.06932 lr=2.00e-04 3.2min ETA 67min
+        new best -> runs/F_FUSION_OURS/best.pt
+  [ep20] train 40/225  0.5min  0.79s/it
+  [ep20] train 80/225  1.1min  0.79s/it
+  [ep20] train 120/225  1.6min  0.79s/it
+  [ep20] train 160/225  2.1min  0.79s/it
+  [ep20] train 200/225  2.6min  0.79s/it
+Epoch 020/40 train=0.13561 val=0.06783 lr=2.00e-04 3.2min ETA 64min
+        new best -> runs/F_FUSION_OURS/best.pt
+  [ep21] train 40/225  0.5min  0.79s/it
+  [ep21] train 80/225  1.1min  0.79s/it
+  [ep21] train 120/225  1.6min  0.79s/it
+  [ep21] train 160/225  2.1min  0.79s/it
+  [ep21] train 200/225  2.6min  0.79s/it
+Epoch 021/40 train=0.13442 val=0.10094 lr=2.00e-04 3.2min ETA 61min
+  [ep22] train 40/225  0.5min  0.79s/it
+  [ep22] train 80/225  1.1min  0.79s/it
+  [ep22] train 120/225  1.6min  0.79s/it
+  [ep22] train 160/225  2.1min  0.79s/it
+  [ep22] train 200/225  2.6min  0.79s/it
+Epoch 022/40 train=0.13529 val=0.07342 lr=2.00e-04 3.2min ETA 58min
+  [ep23] train 40/225  0.5min  0.78s/it
+  [ep23] train 80/225  1.1min  0.79s/it
+  [ep23] train 120/225  1.6min  0.79s/it
+  [ep23] train 160/225  2.1min  0.79s/it
+  [ep23] train 200/225  2.6min  0.79s/it
+Epoch 023/40 train=0.13444 val=0.09339 lr=2.00e-04 3.2min ETA 54min
+  [ep24] train 40/225  0.5min  0.79s/it
+  [ep24] train 80/225  1.1min  0.79s/it
+  [ep24] train 120/225  1.6min  0.79s/it
+  [ep24] train 160/225  2.1min  0.79s/it
+  [ep24] train 200/225  2.6min  0.79s/it
+Epoch 024/40 train=0.13732 val=0.08735 lr=2.00e-04 3.2min ETA 51min
+  [ep25] train 40/225  0.5min  0.79s/it
+  [ep25] train 80/225  1.1min  0.79s/it
+  [ep25] train 120/225  1.6min  0.79s/it
+  [ep25] train 160/225  2.1min  0.79s/it
+  [ep25] train 200/225  2.6min  0.79s/it
+Epoch 025/40 train=0.13401 val=0.06718 lr=2.00e-04 3.2min ETA 48min
+        new best -> runs/F_FUSION_OURS/best.pt
+  [ep26] train 40/225  0.5min  0.79s/it
+  [ep26] train 80/225  1.1min  0.79s/it
+  [ep26] train 120/225  1.6min  0.79s/it
+  [ep26] train 160/225  2.1min  0.79s/it
+  [ep26] train 200/225  2.6min  0.79s/it
+Epoch 026/40 train=0.13331 val=0.08889 lr=2.00e-04 3.2min ETA 45min
+  [ep27] train 40/225  0.5min  0.79s/it
+  [ep27] train 80/225  1.1min  0.79s/it
+  [ep27] train 120/225  1.6min  0.79s/it
+  [ep27] train 160/225  2.1min  0.79s/it
+  [ep27] train 200/225  2.6min  0.79s/it
+Epoch 027/40 train=0.13362 val=0.06851 lr=2.00e-04 3.2min ETA 42min
+  [ep28] train 40/225  0.5min  0.79s/it
+  [ep28] train 80/225  1.1min  0.79s/it
+  [ep28] train 120/225  1.6min  0.79s/it
+  [ep28] train 160/225  2.1min  0.79s/it
+  [ep28] train 200/225  2.6min  0.79s/it
+Epoch 028/40 train=0.13232 val=0.06580 lr=2.00e-04 3.2min ETA 38min
+        new best -> runs/F_FUSION_OURS/best.pt
+  [ep29] train 40/225  0.5min  0.79s/it
+  [ep29] train 80/225  1.1min  0.79s/it
+  [ep29] train 120/225  1.6min  0.79s/it
+  [ep29] train 160/225  2.1min  0.79s/it
+  [ep29] train 200/225  2.6min  0.79s/it
+Epoch 029/40 train=0.13211 val=0.06837 lr=2.00e-04 3.2min ETA 35min
+  [ep30] train 40/225  0.5min  0.79s/it
+  [ep30] train 80/225  1.1min  0.79s/it
+  [ep30] train 120/225  1.6min  0.79s/it
+  [ep30] train 160/225  2.1min  0.79s/it
+  [ep30] train 200/225  2.6min  0.79s/it
+Epoch 030/40 train=0.13364 val=0.07095 lr=2.00e-04 3.2min ETA 32min
+  [ep31] train 40/225  0.5min  0.79s/it
+  [ep31] train 80/225  1.1min  0.79s/it
+  [ep31] train 120/225  1.6min  0.79s/it
+  [ep31] train 160/225  2.1min  0.79s/it
+  [ep31] train 200/225  2.6min  0.79s/it
+Epoch 031/40 train=0.13248 val=0.06746 lr=2.00e-04 3.2min ETA 29min
+  [ep32] train 40/225  0.5min  0.79s/it
+  [ep32] train 80/225  1.1min  0.79s/it
+  [ep32] train 120/225  1.6min  0.79s/it
+  [ep32] train 160/225  2.1min  0.79s/it
+  [ep32] train 200/225  2.6min  0.79s/it
+Epoch 032/40 train=0.13199 val=0.06580 lr=2.00e-04 3.2min ETA 26min
+  [ep33] train 40/225  0.5min  0.79s/it
+  [ep33] train 80/225  1.1min  0.79s/it
+  [ep33] train 120/225  1.6min  0.79s/it
+  [ep33] train 160/225  2.1min  0.79s/it
+  [ep33] train 200/225  2.6min  0.79s/it
+Epoch 033/40 train=0.13042 val=0.07054 lr=2.00e-04 3.2min ETA 22min
+  [ep34] train 40/225  0.5min  0.78s/it
+  [ep34] train 80/225  1.1min  0.79s/it
+  [ep34] train 120/225  1.6min  0.79s/it
+  [ep34] train 160/225  2.1min  0.79s/it
+  [ep34] train 200/225  2.6min  0.79s/it
+Epoch 034/40 train=0.13039 val=0.06568 lr=2.00e-04 3.2min ETA 19min
+        new best -> runs/F_FUSION_OURS/best.pt
+  [ep35] train 40/225  0.5min  0.79s/it
+  [ep35] train 80/225  1.1min  0.79s/it
+  [ep35] train 120/225  1.6min  0.79s/it
+  [ep35] train 160/225  2.1min  0.79s/it
+  [ep35] train 200/225  2.6min  0.79s/it
+Epoch 035/40 train=0.13042 val=0.06438 lr=2.00e-04 3.2min ETA 16min
+        new best -> runs/F_FUSION_OURS/best.pt
+  [ep36] train 40/225  0.5min  0.79s/it
+  [ep36] train 80/225  1.1min  0.79s/it
+  [ep36] train 120/225  1.6min  0.79s/it
+  [ep36] train 160/225  2.1min  0.79s/it
+  [ep36] train 200/225  2.6min  0.79s/it
+Epoch 036/40 train=0.13074 val=0.06411 lr=2.00e-04 3.2min ETA 13min
+        new best -> runs/F_FUSION_OURS/best.pt
+  [ep37] train 40/225  0.5min  0.79s/it
+  [ep37] train 80/225  1.1min  0.79s/it
+  [ep37] train 120/225  1.6min  0.79s/it
+  [ep37] train 160/225  2.1min  0.79s/it
+  [ep37] train 200/225  2.6min  0.79s/it
+Epoch 037/40 train=0.13033 val=0.06420 lr=2.00e-04 3.2min ETA 10min
+  [ep38] train 40/225  0.5min  0.79s/it
+  [ep38] train 80/225  1.1min  0.80s/it
+  [ep38] train 120/225  1.6min  0.79s/it
+  [ep38] train 160/225  2.1min  0.79s/it
+  [ep38] train 200/225  2.6min  0.79s/it
+Epoch 038/40 train=0.13057 val=0.06462 lr=2.00e-04 3.2min ETA 6min
+  [ep39] train 40/225  0.5min  0.79s/it
+  [ep39] train 80/225  1.1min  0.79s/it
+  [ep39] train 120/225  1.6min  0.79s/it
+  [ep39] train 160/225  2.1min  0.79s/it
+  [ep39] train 200/225  2.6min  0.79s/it
+Epoch 039/40 train=0.13178 val=0.06488 lr=2.00e-04 3.2min ETA 3min
+  [ep40] train 40/225  0.5min  0.79s/it
+  [ep40] train 80/225  1.1min  0.79s/it
+  [ep40] train 120/225  1.6min  0.79s/it
+  [ep40] train 160/225  2.1min  0.79s/it
+  [ep40] train 200/225  2.6min  0.79s/it
+Epoch 040/40 train=0.13157 val=0.06432 lr=2.00e-04 3.2min ETA 0min
+Done in 129.0 min. best val=0.06411
+[fusion40] train exit=0 2026-12-22 11:09:21
+Enhanced Color correction module with Frequency-Aware Attention for underwater images
+[fusion-eval] loaded runs/F_FUSION_OURS/best.pt params=0.283M epoch=36
+Setting up [LPIPS] perceptual loss: trunk [alex], v[0.1], spatial [off]
+/home/liuziang/project/ARC-Depth/venv/lib64/python3.9/site-packages/torchvision/models/_utils.py:208: UserWarning: The parameter 'pretrained' is deprecated since 0.13 and may be removed in the future, please use 'weights' instead.
+  warnings.warn(
+/home/liuziang/project/ARC-Depth/venv/lib64/python3.9/site-packages/torchvision/models/_utils.py:223: UserWarning: Arguments other than a weight enum or `None` for 'weights' are deprecated since 0.13 and may be removed in the future. The current behavior is equivalent to passing `weights=AlexNet_Weights.IMAGENET1K_V1`. You can also use `weights=AlexNet_Weights.DEFAULT` to get the most up-to-date weights.
+  warnings.warn(msg)
+Loading model from: /home/liuziang/project/ARC-Depth/venv/lib64/python3.9/site-packages/lpips/weights/v0.1/alex.pth
+[fusion-eval] evaluating 1352 pairs full metrics=True
+  [25/1352] 11s eta 570s
+  [50/1352] 14s eta 373s
+  [75/1352] 17s eta 297s
+  [100/1352] 20s eta 257s
+  [125/1352] 24s eta 232s
+  [150/1352] 27s eta 216s
+  [175/1352] 30s eta 201s
+  [200/1352] 33s eta 190s
+  [225/1352] 36s eta 182s
+  [250/1352] 40s eta 174s
+  [275/1352] 44s eta 171s
+  [300/1352] 46s eta 163s
+  [325/1352] 49s eta 156s
+  [350/1352] 52s eta 150s
+  [375/1352] 56s eta 145s
+  [400/1352] 60s eta 142s
+  [425/1352] 63s eta 137s
+  [450/1352] 66s eta 132s
+  [475/1352] 69s eta 127s
+  [500/1352] 72s eta 122s
+  [525/1352] 75s eta 118s
+  [550/1352] 78s eta 114s
+  [575/1352] 81s eta 110s
+  [600/1352] 84s eta 106s
+  [625/1352] 88s eta 102s
+  [650/1352] 91s eta 98s
+  [675/1352] 94s eta 94s
+  [700/1352] 97s eta 91s
+  [725/1352] 101s eta 87s
+  [750/1352] 104s eta 83s
+  [775/1352] 107s eta 80s
+  [800/1352] 110s eta 76s
+  [825/1352] 113s eta 72s
+  [850/1352] 116s eta 68s
+  [875/1352] 119s eta 65s
+  [900/1352] 122s eta 61s
+  [925/1352] 125s eta 58s
+  [950/1352] 129s eta 55s
+  [975/1352] 133s eta 51s
+  [1000/1352] 136s eta 48s
+  [1025/1352] 140s eta 45s
+  [1050/1352] 144s eta 41s
+  [1075/1352] 147s eta 38s
+  [1100/1352] 151s eta 35s
+  [1125/1352] 155s eta 31s
+  [1150/1352] 158s eta 28s
+  [1175/1352] 161s eta 24s
+  [1200/1352] 175s eta 22s
+  [1225/1352] 189s eta 20s
+  [1250/1352] 210s eta 17s
+  [1275/1352] 250s eta 15s
+  [1300/1352] 285s eta 11s
+  [1325/1352] 322s eta 7s
+  [1350/1352] 359s eta 1s
+  [1352/1352] 362s eta 0s
+[fusion-eval] psnr      pooled=22.96878 weighted=22.96878 groups={'coral': 33.18394, 'uieb': 19.31675, 'euvp': 22.60638}
+[fusion-eval] ssim      pooled=0.84793 weighted=0.84793 groups={'coral': 0.98596, 'uieb': 0.8372, 'euvp': 0.84014}
+[fusion-eval] lpips     pooled=0.23504 weighted=0.23504 groups={'coral': 0.0375, 'uieb': 0.2218, 'euvp': 0.24833}
+[fusion-eval] edge_psnr pooled=22.06020 weighted=22.06020 groups={'coral': 32.05925, 'uieb': 19.01436, 'euvp': 21.66588}
+[fusion-eval] grad_sim  pooled=0.98288 weighted=0.98288 groups={'coral': 0.99939, 'uieb': 0.99235, 'euvp': 0.98115}
+[fusion-eval] uiqm      pooled=0.40823 weighted=0.40823 groups={'coral': 0.40646, 'uieb': 0.23687, 'euvp': 0.42116}
+[fusion-eval] uciqe     pooled=0.30941 weighted=0.30941 groups={'coral': 0.27974, 'uieb': 0.30484, 'euvp': 0.3116}
+[fusion-eval] saved /project/liuziang/ARC-Depth/phys_head/results_E/FUSION_OURS__full.json (362s)
+[fusion40] eval exit=0 2026-12-22 11:15:34
+[fusion40] done 2026-12-22 11:15:34

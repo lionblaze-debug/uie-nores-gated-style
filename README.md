@@ -135,11 +135,14 @@ python scripts/probe_p14_fullmetrics.py \
 Retrain NORES from `Multi-V7-best.pt` (30 epochs, a100x4): see
 `scripts/run_F_nores.sh` and `configs/nores_run_config.json`.
 
-## Status of External Control
+## Same-Data External Control
 
-A same-data FUSION retrain (0.28M params, identical recipe) and the
-val-calibrated gate script were submitted on 2026-12-22; at snapshot time the
-FUSION run was still training. See `docs/RESULTS.md` for the SandBAR
+FUSION (CVPRW 2025, 0.283M params) was retrained from scratch on our 10,814
+train pairs with the NORES recipe (40 epochs, same losses/sampling). On the
+1,352 test pairs it scores **PSNR 22.97 dB** (coral 33.18 / UIEB 19.32 /
+EUVP 22.61), i.e. **-1.17 dB vs the frozen NORES base** and -1.36 dB vs P14,
+with all seven metrics worse. Caveat: 0.28M vs 1.90M parameters, trained from
+scratch. See `docs/RESULTS.md` for the full table and the SandBAR
 leakage-corrected comparison.
 
 ## Citation / Provenance
