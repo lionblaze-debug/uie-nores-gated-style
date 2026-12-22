@@ -1,0 +1,95 @@
+{
+  "args": {
+    "data": "/project/liuziang/datasets/enhance/enhance_dataset",
+    "ckpt": "runs/F_nores/best.pt",
+    "out_dir": "runs/BANDS_smoke",
+    "out_json": "results_E/bands_smoke.json",
+    "test_npz": null,
+    "epochs": 2,
+    "lr": 5e-05,
+    "batch": 4,
+    "crop": 256,
+    "workers": 2,
+    "wd": 0.0001,
+    "perceptual_weight": 0.05,
+    "source_weight": "video=5",
+    "band_edges": [
+      0.25,
+      0.55
+    ],
+    "band_width": 0.06,
+    "val_coral": 1,
+    "val_uieb": 1,
+    "val_euvp": 2,
+    "val_seed": 0,
+    "eval_every": 1,
+    "test_coral": 1,
+    "test_uieb": 1,
+    "test_euvp": 2,
+    "test_seed": 42,
+    "skip_test": true,
+    "skip_val": false,
+    "max_steps": 2,
+    "seed": 42,
+    "amp": true,
+    "device": "cpu",
+    "tag": "fdfef_bands"
+  },
+  "params_old": 1902223,
+  "params_band": 2010639,
+  "step0_maxdiff": 2.384185791015625e-07,
+  "val_base": {
+    "pooled_sample": 26.77242988881948,
+    "groups": {
+      "coral": 36.064257285445606,
+      "uieb": 25.34013169331679,
+      "euvp": 22.84266528825776
+    },
+    "weighted": 23.730736529265272,
+    "n": 4
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.08968207240104675,
+      "seconds": 13.9,
+      "val": {
+        "pooled_sample": 26.680479234986507,
+        "groups": {
+          "coral": 35.55882294355942,
+          "uieb": 25.139710990100667,
+          "euvp": 23.01169150314297
+        },
+        "weighted": 23.838526903239163,
+        "n": 4
+      }
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.1390930637717247,
+      "seconds": 5.9,
+      "val": {
+        "pooled_sample": 26.218622796967505,
+        "groups": {
+          "coral": 34.44865418889301,
+          "uieb": 25.054933878821185,
+          "euvp": 22.685451560077915
+        },
+        "weighted": 23.485274726424414,
+        "n": 4
+      }
+    }
+  ],
+  "best": {
+    "epoch": 1,
+    "val_weighted": 23.838526903239163,
+    "val_pooled_sample": 26.680479234986507,
+    "val_groups": {
+      "coral": 35.55882294355942,
+      "uieb": 25.139710990100667,
+      "euvp": 23.01169150314297
+    }
+  },
+  "test": null,
+  "elapsed_s": 45.4
+}

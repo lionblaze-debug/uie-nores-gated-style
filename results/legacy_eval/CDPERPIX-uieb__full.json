@@ -1,0 +1,62 @@
+{
+  "uieb": {
+    "psnr": 18.079618678606398,
+    "ssim": 0.8069969804099436,
+    "lpips": 0.2734129951659883,
+    "edge_psnr": 18.485726822688935,
+    "grad_sim": 0.9919624473189786,
+    "uiqm": 0.21618242168105767,
+    "uciqe": 0.3126288759519747,
+    "uiqm_in": 0.20929905214101288,
+    "uciqe_in": 0.33604212897556307,
+    "psnr_in": 17.614580812719876,
+    "ssim_in": 0.7819939393006013,
+    "de_ab": 18.018877340166757,
+    "chroma_ratio": 1.1733952569827606,
+    "contrast_ratio": 0.6974217972058928,
+    "dark_grad": 0.6541260146951101,
+    "clip_hi": 0.007496669515128108,
+    "n": 89
+  },
+  "_meta": {
+    "tag": "CDPERPIX-uieb",
+    "split": "test",
+    "protocol": "full",
+    "crop": null,
+    "params_m": 1.824446,
+    "seconds": 137.7,
+    "n_total": 89,
+    "ckpt": "runs/D_perpix/best.pt",
+    "ckpt_meta": {
+      "epoch": 16,
+      "val_loss": 0.07497513527877232,
+      "train_loss": 0.07033542422868777,
+      "wide": true,
+      "deep": true,
+      "perceptual": false,
+      "fdfef": true,
+      "ssm": true,
+      "ssm_d_state": 16,
+      "ssm_expand": 2,
+      "ssm_bidirectional": true,
+      "film": true,
+      "film_mode": "phys"
+    },
+    "lpips_net": "alex"
+  },
+  "ALL": {
+    "psnr": 18.079618678606398,
+    "ssim": 0.8069969804099436,
+    "lpips": 0.2734129951659883,
+    "edge_psnr": 18.485726822688935,
+    "grad_sim": 0.9919624473189786,
+    "uiqm": 0.21618242168105767,
+    "uciqe": 0.3126288759519747,
+    "de_ab": 18.018877340166757,
+    "chroma_ratio": 1.1733952569827606,
+    "contrast_ratio": 0.6974217972058928,
+    "dark_grad": 0.6541260146951101,
+    "clip_hi": 0.007496669515128108,
+    "n": 89
+  }
+}

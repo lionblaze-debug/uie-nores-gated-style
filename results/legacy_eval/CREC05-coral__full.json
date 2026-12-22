@@ -1,0 +1,62 @@
+{
+  "coral": {
+    "psnr": 23.740010070933785,
+    "ssim": 0.9270733071340097,
+    "lpips": 0.14244398696197047,
+    "edge_psnr": 25.440829961152776,
+    "grad_sim": 0.9987538156580978,
+    "uiqm": 0.3094344062565668,
+    "uciqe": 0.23261222010711416,
+    "uiqm_in": 0.30378404906277057,
+    "uciqe_in": 0.2783044556172966,
+    "psnr_in": 20.10125935706509,
+    "ssim_in": 0.9084987559834042,
+    "de_ab": 10.619059536908123,
+    "chroma_ratio": 1.2144766933209188,
+    "contrast_ratio": 0.7399466343828149,
+    "dark_grad": 0.7135196537584871,
+    "clip_hi": 0.00012620530686936933,
+    "n": 74
+  },
+  "_meta": {
+    "tag": "CREC05-coral",
+    "split": "test",
+    "protocol": "full",
+    "crop": null,
+    "params_m": 1.820481,
+    "seconds": 170.7,
+    "n_total": 74,
+    "ckpt": "runs/C_rec05/best.pt",
+    "ckpt_meta": {
+      "epoch": 26,
+      "val_loss": 0.0802568091222873,
+      "train_loss": 0.07502705763909034,
+      "wide": true,
+      "deep": true,
+      "perceptual": false,
+      "fdfef": true,
+      "ssm": true,
+      "ssm_d_state": 16,
+      "ssm_expand": 2,
+      "ssm_bidirectional": true,
+      "film": true,
+      "film_mode": "phys"
+    },
+    "lpips_net": "alex"
+  },
+  "ALL": {
+    "psnr": 23.740010070933785,
+    "ssim": 0.9270733071340097,
+    "lpips": 0.14244398696197047,
+    "edge_psnr": 25.440829961152776,
+    "grad_sim": 0.9987538156580978,
+    "uiqm": 0.3094344062565668,
+    "uciqe": 0.23261222010711416,
+    "de_ab": 10.619059536908123,
+    "chroma_ratio": 1.2144766933209188,
+    "contrast_ratio": 0.7399466343828149,
+    "dark_grad": 0.7135196537584871,
+    "clip_hi": 0.00012620530686936933,
+    "n": 74
+  }
+}

@@ -1,0 +1,55 @@
+[gateval-sbatch] start 2026-12-22 09:02:36 host=g0154 gpu=NVIDIA A100-SXM4-40GB
+[gateval] heads ready d_in=678 (0s)
+[gateval] loading cache results_E/d3_cache_nores.pt
+[gateval] cache loaded tr_X=(2899, 678) te_X=(1352, 678) (50s)
+[gateval] clf 0 hold_bal=1.000 test_acc=0.977 (54s)
+[gateval] clf 1 hold_bal=0.996 test_acc=0.976 (56s)
+[gateval] clf 2 hold_bal=0.995 test_acc=0.980 (59s)
+[gateval] clf 3 hold_bal=0.996 test_acc=0.976 (62s)
+[gateval] clf 4 hold_bal=0.998 test_acc=0.976 (64s)
+[gateval] repro vs d6: {"names_equal": true, "corr": 0.9999999999999967, "mean_abs_diff": 8.716111721263076e-10, "max_abs_diff": 5.960464477539063e-08, "gate_agree_08": 1.0, "gate_new_only": 0, "gate_old_only": 0}
+[gateval] saved clf ens results_E/gate_clf_ens.pt
+[gateval] val images=1352 groups={'coral': 73, 'uieb': 89, 'euvp': 1190}
+[model] FineSSM head ch=48 grid=16 state=16 expand=1 residual=False deg=True colour_op=full3x3 freq=False gate=False fadapter=False dcnres=off (inference returns J only)
+  [50/1352] 91s eta 2369s
+  [100/1352] 115s eta 1434s
+  [150/1352] 138s eta 1106s
+  [200/1352] 162s eta 931s
+  [250/1352] 185s eta 816s
+  [300/1352] 209s eta 732s
+  [350/1352] 232s eta 665s
+  [400/1352] 256s eta 609s
+  [450/1352] 279s eta 560s
+  [500/1352] 303s eta 516s
+  [550/1352] 326s eta 476s
+  [600/1352] 350s eta 439s
+  [650/1352] 373s eta 403s
+  [700/1352] 397s eta 370s
+  [750/1352] 421s eta 338s
+  [800/1352] 444s eta 306s
+  [850/1352] 468s eta 276s
+  [900/1352] 491s eta 247s
+  [950/1352] 516s eta 218s
+  [1000/1352] 542s eta 191s
+  [1050/1352] 567s eta 163s
+  [1100/1352] 593s eta 136s
+  [1150/1352] 618s eta 109s
+  [1200/1352] 666s eta 84s
+  [1250/1352] 755s eta 62s
+  [1300/1352] 951s eta 38s
+  [1350/1352] 1133s eta 2s
+[gateval] val pdom open@0.8=159 by group={'coral': 73, 'uieb': 77, 'euvp': 9}
+[gateval] val weighted base=24.2953 tta=24.3113 style_ungated=24.4441 tau0.8=24.4899
+[tau 0.800] weighted 24.4899 d=+0.0000 open={'coral': 1.0, 'uieb': 0.865, 'euvp': 0.008}
+[tau 0.850] weighted 24.4946 d=+0.0048 open={'coral': 1.0, 'uieb': 0.865, 'euvp': 0.005}
+[tau 0.900] weighted 24.4980 d=+0.0081 open={'coral': 1.0, 'uieb': 0.865, 'euvp': 0.004}
+[tau 0.950] weighted 24.4927 d=+0.0028 open={'coral': 1.0, 'uieb': 0.843, 'euvp': 0.003}
+[tau 0.970] weighted 24.4927 d=+0.0028 open={'coral': 1.0, 'uieb': 0.843, 'euvp': 0.003}
+[tau 0.980] weighted 24.4941 d=+0.0042 open={'coral': 1.0, 'uieb': 0.843, 'euvp': 0.003}
+[tau 0.990] weighted 24.4897 d=-0.0001 open={'coral': 1.0, 'uieb': 0.809, 'euvp': 0.002}
+[tau 0.995] weighted 24.4877 d=-0.0022 open={'coral': 1.0, 'uieb': 0.787, 'euvp': 0.001}
+[tau 0.999] weighted 24.4907 d=+0.0009 open={'coral': 1.0, 'uieb': 0.742, 'euvp': 0.0}
+[tau 1.010] weighted 24.3113 d=-0.1786 open={'coral': 0.0, 'uieb': 0.0, 'euvp': 0.0}
+[gateval] saved results_E/gate_val_p14.json
+[gateval] saved results_E/gate_val_p14.npz
+[gateval-sbatch] exit=0 2026-12-22 09:21:46

@@ -1,0 +1,30 @@
+srun: job 5229669 queued and waiting for resources
+srun: job 5229669 has been allocated resources
+[cond] start 2026-12-20 09:16:37 host=g0138 gpu=NVIDIA A100-SXM4-40GB
+[model] FineSSM head ch=48 grid=16 state=16 expand=1 residual=False deg=True colour_op=full3x3 freq=False gate=False fadapter=False dcnres=off (inference returns J only)
+[cond] train counts(all)={'coral': 587, 'uieb': 712, 'euvp': 9515} probe_train=2499 val=1352
+  [collect] 20/105
+  [collect] 40/105
+  [collect] 60/105
+  [collect] 80/105
+  [collect] 100/105
+  [collect] 20/57
+  [collect] 40/57
+[domain] U        acc=0.883 bal_acc=0.921
+[domain] stem_in  acc=0.875 bal_acc=0.901
+[domain] M_b      acc=0.808 bal_acc=0.865
+[domain] stats    acc=0.718 bal_acc=0.775
+[style] domain_onehot mean R2=0.029 corr=0.017
+[style] stats    mean R2=0.495 corr=0.192 gt_style=0.647
+[style] stem_in  mean R2=0.510 corr=0.221 gt_style=0.654
+[style] U        mean R2=0.485 corr=0.182 gt_style=0.637
+[style] M_b      mean R2=0.440 corr=0.326 gt_style=0.497
+[grad] coral: loss=0.0163 grad_norm=0.2476
+[grad] uieb: loss=0.0731 grad_norm=0.2973
+[grad] euvp: loss=0.0592 grad_norm=0.1591
+[grad] sampler_share {'coral': 0.22299042698678012, 'uieb': 0.05409512232183559, 'euvp': 0.7229144506913843}
+[grad] grad_share {'coral': 0.29632143562870333, 'uieb': 0.08629394555522564, 'euvp': 0.617384618816071}
+[grad] cosine {'coral-uieb': -0.08692172169685364, 'coral-euvp': -0.07406605035066605, 'euvp-uieb': 0.010005110874772072}
+[cond] saved /project/liuziang/ARC-Depth/phys_head/results_E/condition_semantics.json
+[cond] exit=0 2026-12-20 09:17:44
+-rw-r--r-- 1 liuziang liuziang 7994 Dec 20 09:17 /project/liuziang/ARC-Depth/phys_head/results_E/condition_semantics.json

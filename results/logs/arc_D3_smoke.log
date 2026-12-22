@@ -1,0 +1,31 @@
+[D3_nores] start 2026-12-20 10:39:04 host=n0530 gpu=
+[model] FineSSM head ch=48 grid=16 state=16 expand=1 residual=False deg=True colour_op=full3x3 freq=False gate=False fadapter=False dcnres=off (inference returns J only)
+[d3] tag=nores ckpt=/project/liuziang/ARC-Depth/phys_head/runs/F_nores/best.pt probe_train=300 test=100
+/project/liuziang/ARC-Depth/phys_head/probe_gated_style.py:283: RuntimeWarning: Mean of empty slice.
+  f"(coral {p0_ev[ev_groups=='coral'].mean():.3f}, "
+/home/liuziang/project/ARC-Depth/venv/lib64/python3.9/site-packages/numpy/core/_methods.py:129: RuntimeWarning: invalid value encountered in scalar divide
+  ret = ret.dtype.type(ret / rcount)
+/project/liuziang/ARC-Depth/phys_head/probe_gated_style.py:284: RuntimeWarning: Mean of empty slice.
+  f"uieb {p0_ev[ev_groups=='uieb'].mean():.3f}, "
+[d3] baseline crop test PSNR 22.423 (coral nan, uieb nan, euvp 22.423)
+/project/liuziang/ARC-Depth/phys_head/probe_gated_style.py:376: RuntimeWarning: Mean of empty slice.
+  "groups": {g: float(p0_ev[ev_groups == g].mean())
+  [nores mlp] ep4 holdout 22.695 (best 23.006@2) gate_mean=1.000 (3s)
+/project/liuziang/ARC-Depth/phys_head/probe_gated_style.py:354: RuntimeWarning: Mean of empty slice.
+  g: {"mean": float(tgs[ev_groups == g].mean()),
+/home/liuziang/project/ARC-Depth/venv/lib64/python3.9/site-packages/numpy/core/_methods.py:129: RuntimeWarning: invalid value encountered in divide
+  ret = ret.dtype.type(ret / rcount)
+/home/liuziang/project/ARC-Depth/venv/lib64/python3.9/site-packages/numpy/core/fromnumeric.py:3504: RuntimeWarning: Mean of empty slice.
+  return _methods._mean(a, axis=axis, dtype=dtype,
+/project/liuziang/ARC-Depth/phys_head/probe_gated_style.py:356: RuntimeWarning: Mean of empty slice.
+  "frac_open_(>0.5)": float((tgs[ev_groups == g] > 0.5).mean()),
+/project/liuziang/ARC-Depth/phys_head/probe_gated_style.py:357: RuntimeWarning: Mean of empty slice.
+  "frac_closed_(<0.1)": float((tgs[ev_groups == g] < 0.1).mean())}
+[d3] nores mlp  test 22.120 vs_base -0.3028 CI[-0.4948,-0.1329] github={'coral': {'mean': nan, 'median': nan, 'frac_open_(>0.5)': nan, 'frac_closed_(<0.1)': nan}, 'uieb': {'mean': nan, 'median': nan, 'frac_open_(>0.5)': nan, 'frac_closed_(<0.1)': nan}, 'euvp': {'mean': 1.0, 'median': 1.0, 'frac_open_(>0.5)': 1.0, 'frac_closed_(<0.1)': 0.0}} (3s)
+  [nores gate] ep4 holdout 23.014 (best 23.014@4) gate_mean=0.966 (3s)
+[d3] nores gate test 22.168 vs_base -0.2548 CI[-0.4694,-0.0793] github={'coral': {'mean': nan, 'median': nan, 'frac_open_(>0.5)': nan, 'frac_closed_(<0.1)': nan}, 'uieb': {'mean': nan, 'median': nan, 'frac_open_(>0.5)': nan, 'frac_closed_(<0.1)': nan}, 'euvp': {'mean': 0.9589229822158813, 'median': 0.9784010648727417, 'frac_open_(>0.5)': 1.0, 'frac_closed_(<0.1)': 0.0}} (3s)
+[d3] saved /project/liuziang/ARC-Depth/phys_head/results_E/gated_style_nores_per_image.npz
+[d3] saved /project/liuziang/ARC-Depth/phys_head/results_E/gated_style_nores.json
+[D3_nores] exit=0 2026-12-20 10:40:17
+-rw-r--r-- 1 liuziang liuziang 3377 Dec 20 10:40 /project/liuziang/ARC-Depth/phys_head/results_E/gated_style_nores.json
+-rw-r--r-- 1 liuziang liuziang 4608 Dec 20 10:40 /project/liuziang/ARC-Depth/phys_head/results_E/gated_style_nores_per_image.npz

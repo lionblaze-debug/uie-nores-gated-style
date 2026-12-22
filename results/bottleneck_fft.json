@@ -1,0 +1,159 @@
+{
+  "args": {
+    "data": "/project/liuziang/datasets/enhance/enhance_dataset",
+    "ckpt": "runs/F_nores/best.pt",
+    "out_dir": "runs/F_BNFFT",
+    "out_json": "results_E/bottleneck_fft.json",
+    "test_npz": "results_E/bottleneck_fft_test.npz",
+    "base_test_npz": "results_E/stagea_diag.npz",
+    "epochs": 6,
+    "lr": 0.001,
+    "batch": 48,
+    "crop": 256,
+    "workers": 6,
+    "wd": 0.0001,
+    "perceptual_weight": 0.05,
+    "grad_weight": 0.1,
+    "hidden": 0,
+    "no_phase": false,
+    "source_weight": "video=5",
+    "val_coral": 30,
+    "val_uieb": 40,
+    "val_euvp": 60,
+    "val_seed": 0,
+    "eval_every": 1,
+    "test_coral": 74,
+    "test_uieb": 89,
+    "test_euvp": 120,
+    "test_seed": 42,
+    "skip_test": false,
+    "skip_val": false,
+    "max_steps": 0,
+    "seed": 42,
+    "amp": true,
+    "device": "cuda",
+    "tag": "bottleneck_fft"
+  },
+  "params_backbone": 1902223,
+  "params_branch": 66112,
+  "step0_maxdiff": 0.0,
+  "val_base": {
+    "pooled_sample": 25.415749259708807,
+    "groups": {
+      "coral": 35.97368017042533,
+      "uieb": 19.822743914947644,
+      "euvp": 23.865454034191323
+    },
+    "weighted": 24.262057239419597,
+    "n": 130
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.11080103420548969,
+      "train_l1": 0.04225952279236581,
+      "seconds": 182.9,
+      "val": {
+        "pooled_sample": 25.247288440077863,
+        "groups": {
+          "coral": 35.39258896637937,
+          "uieb": 19.811320763420337,
+          "euvp": 23.798616628032125
+        },
+        "weighted": 24.17072063771204,
+        "n": 130
+      }
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.1113563538591067,
+      "train_l1": 0.04233820811741882,
+      "seconds": 148.8,
+      "val": {
+        "pooled_sample": 25.376822089604193,
+        "groups": {
+          "coral": 35.84509126211179,
+          "uieb": 19.822007132829878,
+          "euvp": 23.845897474533274
+        },
+        "weighted": 24.23777180875606,
+        "n": 130
+      }
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.11087143712573581,
+      "train_l1": 0.04180010914802551,
+      "seconds": 151.1,
+      "val": {
+        "pooled_sample": 25.391404080001795,
+        "groups": {
+          "coral": 35.8914091007226,
+          "uieb": 19.985696770543637,
+          "euvp": 23.745206442613497
+        },
+        "weighted": 24.162530877440314,
+        "n": 130
+      }
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.1116007454527749,
+      "train_l1": 0.042289230674505233,
+      "seconds": 162.3,
+      "val": {
+        "pooled_sample": 25.3636369535266,
+        "groups": {
+          "coral": 35.79062310723861,
+          "uieb": 19.91045433013715,
+          "euvp": 23.78559895893023
+        },
+        "weighted": 24.18758410317005,
+        "n": 130
+      }
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.11099196278386646,
+      "train_l1": 0.04197893511917856,
+      "seconds": 164.2,
+      "val": {
+        "pooled_sample": 25.349875876356137,
+        "groups": {
+          "coral": 35.92250700045054,
+          "uieb": 19.81123229758556,
+          "euvp": 23.755989366822657
+        },
+        "weighted": 24.16223117579186,
+        "n": 130
+      }
+    },
+    {
+      "epoch": 6,
+      "train_loss": 0.11241127087010278,
+      "train_l1": 0.04274309948086739,
+      "seconds": 143.3,
+      "val": {
+        "pooled_sample": 25.365042514174093,
+        "groups": {
+          "coral": 35.795835830673425,
+          "uieb": 19.827975597630076,
+          "euvp": 23.8410238002871
+        },
+        "weighted": 24.231182676183632,
+        "n": 130
+      }
+    }
+  ],
+  "best": {
+    "epoch": 0,
+    "val_weighted": 24.262057239419597,
+    "note": "no epoch beat step-0 on val (or val skipped)"
+  },
+  "test": {
+    "skipped": "no val improvement"
+  },
+  "gate_pass": false,
+  "learnable": false,
+  "elapsed_s": 1983.6
+}

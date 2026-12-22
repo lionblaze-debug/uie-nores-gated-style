@@ -1,0 +1,41 @@
+srun: job 5237972 queued and waiting for resources
+srun: job 5237972 has been allocated resources
+[d4] loading cache results_E/d3_cache_nores.pt
+[d4] loaded heads ['mlp', 'gate'] cache=71s
+[d4] dom clf holdout bal_acc=0.996 test argmax acc=0.981 (75s)
+  [oof fold 0] n_val=654 mean_delta=+0.446 frac_pos=0.53 (103s)
+  [oof fold 1] n_val=652 mean_delta=+0.274 frac_pos=0.54 (131s)
+  [oof fold 2] n_val=652 mean_delta=+0.347 frac_pos=0.53 (159s)
+  [oof fold 3] n_val=652 mean_delta=+0.411 frac_pos=0.53 (187s)
+[d4] rel gate: n_oof=2610 pos_rate=0.532 holdout p mean=0.496 test p mean=0.362 test by group={'coral': 0.778, 'uieb': 0.655, 'euvp': 0.314} (190s)
+[d4] wide head holdout 25.896 @ep40 (269s)
+[d4] pca top8 explained=0.959
+[d4] pca head holdout 25.845 @ep14 (355s)
+[d4] rel hard tau selected on holdout: 0.35 (table [(0.25, 1.017), (0.35, 1.018), (0.45, 0.974), (0.5, 0.955), (0.55, 0.95), (0.65, 0.875), (0.75, 0.643)])
+[d4] test    mlp_ungated                  pooled 24.1116 d=-0.0256 CI[-0.0896,+0.0356] p=0.4295 {'coral': 1.868, 'uieb': 0.594, 'euvp': -0.19} gate={'coral': 1.0, 'uieb': 1.0, 'euvp': 1.0}
+[d4] test    mlp_dom_soft                 pooled 24.2343 d=+0.0972 CI[+0.0464,+0.1445] p=0.0002 {'coral': 1.868, 'uieb': 0.566, 'euvp': -0.048} gate={'coral': 1.0, 'uieb': 0.95, 'euvp': 0.02}
+[d4] test    mlp_rel_soft                 pooled 24.2060 d=+0.0688 CI[+0.0186,+0.1160] p=0.0074 {'coral': 1.761, 'uieb': 0.638, 'euvp': -0.079} gate={'coral': 0.78, 'uieb': 0.66, 'euvp': 0.31}
+[d4] test    mlp_rel_hard                 pooled 24.1795 d=+0.0424 CI[-0.0151,+0.0964] p=0.1413 {'coral': 1.868, 'uieb': 0.529, 'euvp': -0.108} gate={'coral': 1.0, 'uieb': 0.75, 'euvp': 0.37}
+[d4] test    mlp_dom_rel_soft             pooled 24.2511 d=+0.1140 CI[+0.0725,+0.1530] p=0.0000 {'coral': 1.761, 'uieb': 0.636, 'euvp': -0.028} gate={'coral': 0.78, 'uieb': 0.65, 'euvp': 0.01}
+[d4] test    mlp_dom_rel_hard             pooled 24.2427 d=+0.1055 CI[+0.0579,+0.1505] p=0.0000 {'coral': 1.868, 'uieb': 0.527, 'euvp': -0.036} gate={'coral': 1.0, 'uieb': 0.74, 'euvp': 0.01}
+[d4] test    gate_ungated                 pooled 24.0890 d=-0.0481 CI[-0.1195,+0.0198] p=0.1735 {'coral': 1.735, 'uieb': 1.007, 'euvp': -0.238} gate={'coral': 0.22, 'uieb': 0.65, 'euvp': 0.26}
+[d4] test    gate_dom_soft                pooled 24.2529 d=+0.1157 CI[+0.0678,+0.1601] p=0.0000 {'coral': 1.735, 'uieb': 0.95, 'euvp': -0.048} gate={'coral': 0.22, 'uieb': 0.61, 'euvp': 0.01}
+[d4] test    gate_rel_soft                pooled 24.1931 d=+0.0560 CI[+0.0005,+0.1075] p=0.0479 {'coral': 1.599, 'uieb': 0.929, 'euvp': -0.105} gate={'coral': 0.17, 'uieb': 0.42, 'euvp': 0.08}
+[d4] test    gate_rel_hard                pooled 24.1667 d=+0.0296 CI[-0.0326,+0.0875] p=0.3256 {'coral': 1.735, 'uieb': 0.879, 'euvp': -0.14} gate={'coral': 0.22, 'uieb': 0.49, 'euvp': 0.09}
+[d4] test    gate_dom_rel_soft            pooled 24.2616 d=+0.1245 CI[+0.0835,+0.1625] p=0.0000 {'coral': 1.599, 'uieb': 0.925, 'euvp': -0.027} gate={'coral': 0.17, 'uieb': 0.42, 'euvp': 0.01}
+[d4] test    gate_dom_rel_hard            pooled 24.2618 d=+0.1246 CI[+0.0789,+0.1668] p=0.0000 {'coral': 1.735, 'uieb': 0.872, 'euvp': -0.032} gate={'coral': 0.22, 'uieb': 0.48, 'euvp': 0.01}
+[d4] test    wide_ungated                 pooled 24.1362 d=-0.0010 CI[-0.0647,+0.0614] p=0.9757 {'coral': 1.858, 'uieb': 0.712, 'euvp': -0.17} gate={'coral': 1.0, 'uieb': 1.0, 'euvp': 1.0}
+[d4] test    wide_dom_soft                pooled 24.2503 d=+0.1132 CI[+0.0639,+0.1602] p=0.0001 {'coral': 1.858, 'uieb': 0.704, 'euvp': -0.04} gate={'coral': 1.0, 'uieb': 0.95, 'euvp': 0.02}
+[d4] test    wide_rel_soft                pooled 24.2230 d=+0.0859 CI[+0.0381,+0.1331] p=0.0005 {'coral': 1.852, 'uieb': 0.718, 'euvp': -0.071} gate={'coral': 0.78, 'uieb': 0.66, 'euvp': 0.31}
+[d4] test    wide_rel_hard                pooled 24.1822 d=+0.0450 CI[-0.0117,+0.0993] p=0.1172 {'coral': 1.858, 'uieb': 0.535, 'euvp': -0.104} gate={'coral': 1.0, 'uieb': 0.75, 'euvp': 0.37}
+[d4] test    wide_dom_rel_soft            pooled 24.2701 d=+0.1330 CI[+0.0931,+0.1731] p=0.0000 {'coral': 1.852, 'uieb': 0.719, 'euvp': -0.018} gate={'coral': 0.78, 'uieb': 0.65, 'euvp': 0.01}
+[d4] test    wide_dom_rel_hard            pooled 24.2517 d=+0.1145 CI[+0.0683,+0.1592] p=0.0000 {'coral': 1.858, 'uieb': 0.537, 'euvp': -0.026} gate={'coral': 1.0, 'uieb': 0.74, 'euvp': 0.01}
+[d4] test    pca_ungated                  pooled 24.1622 d=+0.0250 CI[-0.0264,+0.0750] p=0.3399 {'coral': 1.42, 'uieb': 0.856, 'euvp': -0.124} gate={'coral': 1.0, 'uieb': 1.0, 'euvp': 1.0}
+[d4] test    pca_dom_soft                 pooled 24.2498 d=+0.1126 CI[+0.0761,+0.1478] p=0.0000 {'coral': 1.42, 'uieb': 0.861, 'euvp': -0.025} gate={'coral': 1.0, 'uieb': 0.95, 'euvp': 0.02}
+[d4] test    pca_rel_soft                 pooled 24.2266 d=+0.0895 CI[+0.0534,+0.1251] p=0.0000 {'coral': 1.464, 'uieb': 0.802, 'euvp': -0.049} gate={'coral': 0.78, 'uieb': 0.66, 'euvp': 0.31}
+[d4] test    pca_rel_hard                 pooled 24.2071 d=+0.0700 CI[+0.0279,+0.1106] p=0.0007 {'coral': 1.42, 'uieb': 0.807, 'euvp': -0.069} gate={'coral': 1.0, 'uieb': 0.75, 'euvp': 0.37}
+[d4] test    pca_dom_rel_soft             pooled 24.2566 d=+0.1194 CI[+0.0904,+0.1486] p=0.0000 {'coral': 1.464, 'uieb': 0.803, 'euvp': -0.015} gate={'coral': 0.78, 'uieb': 0.65, 'euvp': 0.01}
+[d4] test    pca_dom_rel_hard             pooled 24.2503 d=+0.1131 CI[+0.0799,+0.1459] p=0.0000 {'coral': 1.42, 'uieb': 0.809, 'euvp': -0.02} gate={'coral': 1.0, 'uieb': 0.74, 'euvp': 0.01}
+[d4] saved results_E/d4_nores.json
+[d4] saved results_E/d4_nores.npz
+[d4] saved heads results_E/d4_nores_extra_heads.pt

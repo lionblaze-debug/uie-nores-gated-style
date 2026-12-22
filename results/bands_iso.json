@@ -1,0 +1,364 @@
+{
+  "args": {
+    "data": "/project/liuziang/datasets/enhance/enhance_dataset",
+    "ckpt": "runs/F_nores/best.pt",
+    "out_dir": "runs/F_BANDS_ISO",
+    "out_json": "results_E/bands_iso.json",
+    "test_npz": "results_E/bands_iso_test.npz",
+    "base_test_npz": "results_E/stagea_diag.npz",
+    "epochs": 6,
+    "lr": 0.0002,
+    "batch": 48,
+    "crop": 256,
+    "workers": 6,
+    "wd": 0.0001,
+    "perceptual_weight": 0.05,
+    "source_weight": "video=5",
+    "band_edges": [
+      0.25,
+      0.55
+    ],
+    "band_width": 0.06,
+    "val_coral": 30,
+    "val_uieb": 40,
+    "val_euvp": 60,
+    "val_seed": 0,
+    "eval_every": 1,
+    "test_coral": 74,
+    "test_uieb": 89,
+    "test_euvp": 120,
+    "test_seed": 42,
+    "skip_test": false,
+    "skip_val": false,
+    "max_steps": 0,
+    "seed": 42,
+    "amp": true,
+    "device": "cuda",
+    "tag": "fdfef_bands_iso"
+  },
+  "params_old": 1902223,
+  "params_band": 2010639,
+  "params_trainable": 162624,
+  "params_frozen": 1848015,
+  "trainable_names": [
+    "net.enc1.fdfef.band_amp.0.0.weight",
+    "net.enc1.fdfef.band_amp.0.0.bias",
+    "net.enc1.fdfef.band_amp.0.2.weight",
+    "net.enc1.fdfef.band_amp.0.2.bias",
+    "net.enc1.fdfef.band_amp.1.0.weight",
+    "net.enc1.fdfef.band_amp.1.0.bias",
+    "net.enc1.fdfef.band_amp.1.2.weight",
+    "net.enc1.fdfef.band_amp.1.2.bias",
+    "net.enc1.fdfef.band_amp.2.0.weight",
+    "net.enc1.fdfef.band_amp.2.0.bias",
+    "net.enc1.fdfef.band_amp.2.2.weight",
+    "net.enc1.fdfef.band_amp.2.2.bias",
+    "net.enc1.fdfef.band_phase.0.0.weight",
+    "net.enc1.fdfef.band_phase.0.0.bias",
+    "net.enc1.fdfef.band_phase.0.2.weight",
+    "net.enc1.fdfef.band_phase.0.2.bias",
+    "net.enc1.fdfef.band_phase.1.0.weight",
+    "net.enc1.fdfef.band_phase.1.0.bias",
+    "net.enc1.fdfef.band_phase.1.2.weight",
+    "net.enc1.fdfef.band_phase.1.2.bias",
+    "net.enc1.fdfef.band_phase.2.0.weight",
+    "net.enc1.fdfef.band_phase.2.0.bias",
+    "net.enc1.fdfef.band_phase.2.2.weight",
+    "net.enc1.fdfef.band_phase.2.2.bias",
+    "net.enc2.fdfef.band_amp.0.0.weight",
+    "net.enc2.fdfef.band_amp.0.0.bias",
+    "net.enc2.fdfef.band_amp.0.2.weight",
+    "net.enc2.fdfef.band_amp.0.2.bias",
+    "net.enc2.fdfef.band_amp.1.0.weight",
+    "net.enc2.fdfef.band_amp.1.0.bias",
+    "net.enc2.fdfef.band_amp.1.2.weight",
+    "net.enc2.fdfef.band_amp.1.2.bias",
+    "net.enc2.fdfef.band_amp.2.0.weight",
+    "net.enc2.fdfef.band_amp.2.0.bias",
+    "net.enc2.fdfef.band_amp.2.2.weight",
+    "net.enc2.fdfef.band_amp.2.2.bias",
+    "net.enc2.fdfef.band_phase.0.0.weight",
+    "net.enc2.fdfef.band_phase.0.0.bias",
+    "net.enc2.fdfef.band_phase.0.2.weight",
+    "net.enc2.fdfef.band_phase.0.2.bias",
+    "net.enc2.fdfef.band_phase.1.0.weight",
+    "net.enc2.fdfef.band_phase.1.0.bias",
+    "net.enc2.fdfef.band_phase.1.2.weight",
+    "net.enc2.fdfef.band_phase.1.2.bias",
+    "net.enc2.fdfef.band_phase.2.0.weight",
+    "net.enc2.fdfef.band_phase.2.0.bias",
+    "net.enc2.fdfef.band_phase.2.2.weight",
+    "net.enc2.fdfef.band_phase.2.2.bias",
+    "net.enc3.fdfef.band_amp.0.0.weight",
+    "net.enc3.fdfef.band_amp.0.0.bias",
+    "net.enc3.fdfef.band_amp.0.2.weight",
+    "net.enc3.fdfef.band_amp.0.2.bias",
+    "net.enc3.fdfef.band_amp.1.0.weight",
+    "net.enc3.fdfef.band_amp.1.0.bias",
+    "net.enc3.fdfef.band_amp.1.2.weight",
+    "net.enc3.fdfef.band_amp.1.2.bias",
+    "net.enc3.fdfef.band_amp.2.0.weight",
+    "net.enc3.fdfef.band_amp.2.0.bias",
+    "net.enc3.fdfef.band_amp.2.2.weight",
+    "net.enc3.fdfef.band_amp.2.2.bias",
+    "net.enc3.fdfef.band_phase.0.0.weight",
+    "net.enc3.fdfef.band_phase.0.0.bias",
+    "net.enc3.fdfef.band_phase.0.2.weight",
+    "net.enc3.fdfef.band_phase.0.2.bias",
+    "net.enc3.fdfef.band_phase.1.0.weight",
+    "net.enc3.fdfef.band_phase.1.0.bias",
+    "net.enc3.fdfef.band_phase.1.2.weight",
+    "net.enc3.fdfef.band_phase.1.2.bias",
+    "net.enc3.fdfef.band_phase.2.0.weight",
+    "net.enc3.fdfef.band_phase.2.0.bias",
+    "net.enc3.fdfef.band_phase.2.2.weight",
+    "net.enc3.fdfef.band_phase.2.2.bias",
+    "net.dec2.fdfef.band_amp.0.0.weight",
+    "net.dec2.fdfef.band_amp.0.0.bias",
+    "net.dec2.fdfef.band_amp.0.2.weight",
+    "net.dec2.fdfef.band_amp.0.2.bias",
+    "net.dec2.fdfef.band_amp.1.0.weight",
+    "net.dec2.fdfef.band_amp.1.0.bias",
+    "net.dec2.fdfef.band_amp.1.2.weight",
+    "net.dec2.fdfef.band_amp.1.2.bias",
+    "net.dec2.fdfef.band_amp.2.0.weight",
+    "net.dec2.fdfef.band_amp.2.0.bias",
+    "net.dec2.fdfef.band_amp.2.2.weight",
+    "net.dec2.fdfef.band_amp.2.2.bias",
+    "net.dec2.fdfef.band_phase.0.0.weight",
+    "net.dec2.fdfef.band_phase.0.0.bias",
+    "net.dec2.fdfef.band_phase.0.2.weight",
+    "net.dec2.fdfef.band_phase.0.2.bias",
+    "net.dec2.fdfef.band_phase.1.0.weight",
+    "net.dec2.fdfef.band_phase.1.0.bias",
+    "net.dec2.fdfef.band_phase.1.2.weight",
+    "net.dec2.fdfef.band_phase.1.2.bias",
+    "net.dec2.fdfef.band_phase.2.0.weight",
+    "net.dec2.fdfef.band_phase.2.0.bias",
+    "net.dec2.fdfef.band_phase.2.2.weight",
+    "net.dec2.fdfef.band_phase.2.2.bias",
+    "net.dec1.fdfef.band_amp.0.0.weight",
+    "net.dec1.fdfef.band_amp.0.0.bias",
+    "net.dec1.fdfef.band_amp.0.2.weight",
+    "net.dec1.fdfef.band_amp.0.2.bias",
+    "net.dec1.fdfef.band_amp.1.0.weight",
+    "net.dec1.fdfef.band_amp.1.0.bias",
+    "net.dec1.fdfef.band_amp.1.2.weight",
+    "net.dec1.fdfef.band_amp.1.2.bias",
+    "net.dec1.fdfef.band_amp.2.0.weight",
+    "net.dec1.fdfef.band_amp.2.0.bias",
+    "net.dec1.fdfef.band_amp.2.2.weight",
+    "net.dec1.fdfef.band_amp.2.2.bias",
+    "net.dec1.fdfef.band_phase.0.0.weight",
+    "net.dec1.fdfef.band_phase.0.0.bias",
+    "net.dec1.fdfef.band_phase.0.2.weight",
+    "net.dec1.fdfef.band_phase.0.2.bias",
+    "net.dec1.fdfef.band_phase.1.0.weight",
+    "net.dec1.fdfef.band_phase.1.0.bias",
+    "net.dec1.fdfef.band_phase.1.2.weight",
+    "net.dec1.fdfef.band_phase.1.2.bias",
+    "net.dec1.fdfef.band_phase.2.0.weight",
+    "net.dec1.fdfef.band_phase.2.0.bias",
+    "net.dec1.fdfef.band_phase.2.2.weight",
+    "net.dec1.fdfef.band_phase.2.2.bias"
+  ],
+  "step0_maxdiff": 2.384185791015625e-07,
+  "val_base": {
+    "pooled_sample": 25.415823345894367,
+    "groups": {
+      "coral": 35.97387300149999,
+      "uieb": 19.823129845290467,
+      "euvp": 23.86526085182749
+    },
+    "weighted": 24.261923307074508,
+    "n": 130
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.11074345045619541,
+      "seconds": 661.1,
+      "val": {
+        "pooled_sample": 25.387215363904172,
+        "groups": {
+          "coral": 35.851143773837435,
+          "uieb": 19.994847475862333,
+          "euvp": 23.75016308429877
+        },
+        "weighted": 24.1652884407152,
+        "n": 130
+      }
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.11131546096669304,
+      "seconds": 535.0,
+      "val": {
+        "pooled_sample": 25.370182469328604,
+        "groups": {
+          "coral": 35.85673693666136,
+          "uieb": 20.02275860769323,
+          "euvp": 23.69185447675249
+        },
+        "weighted": 24.116153122970672,
+        "n": 130
+      }
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.11080259170797135,
+      "seconds": 537.2,
+      "val": {
+        "pooled_sample": 25.393312088981173,
+        "groups": {
+          "coral": 35.84223730438864,
+          "uieb": 20.047089038218694,
+          "euvp": 23.732998181785756
+        },
+        "weighted": 24.15314446972595,
+        "n": 130
+      }
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.11150657799508837,
+      "seconds": 535.5,
+      "val": {
+        "pooled_sample": 25.415084576725224,
+        "groups": {
+          "coral": 35.80793502946891,
+          "uieb": 20.17129731338456,
+          "euvp": 23.714517525913823
+        },
+        "weighted": 24.143190822029187,
+        "n": 130
+      }
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.11087113734748628,
+      "seconds": 525.8,
+      "val": {
+        "pooled_sample": 25.393270214694176,
+        "groups": {
+          "coral": 35.89638678333186,
+          "uieb": 20.040338164199085,
+          "euvp": 23.71033329737206
+        },
+        "weighted": 24.135731515647674,
+        "n": 130
+      }
+    },
+    {
+      "epoch": 6,
+      "train_loss": 0.11226661642392477,
+      "seconds": 519.5,
+      "val": {
+        "pooled_sample": 25.416780917925635,
+        "groups": {
+          "coral": 35.78634386433465,
+          "uieb": 20.11293428709198,
+          "euvp": 23.767897198610232
+        },
+        "weighted": 24.185111217943426,
+        "n": 130
+      }
+    }
+  ],
+  "best": {
+    "epoch": 0,
+    "val_weighted": 24.261923307074508,
+    "note": "no epoch beat step-0 on val (or val skipped)"
+  },
+  "test": {
+    "skipped": "no val improvement"
+  },
+  "band_stats_best": {
+    "per_module": {
+      "net.enc1.fdfef.band_amp": {
+        "drift": {
+          "0": 0.0,
+          "1": 0.0,
+          "2": 0.0
+        },
+        "band_spread": 0.0
+      },
+      "net.enc1.fdfef.band_phase": {
+        "drift": {
+          "0": 0.0,
+          "1": 0.0,
+          "2": 0.0
+        },
+        "band_spread": 0.0
+      },
+      "net.enc2.fdfef.band_amp": {
+        "drift": {
+          "0": 0.0,
+          "1": 0.0,
+          "2": 0.0
+        },
+        "band_spread": 0.0
+      },
+      "net.enc2.fdfef.band_phase": {
+        "drift": {
+          "0": 0.0,
+          "1": 0.0,
+          "2": 0.0
+        },
+        "band_spread": 0.0
+      },
+      "net.enc3.fdfef.band_amp": {
+        "drift": {
+          "0": 0.0,
+          "1": 0.0,
+          "2": 0.0
+        },
+        "band_spread": 0.0
+      },
+      "net.enc3.fdfef.band_phase": {
+        "drift": {
+          "0": 0.0,
+          "1": 0.0,
+          "2": 0.0
+        },
+        "band_spread": 0.0
+      },
+      "net.dec2.fdfef.band_amp": {
+        "drift": {
+          "0": 0.0,
+          "1": 0.0,
+          "2": 0.0
+        },
+        "band_spread": 0.0
+      },
+      "net.dec2.fdfef.band_phase": {
+        "drift": {
+          "0": 0.0,
+          "1": 0.0,
+          "2": 0.0
+        },
+        "band_spread": 0.0
+      },
+      "net.dec1.fdfef.band_amp": {
+        "drift": {
+          "0": 0.0,
+          "1": 0.0,
+          "2": 0.0
+        },
+        "band_spread": 0.0
+      },
+      "net.dec1.fdfef.band_phase": {
+        "drift": {
+          "0": 0.0,
+          "1": 0.0,
+          "2": 0.0
+        },
+        "band_spread": 0.0
+      }
+    },
+    "mean_drift": 0.0,
+    "mean_spread": 0.0
+  },
+  "gate_pass": false,
+  "elapsed_s": 4865.8
+}

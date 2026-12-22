@@ -1,0 +1,256 @@
+{
+  "config": {
+    "ckpt": "runs/F_nores/best.pt",
+    "device": "cuda",
+    "train_counts": {
+      "coral": 250,
+      "uieb": 300,
+      "euvp": 600
+    },
+    "test_counts": {
+      "coral": 74,
+      "uieb": 89,
+      "euvp": 120
+    },
+    "fit": 977,
+    "holdout": 173,
+    "hid": 128,
+    "epochs": 120,
+    "lr": 0.001,
+    "seed": 0,
+    "holdout_frac": 0.15
+  },
+  "holdout_base": {
+    "sel": 24.38871090119911,
+    "groups": {
+      "coral": 35.54885218497982,
+      "uieb": 20.790925116010815,
+      "euvp": 23.963439647945947
+    }
+  },
+  "holdout_table": [
+    {
+      "variant": "mse",
+      "wd": 0.0001,
+      "best_epoch": 10,
+      "holdout_sel": 14.166547092104615,
+      "holdout_groups": {
+        "coral": 36.182747742276874,
+        "uieb": 22.106048026064776,
+        "euvp": 23.572926880805035
+      },
+      "holdout_deltas": {
+        "coral": 0.6338955572970519,
+        "uieb": 1.3151229100539616,
+        "euvp": -0.3905127671409119
+      },
+      "guardrail_ok": false
+    },
+    {
+      "variant": "mse",
+      "wd": 0.001,
+      "best_epoch": 10,
+      "holdout_sel": 14.166556528466018,
+      "holdout_groups": {
+        "coral": 36.182765573592825,
+        "uieb": 22.106054531433447,
+        "euvp": 23.572936014081254
+      },
+      "holdout_deltas": {
+        "coral": 0.6339133886130028,
+        "uieb": 1.315129415422632,
+        "euvp": -0.390503633864693
+      },
+      "guardrail_ok": false
+    },
+    {
+      "variant": "pmse",
+      "wd": 0.0001,
+      "best_epoch": 6,
+      "holdout_sel": 14.385164882845185,
+      "holdout_groups": {
+        "coral": 36.30486397302103,
+        "uieb": 21.625316656481964,
+        "euvp": 23.849898910997677
+      },
+      "holdout_deltas": {
+        "coral": 0.7560117880412065,
+        "uieb": 0.8343915404711488,
+        "euvp": -0.11354073694826994
+      },
+      "guardrail_ok": false
+    },
+    {
+      "variant": "pmse",
+      "wd": 0.001,
+      "best_epoch": 6,
+      "holdout_sel": 14.385165659896398,
+      "holdout_groups": {
+        "coral": 36.304854726412856,
+        "uieb": 21.625313420977964,
+        "euvp": 23.84990061224419
+      },
+      "holdout_deltas": {
+        "coral": 0.756002541433034,
+        "uieb": 0.834388304967149,
+        "euvp": -0.11353903570175561
+      },
+      "guardrail_ok": false
+    },
+    {
+      "variant": "gated_mse",
+      "wd": 0.0001,
+      "best_epoch": 8,
+      "holdout_sel": 14.224600994565783,
+      "holdout_groups": {
+        "coral": 35.91588289441883,
+        "uieb": 22.01513509053919,
+        "euvp": 23.66235339563327
+      },
+      "holdout_deltas": {
+        "coral": 0.36703070943900684,
+        "uieb": 1.2242099745283745,
+        "euvp": -0.3010862523126754
+      },
+      "guardrail_ok": false
+    },
+    {
+      "variant": "gated_mse",
+      "wd": 0.001,
+      "best_epoch": 8,
+      "holdout_sel": 14.224609478577133,
+      "holdout_groups": {
+        "coral": 35.91591085069373,
+        "uieb": 22.015135750545028,
+        "euvp": 23.66236125339482
+      },
+      "holdout_deltas": {
+        "coral": 0.36705866571390544,
+        "uieb": 1.224210634534213,
+        "euvp": -0.3010783945511264
+      },
+      "guardrail_ok": false
+    },
+    {
+      "variant": "gated_pmse",
+      "wd": 0.0001,
+      "best_epoch": 2,
+      "holdout_sel": 14.332250521763449,
+      "holdout_groups": {
+        "coral": 35.92688706953315,
+        "uieb": 21.284908942065325,
+        "euvp": 23.83873521146755
+      },
+      "holdout_deltas": {
+        "coral": 0.3780348845533297,
+        "uieb": 0.4939838260545102,
+        "euvp": -0.12470443647839602
+      },
+      "guardrail_ok": false
+    },
+    {
+      "variant": "gated_pmse",
+      "wd": 0.001,
+      "best_epoch": 2,
+      "holdout_sel": 14.33225087298662,
+      "holdout_groups": {
+        "coral": 35.926886597379955,
+        "uieb": 21.284908533933027,
+        "euvp": 23.838735670775232
+      },
+      "holdout_deltas": {
+        "coral": 0.37803441240013314,
+        "uieb": 0.49398341792221245,
+        "euvp": -0.12470397717071435
+      },
+      "guardrail_ok": false
+    }
+  ],
+  "chosen": {
+    "variant": "pmse",
+    "wd": 0.001,
+    "best_epoch": 6,
+    "holdout_sel": 14.385165659896398,
+    "holdout_groups": {
+      "coral": 36.304854726412856,
+      "uieb": 21.625313420977964,
+      "euvp": 23.84990061224419
+    },
+    "holdout_deltas": {
+      "coral": 0.756002541433034,
+      "uieb": 0.834388304967149,
+      "euvp": -0.11353903570175561
+    },
+    "guardrail_ok": false
+  },
+  "test": {
+    "moments_base": {
+      "pooled": 25.362725994569214,
+      "groups": {
+        "coral": 35.37257195489847,
+        "uieb": 19.840497443845866,
+        "euvp": 23.28564049415265
+      }
+    },
+    "moments_head": {
+      "pooled": 25.82974146645418,
+      "groups": {
+        "coral": 36.337334105247216,
+        "uieb": 20.852292663049138,
+        "euvp": 23.04166720172388
+      }
+    },
+    "oracle_affine_moments": {
+      "pooled": 29.932532376997067,
+      "groups": {
+        "coral": 37.691529588908665,
+        "uieb": 28.517031105681628,
+        "euvp": 26.19764753921054
+      }
+    },
+    "chosen": {
+      "variant": "pmse",
+      "wd": 0.001,
+      "best_epoch": 6,
+      "holdout_sel": 14.385165659896398,
+      "holdout_groups": {
+        "coral": 36.304854726412856,
+        "uieb": 21.625313420977964,
+        "euvp": 23.84990061224419
+      },
+      "holdout_deltas": {
+        "coral": 0.756002541433034,
+        "uieb": 0.834388304967149,
+        "euvp": -0.11353903570175561
+      },
+      "guardrail_ok": false
+    },
+    "actual": {
+      "base": {
+        "pooled": 25.362725935023978,
+        "groups": {
+          "coral": 35.37257196302819,
+          "uieb": 19.840497413977797,
+          "euvp": 23.28564037086397
+        }
+      },
+      "head": {
+        "pooled": 25.83789051054843,
+        "groups": {
+          "coral": 36.35385877232662,
+          "uieb": 20.859743823709557,
+          "euvp": 23.04516887519071
+        }
+      },
+      "delta": {
+        "pooled": 0.4751645755244503,
+        "groups": {
+          "coral": 0.981286809298427,
+          "uieb": 1.0192464097317626,
+          "euvp": -0.24047149567325857
+        }
+      }
+    }
+  },
+  "elapsed_s": 1484.7
+}

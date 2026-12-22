@@ -1,0 +1,35 @@
+srun: job 5230890 queued and waiting for resources
+srun: job 5230890 has been allocated resources
+[model] FineSSM head ch=48 grid=16 state=16 expand=1 residual=False deg=True colour_op=full3x3 freq=False gate=False fadapter=False dcnres=off (inference returns J only)
+[d3] tag=nores_cropfeat ckpt=runs/F_nores/best.pt probe_train=2899 test=1352
+  [collect nores_cropfeat] 25/182 (11s)
+  [collect nores_cropfeat] 50/182 (19s)
+  [collect nores_cropfeat] 75/182 (27s)
+  [collect nores_cropfeat] 100/182 (35s)
+  [collect nores_cropfeat] 125/182 (43s)
+  [collect nores_cropfeat] 150/182 (51s)
+  [collect nores_cropfeat] 175/182 (59s)
+  [collect nores_cropfeat] 25/85 (10s)
+  [collect nores_cropfeat] 50/85 (18s)
+  [collect nores_cropfeat] 75/85 (26s)
+[d3] baseline crop test PSNR 23.882 (coral 35.060, uieb 20.697, euvp 23.425)
+  [nores_cropfeat mlp] ep10 holdout 25.298 (best 25.490@8) gate_mean=1.000 (20s)
+  [nores_cropfeat mlp] ep16 holdout 25.694 (best 25.694@16) gate_mean=1.000 (31s)
+  [nores_cropfeat mlp] ep18 holdout 25.658 (best 25.694@16) gate_mean=1.000 (35s)
+  [nores_cropfeat mlp] ep20 holdout 25.449 (best 25.694@16) gate_mean=1.000 (39s)
+  [nores_cropfeat mlp] ep30 holdout 25.566 (best 25.694@16) gate_mean=1.000 (58s)
+  [nores_cropfeat mlp] ep40 holdout 25.604 (best 25.694@16) gate_mean=1.000 (77s)
+[d3] nores_cropfeat mlp  test 23.890 vs_base +0.0075 CI[-0.0567,+0.0690] github={'coral': {'mean': 1.0, 'median': 1.0, 'frac_open_(>0.5)': 1.0, 'frac_closed_(<0.1)': 0.0}, 'uieb': {'mean': 1.0, 'median': 1.0, 'frac_open_(>0.5)': 1.0, 'frac_closed_(<0.1)': 0.0}, 'euvp': {'mean': 1.0, 'median': 1.0, 'frac_open_(>0.5)': 1.0, 'frac_closed_(<0.1)': 0.0}} (78s)
+  [nores_cropfeat gate] ep10 holdout 25.550 (best 25.580@8) gate_mean=1.000 (19s)
+  [nores_cropfeat gate] ep16 holdout 25.432 (best 25.580@8) gate_mean=0.825 (31s)
+  [nores_cropfeat gate] ep18 holdout 25.658 (best 25.658@18) gate_mean=0.549 (35s)
+  [nores_cropfeat gate] ep20 holdout 25.607 (best 25.658@18) gate_mean=0.464 (38s)
+  [nores_cropfeat gate] ep30 holdout 25.662 (best 25.728@26) gate_mean=0.372 (58s)
+  [nores_cropfeat gate] ep40 holdout 25.705 (best 25.794@38) gate_mean=0.316 (78s)
+[d3] nores_cropfeat gate test 23.985 vs_base +0.1030 CI[+0.0298,+0.1766] github={'coral': {'mean': 0.12287099659442902, 'median': 0.11741658300161362, 'frac_open_(>0.5)': 0.0, 'frac_closed_(<0.1)': 0.05405405405405406}, 'uieb': {'mean': 0.524546205997467, 'median': 0.523176372051239, 'frac_open_(>0.5)': 0.550561797752809, 'frac_closed_(<0.1)': 0.0}, 'euvp': {'mean': 0.22678688168525696, 'median': 0.12503188848495483, 'frac_open_(>0.5)': 0.16989066442388562, 'frac_closed_(<0.1)': 0.4701429772918419}} (78s)
+[d3] saved heads results_E/gated_style_nores_heads.pt
+[d3] full-image eval start (nores_cropfeat)
+  [full nores_cropfeat] 100/120 (129s)
+[d3] full done (174s) base=25.859 methods={'mlp': 25.144, 'gate': 25.522}
+[d3] saved results_E/gated_style_nores_cropfeat_per_image.npz
+[d3] saved results_E/gated_style_nores_cropfeat.json

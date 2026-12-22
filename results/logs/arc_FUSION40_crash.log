@@ -1,0 +1,44 @@
+[fusion40] start 2026-12-22 08:43:06 host=g0165 gpu=NVIDIA A100-SXM4-40GB
+[fusion] NVIDIA A100-SXM4-40GB 39.5 GB | torch 2.1.2+cu121 amp=True
+[data] train pairs=10814 val pairs=1352
+[sample] effective euvp_dark:33.5% euvp_in:22.4% euvp_sc:13.2% euvp_test:3.1% uieb:5.4% video:22.3%
+Enhanced Color correction module with Frequency-Aware Attention for underwater images
+/home/liuziang/project/ARC-Depth/venv/lib64/python3.9/site-packages/torch/nn/init.py:412: UserWarning: Initializing zero-element tensors is a no-op
+  warnings.warn("Initializing zero-element tensors is a no-op")
+[fusion] params=283154 (0.283 M)
+/home/liuziang/project/ARC-Depth/venv/lib64/python3.9/site-packages/torch/nn/modules/linear.py:114: UserWarning: An output with one or more elements was resized since it had shape [48, 1], which does not match the required output shape [1]. This behavior is deprecated, and in a future PyTorch release outputs will not be resized unless they have zero elements. You can explicitly reuse an out tensor t by resizing it, inplace, to zero elements with t.resize_(0). (Triggered internally at ../aten/src/ATen/native/Resize.cpp:28.)
+  return F.linear(input, self.weight, self.bias)
+Traceback (most recent call last):
+  File "/project/liuziang/ARC-Depth/phys_head/train_fusion_ours.py", line 150, in <module>
+    main()
+  File "/project/liuziang/ARC-Depth/phys_head/train_fusion_ours.py", line 130, in main
+    train_loss = v7.run_epoch(model, teg.progress(train_loader, args.log_every, "[ep%d] train " % epoch),
+  File "/project/liuziang/ARC-Depth/phys_head/train_rgb_v7.py", line 585, in run_epoch
+    output = model(rgb)
+  File "/home/liuziang/project/ARC-Depth/venv/lib64/python3.9/site-packages/torch/nn/modules/module.py", line 1518, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/home/liuziang/project/ARC-Depth/venv/lib64/python3.9/site-packages/torch/nn/modules/module.py", line 1527, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/project/liuziang/ARC-Depth/phys_head/fusion_src/network.py", line 108, in forward
+    fused_1 = self.fusion_r(l3_1, freq_1)
+  File "/home/liuziang/project/ARC-Depth/venv/lib64/python3.9/site-packages/torch/nn/modules/module.py", line 1518, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/home/liuziang/project/ARC-Depth/venv/lib64/python3.9/site-packages/torch/nn/modules/module.py", line 1527, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/project/liuziang/ARC-Depth/phys_head/fusion_src/frequency.py", line 81, in forward
+    attended_spatial = self.spatial_attention(spatial_features)
+  File "/home/liuziang/project/ARC-Depth/venv/lib64/python3.9/site-packages/torch/nn/modules/module.py", line 1518, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/home/liuziang/project/ARC-Depth/venv/lib64/python3.9/site-packages/torch/nn/modules/module.py", line 1527, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/project/liuziang/ARC-Depth/phys_head/fusion_src/attention.py", line 94, in forward
+    x_out = self.ChannelGate(x)
+  File "/home/liuziang/project/ARC-Depth/venv/lib64/python3.9/site-packages/torch/nn/modules/module.py", line 1518, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/home/liuziang/project/ARC-Depth/venv/lib64/python3.9/site-packages/torch/nn/modules/module.py", line 1527, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/project/liuziang/ARC-Depth/phys_head/fusion_src/attention.py", line 65, in forward
+    scale = torch.sigmoid(channel_att_sum).unsqueeze(2).unsqueeze(3).expand_as(x)
+IndexError: Dimension out of range (expected to be in range of [-2, 1], but got 2)
+[fusion40] train exit=1 2026-12-22 08:44:53
+[fusion40] done 2026-12-22 08:44:53

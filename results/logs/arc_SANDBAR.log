@@ -1,0 +1,75 @@
+/home/liuziang/project/ARC-Depth/venv/lib64/python3.9/site-packages/torch/_utils.py:831: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.  To access UntypedStorage directly, use tensor.untyped_storage() instead of tensor.storage()
+  return self.fget.__get__(instance, owner)()
+[sbar] loaded SandBAR 24.088M on cuda (1s)
+[sbar] evaluating 1352 pairs crop=0 full_metrics=True
+Setting up [LPIPS] perceptual loss: trunk [alex], v[0.1], spatial [off]
+/home/liuziang/project/ARC-Depth/venv/lib64/python3.9/site-packages/torchvision/models/_utils.py:208: UserWarning: The parameter 'pretrained' is deprecated since 0.13 and may be removed in the future, please use 'weights' instead.
+  warnings.warn(
+/home/liuziang/project/ARC-Depth/venv/lib64/python3.9/site-packages/torchvision/models/_utils.py:223: UserWarning: Arguments other than a weight enum or `None` for 'weights' are deprecated since 0.13 and may be removed in the future. The current behavior is equivalent to passing `weights=AlexNet_Weights.IMAGENET1K_V1`. You can also use `weights=AlexNet_Weights.DEFAULT` to get the most up-to-date weights.
+  warnings.warn(msg)
+Loading model from: /home/liuziang/project/ARC-Depth/venv/lib64/python3.9/site-packages/lpips/weights/v0.1/alex.pth
+  [25/1352] 6s eta 299s
+  [50/1352] 8s eta 204s
+  [75/1352] 10s eta 171s
+  [100/1352] 12s eta 155s
+  [125/1352] 15s eta 143s
+  [150/1352] 17s eta 134s
+  [175/1352] 19s eta 127s
+  [200/1352] 21s eta 121s
+  [225/1352] 23s eta 116s
+  [250/1352] 25s eta 112s
+  [275/1352] 28s eta 108s
+  [300/1352] 30s eta 104s
+  [325/1352] 32s eta 101s
+  [350/1352] 34s eta 98s
+  [375/1352] 37s eta 95s
+  [400/1352] 39s eta 92s
+  [425/1352] 41s eta 89s
+  [450/1352] 43s eta 87s
+  [475/1352] 45s eta 84s
+  [500/1352] 48s eta 81s
+  [525/1352] 50s eta 78s
+  [550/1352] 52s eta 76s
+  [575/1352] 54s eta 73s
+  [600/1352] 56s eta 70s
+  [625/1352] 58s eta 68s
+  [650/1352] 61s eta 65s
+  [675/1352] 63s eta 63s
+  [700/1352] 65s eta 60s
+  [725/1352] 67s eta 58s
+  [750/1352] 69s eta 56s
+  [775/1352] 71s eta 53s
+  [800/1352] 74s eta 51s
+  [825/1352] 76s eta 48s
+  [850/1352] 78s eta 46s
+  [875/1352] 80s eta 44s
+  [900/1352] 82s eta 41s
+  [925/1352] 85s eta 39s
+  [950/1352] 87s eta 37s
+  [975/1352] 89s eta 35s
+  [1000/1352] 92s eta 32s
+  [1025/1352] 94s eta 30s
+  [1050/1352] 96s eta 28s
+  [1075/1352] 99s eta 25s
+  [1100/1352] 101s eta 23s
+  [1125/1352] 103s eta 21s
+  [1150/1352] 106s eta 19s
+  [1175/1352] 108s eta 16s
+  [1200/1352] 116s eta 15s
+  [1225/1352] 126s eta 13s
+  [1250/1352] 139s eta 11s
+  [1275/1352] 164s eta 10s
+  [1300/1352] 185s eta 7s
+  [1325/1352] 208s eta 4s
+  [1350/1352] 231s eta 0s
+  [1352/1352] 232s eta 0s
+[sbar] psnr      pooled=26.58131 weighted=26.58131 groups={'coral': 28.34454, 'uieb': 32.14028, 'euvp': 26.05547}
+[sbar] ssim      pooled=0.90426 weighted=0.90426 groups={'coral': 0.97233, 'uieb': 0.97225, 'euvp': 0.89493}
+[sbar] lpips     pooled=0.15384 weighted=0.15384 groups={'coral': 0.06966, 'uieb': 0.03854, 'euvp': 0.16771}
+[sbar] edge_psnr pooled=25.10114 weighted=25.10114 groups={'coral': 27.50581, 'uieb': 30.73985, 'euvp': 24.52941}
+[sbar] grad_sim  pooled=0.99043 weighted=0.99043 groups={'coral': 0.99907, 'uieb': 0.9948, 'euvp': 0.98956}
+[sbar] uiqm      pooled=0.42312 weighted=0.42312 groups={'coral': 0.41407, 'uieb': 0.32853, 'euvp': 0.43076}
+[sbar] uciqe     pooled=0.33464 weighted=0.33464 groups={'coral': 0.29791, 'uieb': 0.35989, 'euvp': 0.33503}
+[sbar] saved results_E/stage0_sandbar.npz
+[sbar] saved results_E/stage0_sandbar.json (232s)
+[sandbar-sbatch] exit=0 2026-12-21 21:35:04

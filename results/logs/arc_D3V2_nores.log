@@ -1,0 +1,71 @@
+srun: job 5232227 queued and waiting for resources
+srun: job 5232227 has been allocated resources
+[model] FineSSM head ch=48 grid=16 state=16 expand=1 residual=False deg=True colour_op=full3x3 freq=False gate=False fadapter=False dcnres=off (inference returns J only)
+[d3v2] collecting full cache nores: train=2899 test=1352
+  [collect train train] 100/2899 (372s)
+  [collect train train] 200/2899 (748s)
+  [collect train train] 300/2899 (1099s)
+  [collect train train] 400/2899 (1462s)
+  [collect train train] 500/2899 (1864s)
+  [collect train train] 600/2899 (2197s)
+  [collect train train] 700/2899 (2426s)
+  [collect train train] 800/2899 (2603s)
+  [collect train train] 900/2899 (2805s)
+  [collect train train] 1000/2899 (3019s)
+  [collect train train] 1100/2899 (3273s)
+  [collect train train] 1200/2899 (3789s)
+  [collect train train] 1300/2899 (4125s)
+  [collect train train] 1400/2899 (4197s)
+  [collect train train] 1500/2899 (4270s)
+  [collect train train] 1600/2899 (4341s)
+  [collect train train] 1700/2899 (4412s)
+  [collect train train] 1800/2899 (4484s)
+  [collect train train] 1900/2899 (4555s)
+  [collect train train] 2000/2899 (4629s)
+  [collect train train] 2100/2899 (4703s)
+  [collect train train] 2200/2899 (4776s)
+  [collect train train] 2300/2899 (4850s)
+  [collect train train] 2400/2899 (4925s)
+  [collect train train] 2500/2899 (5000s)
+  [collect train train] 2600/2899 (5078s)
+  [collect train train] 2700/2899 (5159s)
+  [collect train train] 2800/2899 (5240s)
+  [collect train train] 2899/2899 (5317s)
+  [collect test test] 100/1352 (76s)
+  [collect test test] 200/1352 (151s)
+  [collect test test] 300/1352 (225s)
+  [collect test test] 400/1352 (300s)
+  [collect test test] 500/1352 (375s)
+  [collect test test] 600/1352 (449s)
+  [collect test test] 700/1352 (522s)
+  [collect test test] 800/1352 (596s)
+  [collect test test] 900/1352 (668s)
+  [collect test test] 1000/1352 (744s)
+  [collect test test] 1100/1352 (815s)
+  [collect test test] 1200/1352 (912s)
+  [collect test test] 1300/1352 (1236s)
+  [collect test test] 1352/1352 (1471s)
+[d3v2] saving cache results_E/d3_cache_nores.pt
+[d3v2] cache saved (28s)
+[d3v2] nores train=2899 test=1352 baseline full PSNR 24.137 (coral 35.372, uieb 19.840, euvp 23.760)
+  [style mlp] best holdout full 25.963 @ep36 (115s)
+  [style gate] best holdout full 26.025 @ep24 (117s)
+[d3v2] saved heads results_E/d3v2_nores_heads.pt
+[d3v2] domain clf holdout bal_acc=0.998 @ep52; test argmax acc=0.979
+[d3v2] nores [holdout] mlp_ungated              pooled 25.9628 d=+0.6278 CI[+0.4828,+0.7708] p=0.0000 {'coral': 1.738, 'uieb': 1.456, 'euvp': -0.142} gate={'coral': 1.0, 'uieb': 1.0, 'euvp': 1.0}
+[d3v2] nores [test] mlp_ungated              pooled 24.1116 d=-0.0256 CI[-0.0896,+0.0356] p=0.4295 {'coral': 1.868, 'uieb': 0.594, 'euvp': -0.19} gate={'coral': 1.0, 'uieb': 1.0, 'euvp': 1.0}
+[d3v2] nores [holdout] mlp_dom_soft             pooled 26.0320 d=+0.6971 CI[+0.5648,+0.8281] p=0.0000 {'coral': 1.738, 'uieb': 1.443, 'euvp': -0.011} gate={'coral': 1.0, 'uieb': 0.99, 'euvp': 0.01}
+[d3v2] nores [test] mlp_dom_soft             pooled 24.2485 d=+0.1113 CI[+0.0634,+0.1574] p=0.0000 {'coral': 1.868, 'uieb': 0.568, 'euvp': -0.032} gate={'coral': 1.0, 'uieb': 0.95, 'euvp': 0.02}
+[d3v2] nores [holdout] mlp_dom_hard             pooled 26.0358 d=+0.7008 CI[+0.5686,+0.8321] p=0.0000 {'coral': 1.738, 'uieb': 1.456, 'euvp': -0.011} gate={'coral': 1.0, 'uieb': 1.0, 'euvp': 0.01}
+[d3v2] nores [test] mlp_dom_hard             pooled 24.2453 d=+0.1081 CI[+0.0595,+0.1546] p=0.0001 {'coral': 1.868, 'uieb': 0.567, 'euvp': -0.036} gate={'coral': 1.0, 'uieb': 0.96, 'euvp': 0.02}
+[d3v2] nores [holdout] mlp_dom_oracle           pooled 26.0416 d=+0.7067 CI[+0.5748,+0.8378] p=0.0000 {'coral': 1.738, 'uieb': 1.456, 'euvp': 0.0} gate={'coral': 1.0, 'uieb': 1.0, 'euvp': 0.0}
+[d3v2] nores [test] mlp_dom_oracle           pooled 24.2785 d=+0.1413 CI[+0.0991,+0.1818] p=0.0000 {'coral': 1.868, 'uieb': 0.594, 'euvp': 0.0} gate={'coral': 1.0, 'uieb': 1.0, 'euvp': 0.0}
+[d3v2] nores [holdout] gate_ungated             pooled 24.3124 d=-1.0225 CI[-1.2397,-0.8111] p=0.0000 {'coral': -5.628, 'uieb': 1.302, 'euvp': -0.385} gate={'coral': 1.0, 'uieb': 1.0, 'euvp': 1.0}
+[d3v2] nores [test] gate_ungated             pooled 23.3070 d=-0.8301 CI[-0.9366,-0.7279] p=0.0000 {'coral': -5.564, 'uieb': 0.462, 'euvp': -0.632} gate={'coral': 1.0, 'uieb': 1.0, 'euvp': 1.0}
+[d3v2] nores [holdout] gate_dom_soft            pooled 26.0700 d=+0.7351 CI[+0.6200,+0.8546] p=0.0000 {'coral': 1.642, 'uieb': 1.69, 'euvp': -0.018} gate={'coral': 0.21, 'uieb': 0.66, 'euvp': 0.01}
+[d3v2] nores [test] gate_dom_soft            pooled 24.2671 d=+0.1299 CI[+0.0876,+0.1700] p=0.0000 {'coral': 1.735, 'uieb': 0.953, 'euvp': -0.032} gate={'coral': 0.22, 'uieb': 0.61, 'euvp': 0.01}
+[d3v2] nores [holdout] gate_dom_hard            pooled 26.0702 d=+0.7352 CI[+0.6200,+0.8547] p=0.0000 {'coral': 1.642, 'uieb': 1.695, 'euvp': -0.019} gate={'coral': 0.21, 'uieb': 0.67, 'euvp': 0.01}
+[d3v2] nores [test] gate_dom_hard            pooled 24.2634 d=+0.1262 CI[+0.0821,+0.1677] p=0.0000 {'coral': 1.735, 'uieb': 0.95, 'euvp': -0.036} gate={'coral': 0.22, 'uieb': 0.61, 'euvp': 0.01}
+[d3v2] nores [holdout] gate_dom_oracle          pooled 26.0809 d=+0.7459 CI[+0.6325,+0.8640] p=0.0000 {'coral': 1.642, 'uieb': 1.695, 'euvp': 0.0} gate={'coral': 0.21, 'uieb': 0.67, 'euvp': 0.0}
+[d3v2] nores [test] gate_dom_oracle          pooled 24.2984 d=+0.1613 CI[+0.1248,+0.1970] p=0.0000 {'coral': 1.735, 'uieb': 1.007, 'euvp': 0.0} gate={'coral': 0.22, 'uieb': 0.65, 'euvp': 0.0}
+[d3v2] saved results_E/d3v2_nores.json

@@ -1,0 +1,125 @@
+# NORES + Gated Residual Style Head for Underwater Image Enhancement
+
+Research snapshot of the underwater image enhancement (UIE) line developed
+inside `ARC-Depth / phys_head`, 2026-12-18 to 2026-12-22. This repository is
+separated from the rest of `data/video131` (depth, segmentation, multi-task
+training): it contains only the enhancement task code, configs, compact
+results, logs, and checkpoints.
+
+The final method, **P14**, keeps a frozen ~1.90M-parameter `RGBEnhancerV7`
+("NORES") backbone and adds inference-time per-image style adaptation:
+
+- a 678-d frozen-feature vector is extracted from the backbone;
+- five residual-affine style heads (12 parameters each: `3x3` matrix + `3` bias)
+  predict a bounded residual transform of the NORES output;
+- a 3-class domain-reliability classifier ensemble gates the style output
+  (`pdom >= 0.8`, otherwise fall back to the TTA output);
+- horizontal-flip TTA averages the backbone output.
+
+## Main Results (custom 1352-pair full-image protocol)
+
+The protocol is a full-resolution paired benchmark: 1352 test pairs
+(coral 74, UIEB 89, EUVP 1189), padded to `/16`, clamped to `[0, 1]`, evaluated
+with paired stratified bootstrap (20k). "Official weighted" uses group weights
+74 / 89 / 1189 (EUVP = 88% of the weight).
+
+| Metric | Base (NORES) | + hflip TTA | P14 final | Delta vs base [95% CI] |
+| --- | ---: | ---: | ---: | ---: |
+| PSNR | 24.1371 | 24.1607 | **24.3299** | +0.1928 [+0.1468, +0.2382] |
+| SSIM | 0.87191 | 0.87232 | **0.87335** | +0.00144 [+0.00081, +0.00207] |
+| LPIPS | 0.20756 | 0.20782 | **0.20615** | -0.00141 [-0.00212, -0.00073] |
+| Edge-PSNR | 22.7832 | 22.8059 | **22.9273** | +0.1440 [+0.1013, +0.1858] |
+| GradSim | 0.98431 | 0.98438 | **0.98438** | +0.00007 [+0.00005, +0.00009] |
+| UIQM | 0.41268 | 0.41263 | **0.41510** | +0.00243 [+0.00204, +0.00284] |
+| UCIQE | 0.32305 | 0.32296 | **0.32437** | +0.00132 [+0.00099, +0.00166] |
+
+P14 group PSNR: coral **37.530** (+2.158), UIEB **21.118** (+1.278),
+EUVP **23.749** (-0.011). All seven metrics are non-negative vs base.
+
+A val-calibrated optional rule (`P14.1`: force the gate closed on images tagged
+EUVP) adds a further +0.0273 dB weighted PSNR on test (24.3573, CI
+[+0.0075, +0.0521] vs P14) and +0.0186 dB on validation; it requires a domain
+tag at inference. Without domain tags the deployable equivalent is raising
+`tau` to 0.9, worth only +0.002 dB on test (noise level). See
+`docs/RESULTS.md`.
+
+## Key Findings
+
+- Full-image style adaptation is the strongest single add-on: +0.19 dB overall
+  with `+2.16` dB on coral and `+1.28` dB on UIEB.
+- The style head must be gated: an always-open style head is strongly negative on
+  EUVP (which carries 88% of the official weight); the domain gate removes the
+  mis-fired EUVP edits while keeping the coral/UIEB gains.
+- The frozen-backbone head line is near its ceiling: oracle over five gated
+  heads gives only +0.011 dB on clean EUVP; remaining oracle is +0.057 dB.
+- External SOTA sanity check (SandBAR, 24.1M): its reported 26.58 dB on our
+  1352 pairs is **training-set leakage** (286/1352 pairs, 80/89 UIEB and
+  206/1189 EUVP, appear in SandBAR's train split). On the clean 1066-pair
+  subset SandBAR scores weighted 24.668 vs P14 24.325 (-0.344 dB difference,
+  driven by EUVP); the "26+" reference was an artifact.
+- Structural retraining arms all failed to beat the base under the EUVP
+  guardrail: 3-band FDFEF (full and isolated), multi-scale FFT loss, zero-init
+  bottleneck FFT branch (frozen backbone), Stage A2 global affine head, and
+  30-epoch NORES continuation. See `docs/EXPERIMENTS_AND_FAILURES.md`.
+
+## Repository Layout
+
+```text
+scripts/            enhancement modules, probes, diagnostics, sbatch/sh runners
+scripts/fusion_src/ FUSION (CVPRW 2025) source used for the same-data control
+configs/            archived run configs (NORES, FUSION) and P14 inference config
+results/            compact JSON/NPZ metrics, experiment logs, legacy evaluations
+docs/               method notes, result tables, failures, reproducibility
+assets/             qualitative montages
+checkpoints/        key weights (not tracked in git; see checkpoints/README.md)
+data/README.md      expected dataset layout (dataset is not redistributed)
+```
+
+## Quick Start
+
+Install dependencies:
+
+```bash
+pip install -r requirements.txt
+```
+
+Expected data layout (not included):
+
+```text
+<data>/
+  train/{input,target}/   10814 pairs
+  val/{input,target}/     1352 pairs
+  test/{input,target}/    1352 pairs
+```
+
+Run P14 evaluation (needs the files listed in `configs/p14_inference.json`):
+
+```bash
+python scripts/probe_p14_fullmetrics.py \
+  --data <data> \
+  --ckpt checkpoints/nores_best.pt \
+  --heads42 checkpoints/d3v2_nores_heads.pt \
+  --heads123 checkpoints/d3v2_nores_s123_heads.pt \
+  --heads_extra checkpoints/d4_nores_extra_heads.pt \
+  --heads_d5 checkpoints/d5_nores_heads.pt \
+  --heads_p9 checkpoints/p9_protect_heads.pt \
+  --d6_npz results/d6_nores.npz \
+  --tau 0.8 --device cuda \
+  --out results/p14_fullmetrics.json \
+  --npz results/p14_fullmetrics.npz
+```
+
+Retrain NORES from `Multi-V7-best.pt` (30 epochs, a100x4): see
+`scripts/run_F_nores.sh` and `configs/nores_run_config.json`.
+
+## Status of External Control
+
+A same-data FUSION retrain (0.28M params, identical recipe) and the
+val-calibrated gate script were submitted on 2026-12-22; at snapshot time the
+FUSION run was still training. See `docs/RESULTS.md` for the SandBAR
+leakage-corrected comparison.
+
+## Citation / Provenance
+
+See `PROVENANCE.md` and `SOURCE_MANIFEST.sha256`. This is a private research
+archive, not a peer-reviewed paper release.

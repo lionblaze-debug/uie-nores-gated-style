@@ -1,0 +1,98 @@
+srun: job 5248693 queued and waiting for resources
+srun: job 5248693 has been allocated resources
+[bands] ckpt=runs/F_nores/best.pt out=runs/F_BANDS device=cuda edges=(0.25, 0.55) width=0.06
+[model] FineSSM head ch=48 grid=16 state=16 expand=1 residual=False deg=True colour_op=full3x3 freq=False gate=False fadapter=False dcnres=off (inference returns J only)
+[model] converted FDFEF -> 3-band copies (step-0 equivalent)
+[model] FineSSM head ch=48 grid=16 state=16 expand=1 residual=False deg=True colour_op=full3x3 freq=False gate=False fadapter=False dcnres=off (inference returns J only)
+[bands] params old=1.902M band=2.011M kwargs={'fdfef_bands': True, 'fdfef_band_edges': (0.25, 0.55), 'fdfef_band_width': 0.06} delta=108416
+[bands] step0 equivalence max|diff|=4.905e-05 mean|diff|=6.701e-06
+[bands] sampler effective: {'euvp_dark': 4414, 'euvp_in': 2953, 'euvp_sc': 1736, 'euvp_test': 412, 'uieb': 712, 'video': 2935}
+[bands] train=10814 steps/ep=225 val_subset=130 test_subset=283
+  [val-base] 25/130 48s eta 202s
+  [val-base] 50/130 83s eta 133s
+  [val-base] 75/130 122s eta 90s
+  [val-base] 100/130 128s eta 38s
+  [val-base] 125/130 133s eta 5s
+[bands] val base weighted=24.2621 pooled=25.4158 groups={'coral': 35.9737, 'uieb': 19.8227, 'euvp': 23.8655}
+  [ep1] step 50/225 loss=0.11144 124s (2.48s/step)
+  [ep1] step 100/225 loss=0.11082 218s (2.18s/step)
+  [ep1] step 150/225 loss=0.11097 312s (2.08s/step)
+  [ep1] step 200/225 loss=0.11088 407s (2.03s/step)
+[bands] epoch 1/8 train_loss=0.11099 (454s)
+  [ep2] step 50/225 loss=0.11123 95s (1.90s/step)
+  [ep2] step 100/225 loss=0.11112 189s (1.89s/step)
+  [ep2] step 150/225 loss=0.11161 284s (1.89s/step)
+  [ep2] step 200/225 loss=0.11135 378s (1.89s/step)
+[bands] epoch 2/8 train_loss=0.11159 (425s)
+  [val-ep2] 25/130 49s eta 207s
+  [val-ep2] 50/130 84s eta 134s
+  [val-ep2] 75/130 124s eta 91s
+  [val-ep2] 100/130 129s eta 39s
+  [val-ep2] 125/130 135s eta 5s
+[bands] ep2 val weighted=24.1401 pooled=25.4269 groups={'coral': 35.7678, 'uieb': 20.2504, 'euvp': 23.7075}
+  -> new best val weighted 24.1401 (ep2)
+  [ep3] step 50/225 loss=0.11043 95s (1.91s/step)
+  [ep3] step 100/225 loss=0.11078 189s (1.89s/step)
+  [ep3] step 150/225 loss=0.11105 283s (1.89s/step)
+  [ep3] step 200/225 loss=0.11107 377s (1.89s/step)
+[bands] epoch 3/8 train_loss=0.11102 (424s)
+  [ep4] step 50/225 loss=0.11102 96s (1.93s/step)
+  [ep4] step 100/225 loss=0.11120 191s (1.91s/step)
+  [ep4] step 150/225 loss=0.11122 285s (1.90s/step)
+  [ep4] step 200/225 loss=0.11173 380s (1.90s/step)
+[bands] epoch 4/8 train_loss=0.11174 (427s)
+  [val-ep4] 25/130 49s eta 208s
+  [val-ep4] 50/130 84s eta 135s
+  [val-ep4] 75/130 124s eta 91s
+  [val-ep4] 100/130 129s eta 39s
+  [val-ep4] 125/130 135s eta 5s
+[bands] ep4 val weighted=24.2330 pooled=25.4507 groups={'coral': 35.831, 'uieb': 20.1123, 'euvp': 23.8196}
+  -> new best val weighted 24.2330 (ep4)
+  [ep5] step 50/225 loss=0.11093 95s (1.90s/step)
+  [ep5] step 100/225 loss=0.11087 189s (1.89s/step)
+  [ep5] step 150/225 loss=0.11090 283s (1.89s/step)
+  [ep5] step 200/225 loss=0.11080 378s (1.89s/step)
+[bands] epoch 5/8 train_loss=0.11094 (425s)
+  [ep6] step 50/225 loss=0.11055 95s (1.90s/step)
+  [ep6] step 100/225 loss=0.11140 189s (1.89s/step)
+  [ep6] step 150/225 loss=0.11196 283s (1.89s/step)
+  [ep6] step 200/225 loss=0.11251 378s (1.89s/step)
+[bands] epoch 6/8 train_loss=0.11240 (425s)
+  [val-ep6] 25/130 49s eta 205s
+  [val-ep6] 50/130 83s eta 133s
+  [val-ep6] 75/130 122s eta 90s
+  [val-ep6] 100/130 128s eta 38s
+  [val-ep6] 125/130 133s eta 5s
+[bands] ep6 val weighted=24.2397 pooled=25.4481 groups={'coral': 36.0045, 'uieb': 19.9614, 'euvp': 23.8277}
+  -> new best val weighted 24.2397 (ep6)
+  [ep7] step 50/225 loss=0.11126 94s (1.89s/step)
+  [ep7] step 100/225 loss=0.11016 188s (1.88s/step)
+  [ep7] step 150/225 loss=0.11081 282s (1.88s/step)
+  [ep7] step 200/225 loss=0.11098 376s (1.88s/step)
+[bands] epoch 7/8 train_loss=0.11094 (423s)
+  [ep8] step 50/225 loss=0.10992 95s (1.91s/step)
+  [ep8] step 100/225 loss=0.11088 189s (1.89s/step)
+  [ep8] step 150/225 loss=0.11110 283s (1.89s/step)
+  [ep8] step 200/225 loss=0.11101 377s (1.88s/step)
+[bands] epoch 8/8 train_loss=0.11095 (423s)
+  [val-ep8] 25/130 48s eta 204s
+  [val-ep8] 50/130 83s eta 132s
+  [val-ep8] 75/130 122s eta 89s
+  [val-ep8] 100/130 127s eta 38s
+  [val-ep8] 125/130 132s eta 5s
+[bands] ep8 val weighted=24.0197 pooled=25.1687 groups={'coral': 35.3957, 'uieb': 19.8113, 'euvp': 23.6267}
+[model] FineSSM head ch=48 grid=16 state=16 expand=1 residual=False deg=True colour_op=full3x3 freq=False gate=False fadapter=False dcnres=off (inference returns J only)
+  [test] 25/283 49s eta 508s
+  [test] 50/283 98s eta 459s
+  [test] 75/283 147s eta 407s
+  [test] 100/283 170s eta 310s
+  [test] 125/283 198s eta 250s
+  [test] 150/283 250s eta 222s
+  [test] 175/283 267s eta 165s
+  [test] 200/283 273s eta 113s
+  [test] 225/283 279s eta 72s
+  [test] 250/283 284s eta 38s
+  [test] 275/283 290s eta 8s
+[bands] TEST(best ep6) pooled=25.5239 weighted=23.7144 groups={'coral': 35.5811, 'uieb': 20.2474, 'euvp': 23.2353}
+[bands] test npz -> results_E/bands_ft_test.npz
+[bands] done in 4417s best_ep=6

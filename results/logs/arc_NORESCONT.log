@@ -1,0 +1,199 @@
+[nores-cont] start 2026-12-21 22:25:18 host=g0173 gpu=NVIDIA A100-SXM4-40GB
+[prep] loaded epoch 30 val 0.05633091245992826 train 0.1110625030597051
+[prep] optimizer lr -> 1e-4; resume from epoch 31
+[gpu] NVIDIA A100-SXM4-40GB 39.5 GB | torch 2.1.2+cu121 amp=True
+[data] train pairs=10814 val pairs=1352
+[sample] counts   euvp_dark:4414  euvp_in:2953  euvp_sc:1736  euvp_test:412  uieb:712  video:587
+[sample] weights  euvp_dark:x1  euvp_in:x1  euvp_sc:x1  euvp_test:x1  uieb:x1  video:x5
+[sample] effective euvp_dark:33.5%  euvp_in:22.4%  euvp_sc:13.2%  euvp_test:3.1%  uieb:5.4%  video:22.3%
+[finessm] dual-branch low-res SSM head ch=48 grid=16x16 state=16 expand=1 residual=off deg=on colour_op=full3x3 freq=off gate=off fadapter=off (global affine) dcnres=off (140.2K head params, identity at init)
+[model] RGBEnhancerV7 params=1.76 M (+140.2K FineSSM head)
+[init] partial restore: 0 missing, 0 unexpected keys
+[init] warm start from runs/F_nores/best.pt (epoch 30, val 0.05633)
+[loss] perceptual VGG16 enabled
+[resume] from epoch 30 (val 0.05633)
+  [ep31] train 40/225  2.0min  2.98s/it
+  [ep31] train 80/225  3.2min  2.43s/it
+  [ep31] train 120/225  4.5min  2.25s/it
+  [ep31] train 160/225  5.7min  2.15s/it
+  [ep31] train 200/225  7.0min  2.10s/it
+Epoch 031/60 train=0.11251 val=0.05956 lr=1.00e-04 8.1min ETA 234min
+  [ep32] train 40/225  1.2min  1.86s/it
+  [ep32] train 80/225  2.5min  1.87s/it
+  [ep32] train 120/225  3.8min  1.88s/it
+  [ep32] train 160/225  5.0min  1.88s/it
+  [ep32] train 200/225  6.3min  1.88s/it
+Epoch 032/60 train=0.11269 val=0.05722 lr=1.00e-04 7.2min ETA 203min
+  [ep33] train 40/225  1.2min  1.85s/it
+  [ep33] train 80/225  2.5min  1.87s/it
+  [ep33] train 120/225  3.7min  1.87s/it
+  [ep33] train 160/225  5.0min  1.87s/it
+  [ep33] train 200/225  6.2min  1.87s/it
+Epoch 033/60 train=0.11244 val=0.05781 lr=1.00e-04 7.2min ETA 194min
+  [ep34] train 40/225  1.4min  2.04s/it
+  [ep34] train 80/225  2.8min  2.08s/it
+  [ep34] train 120/225  4.2min  2.09s/it
+  [ep34] train 160/225  5.6min  2.10s/it
+  [ep34] train 200/225  7.0min  2.11s/it
+Epoch 034/60 train=0.11115 val=0.05860 lr=1.00e-04 8.1min ETA 211min
+  [ep35] train 40/225  1.3min  2.02s/it
+  [ep35] train 80/225  2.7min  2.04s/it
+  [ep35] train 120/225  4.1min  2.05s/it
+  [ep35] train 160/225  5.5min  2.05s/it
+  [ep35] train 200/225  6.8min  2.05s/it
+Epoch 035/60 train=0.11198 val=0.05731 lr=1.00e-04 7.9min ETA 197min
+  [ep36] train 40/225  1.2min  1.84s/it
+  [ep36] train 80/225  2.5min  1.87s/it
+  [ep36] train 120/225  3.7min  1.87s/it
+  [ep36] train 160/225  5.0min  1.88s/it
+  [ep36] train 200/225  6.4min  1.92s/it
+Epoch 036/60 train=0.11137 val=0.05777 lr=1.00e-04 7.5min ETA 179min
+  [ep37] train 40/225  1.4min  2.10s/it
+  [ep37] train 80/225  2.8min  2.13s/it
+  [ep37] train 120/225  4.3min  2.15s/it
+  [ep37] train 160/225  5.7min  2.15s/it
+  [ep37] train 200/225  7.2min  2.16s/it
+Epoch 037/60 train=0.11245 val=0.05956 lr=1.00e-04 8.3min ETA 191min
+  [ep38] train 40/225  1.4min  2.11s/it
+  [ep38] train 80/225  2.9min  2.16s/it
+  [ep38] train 120/225  4.3min  2.17s/it
+  [ep38] train 160/225  5.8min  2.18s/it
+  [ep38] train 200/225  7.3min  2.18s/it
+Epoch 038/60 train=0.11140 val=0.05754 lr=1.00e-04 8.4min ETA 185min
+  [ep39] train 40/225  1.3min  2.00s/it
+  [ep39] train 80/225  2.7min  2.03s/it
+  [ep39] train 120/225  4.1min  2.04s/it
+  [ep39] train 160/225  5.4min  2.04s/it
+  [ep39] train 200/225  6.8min  2.05s/it
+Epoch 039/60 train=0.11078 val=0.05798 lr=5.00e-05 7.9min ETA 165min
+  [ep40] train 40/225  1.2min  1.84s/it
+  [ep40] train 80/225  2.5min  1.86s/it
+  [ep40] train 120/225  3.7min  1.87s/it
+  [ep40] train 160/225  5.0min  1.87s/it
+  [ep40] train 200/225  6.2min  1.87s/it
+Epoch 040/60 train=0.10997 val=0.05820 lr=5.00e-05 7.2min ETA 144min
+  [ep41] train 40/225  1.2min  1.83s/it
+  [ep41] train 80/225  2.5min  1.86s/it
+  [ep41] train 120/225  3.7min  1.86s/it
+  [ep41] train 160/225  5.0min  1.86s/it
+  [ep41] train 200/225  6.2min  1.86s/it
+Epoch 041/60 train=0.10964 val=0.05805 lr=5.00e-05 7.2min ETA 136min
+  [ep42] train 40/225  1.4min  2.04s/it
+  [ep42] train 80/225  2.8min  2.09s/it
+  [ep42] train 120/225  4.2min  2.10s/it
+  [ep42] train 160/225  5.6min  2.11s/it
+  [ep42] train 200/225  7.1min  2.12s/it
+Epoch 042/60 train=0.11047 val=0.05792 lr=5.00e-05 8.1min ETA 146min
+  [ep43] train 40/225  1.4min  2.06s/it
+  [ep43] train 80/225  2.8min  2.10s/it
+  [ep43] train 120/225  4.2min  2.11s/it
+  [ep43] train 160/225  5.6min  2.11s/it
+  [ep43] train 200/225  7.1min  2.12s/it
+Epoch 043/60 train=0.11004 val=0.05761 lr=5.00e-05 8.1min ETA 138min
+  [ep44] train 40/225  1.4min  2.06s/it
+  [ep44] train 80/225  2.8min  2.10s/it
+  [ep44] train 120/225  4.2min  2.11s/it
+  [ep44] train 160/225  5.6min  2.11s/it
+  [ep44] train 200/225  7.1min  2.12s/it
+Epoch 044/60 train=0.11028 val=0.05787 lr=5.00e-05 8.1min ETA 130min
+  [ep45] train 40/225  1.2min  1.86s/it
+  [ep45] train 80/225  2.5min  1.87s/it
+  [ep45] train 120/225  3.7min  1.87s/it
+  [ep45] train 160/225  5.0min  1.87s/it
+  [ep45] train 200/225  6.2min  1.87s/it
+Epoch 045/60 train=0.10991 val=0.05769 lr=2.50e-05 7.2min ETA 108min
+  [ep46] train 40/225  1.4min  2.15s/it
+  [ep46] train 80/225  2.9min  2.17s/it
+  [ep46] train 120/225  4.4min  2.18s/it
+  [ep46] train 160/225  5.8min  2.19s/it
+  [ep46] train 200/225  7.3min  2.19s/it
+Epoch 046/60 train=0.10994 val=0.05669 lr=2.50e-05 8.4min ETA 118min
+  [ep47] train 40/225  1.4min  2.12s/it
+  [ep47] train 80/225  2.9min  2.16s/it
+  [ep47] train 120/225  4.3min  2.17s/it
+  [ep47] train 160/225  5.8min  2.18s/it
+  [ep47] train 200/225  7.3min  2.18s/it
+Epoch 047/60 train=0.10833 val=0.05701 lr=2.50e-05 8.4min ETA 109min
+  [ep48] train 40/225  1.4min  2.12s/it
+  [ep48] train 80/225  2.9min  2.15s/it
+  [ep48] train 120/225  4.3min  2.16s/it
+  [ep48] train 160/225  5.8min  2.17s/it
+  [ep48] train 200/225  7.2min  2.17s/it
+Epoch 048/60 train=0.10902 val=0.05728 lr=2.50e-05 8.3min ETA 100min
+  [ep49] train 40/225  1.2min  1.86s/it
+  [ep49] train 80/225  2.5min  1.87s/it
+  [ep49] train 120/225  3.7min  1.87s/it
+  [ep49] train 160/225  5.0min  1.87s/it
+  [ep49] train 200/225  6.2min  1.87s/it
+Epoch 049/60 train=0.11050 val=0.05790 lr=2.50e-05 7.2min ETA 79min
+  [ep50] train 40/225  1.4min  2.06s/it
+  [ep50] train 80/225  2.8min  2.10s/it
+  [ep50] train 120/225  4.2min  2.11s/it
+  [ep50] train 160/225  5.6min  2.12s/it
+  [ep50] train 200/225  7.1min  2.12s/it
+Epoch 050/60 train=0.10970 val=0.05762 lr=2.50e-05 8.1min ETA 81min
+  [ep51] train 40/225  1.4min  2.07s/it
+  [ep51] train 80/225  2.8min  2.10s/it
+  [ep51] train 120/225  4.2min  2.11s/it
+  [ep51] train 160/225  5.7min  2.12s/it
+  [ep51] train 200/225  7.1min  2.12s/it
+Epoch 051/60 train=0.10984 val=0.05735 lr=2.50e-05 8.2min ETA 73min
+  [ep52] train 40/225  1.4min  2.03s/it
+  [ep52] train 80/225  2.8min  2.07s/it
+  [ep52] train 120/225  4.2min  2.09s/it
+  [ep52] train 160/225  5.6min  2.11s/it
+  [ep52] train 200/225  7.1min  2.12s/it
+Epoch 052/60 train=0.10899 val=0.05737 lr=2.50e-05 8.1min ETA 65min
+  [ep53] train 40/225  1.3min  1.98s/it
+  [ep53] train 80/225  2.7min  2.00s/it
+  [ep53] train 120/225  4.0min  2.01s/it
+  [ep53] train 160/225  5.4min  2.02s/it
+  [ep53] train 200/225  6.7min  2.02s/it
+Epoch 053/60 train=0.10931 val=0.05730 lr=1.25e-05 7.8min ETA 54min
+  [ep54] train 40/225  1.4min  2.12s/it
+  [ep54] train 80/225  2.9min  2.16s/it
+  [ep54] train 120/225  4.4min  2.18s/it
+  [ep54] train 160/225  5.8min  2.19s/it
+  [ep54] train 200/225  7.3min  2.20s/it
+Epoch 054/60 train=0.10846 val=0.05742 lr=1.25e-05 8.5min ETA 51min
+  [ep55] train 40/225  1.4min  2.05s/it
+  [ep55] train 80/225  2.8min  2.07s/it
+  [ep55] train 120/225  4.2min  2.08s/it
+  [ep55] train 160/225  5.6min  2.09s/it
+  [ep55] train 200/225  7.1min  2.12s/it
+Epoch 055/60 train=0.10949 val=0.05775 lr=1.25e-05 8.2min ETA 41min
+  [ep56] train 40/225  1.4min  2.09s/it
+  [ep56] train 80/225  2.8min  2.12s/it
+  [ep56] train 120/225  4.3min  2.13s/it
+  [ep56] train 160/225  5.7min  2.14s/it
+  [ep56] train 200/225  7.1min  2.14s/it
+Epoch 056/60 train=0.10848 val=0.05803 lr=1.25e-05 8.2min ETA 33min
+  [ep57] train 40/225  1.3min  1.97s/it
+  [ep57] train 80/225  2.7min  2.01s/it
+  [ep57] train 120/225  4.0min  2.01s/it
+  [ep57] train 160/225  5.4min  2.02s/it
+  [ep57] train 200/225  6.7min  2.02s/it
+Epoch 057/60 train=0.10834 val=0.05699 lr=1.25e-05 7.8min ETA 23min
+  [ep58] train 40/225  1.4min  2.05s/it
+  [ep58] train 80/225  2.8min  2.09s/it
+  [ep58] train 120/225  4.2min  2.10s/it
+  [ep58] train 160/225  5.6min  2.11s/it
+  [ep58] train 200/225  7.0min  2.11s/it
+Epoch 058/60 train=0.10925 val=0.05701 lr=1.25e-05 8.1min ETA 16min
+  [ep59] train 40/225  1.3min  1.99s/it
+  [ep59] train 80/225  2.7min  2.02s/it
+  [ep59] train 120/225  4.1min  2.03s/it
+  [ep59] train 160/225  5.4min  2.03s/it
+  [ep59] train 200/225  6.8min  2.03s/it
+Epoch 059/60 train=0.10904 val=0.05711 lr=6.25e-06 7.8min ETA 8min
+  [ep60] train 40/225  1.3min  1.96s/it
+  [ep60] train 80/225  2.7min  1.99s/it
+  [ep60] train 120/225  4.0min  2.00s/it
+  [ep60] train 160/225  5.3min  2.00s/it
+  [ep60] train 200/225  6.7min  2.01s/it
+Epoch 060/60 train=0.10820 val=0.05727 lr=6.25e-06 7.7min ETA 0min
+
+Done in 237.4 min. best val=0.05633
+[nores-cont] train exit=0 2026-12-22 02:24:09
+[nores-cont] no epoch beat init val loss (0.05633); skipping test eval
+[nores-cont] done 2026-12-22 02:24:09

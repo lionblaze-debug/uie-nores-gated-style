@@ -1,0 +1,84 @@
+[iso] ckpt=runs/F_nores/best.pt out=runs/F_BANDS_ISO device=cuda lr=0.0002 epochs=6 edges=(0.25, 0.55) width=0.06
+[model] FineSSM head ch=48 grid=16 state=16 expand=1 residual=False deg=True colour_op=full3x3 freq=False gate=False fadapter=False dcnres=off (inference returns J only)
+[model] converted FDFEF -> 3-band copies (step-0 equivalent)
+[model] FineSSM head ch=48 grid=16 state=16 expand=1 residual=False deg=True colour_op=full3x3 freq=False gate=False fadapter=False dcnres=off (inference returns J only)
+[iso] params old=1.902M band=2.011M delta=108416 step0 max|diff|=2.384e-07 mean|diff|=2.387e-08
+[iso] trainable params=162624 frozen=1848015 n_tensors=120 example=['net.enc1.fdfef.band_amp.0.0.weight', 'net.enc1.fdfef.band_amp.0.0.bias']
+[iso] train=10814 steps/ep=225 val_subset=130 test_subset=283
+  [val-base] 25/130 77s eta 322s
+  [val-base] 50/130 132s eta 211s
+  [val-base] 75/130 195s eta 143s
+  [val-base] 100/130 203s eta 61s
+  [val-base] 125/130 212s eta 8s
+[iso] val base weighted=24.2619 pooled=25.4158 groups={'coral': 35.9739, 'uieb': 19.8231, 'euvp': 23.8653}
+  [ep1] step 50/225 loss=0.11104 193s (3.86s/step)
+  [ep1] step 100/225 loss=0.11057 326s (3.26s/step)
+  [ep1] step 150/225 loss=0.11073 463s (3.09s/step)
+  [ep1] step 200/225 loss=0.11064 603s (3.01s/step)
+[iso] epoch 1/6 train_loss=0.11074 (661s)
+  [val-ep1] 25/130 80s eta 336s
+  [val-ep1] 50/130 136s eta 217s
+  [val-ep1] 75/130 200s eta 146s
+  [val-ep1] 100/130 208s eta 62s
+  [val-ep1] 125/130 217s eta 9s
+[iso] ep1 val weighted=24.1653 pooled=25.3872 groups={'coral': 35.8511, 'uieb': 19.9948, 'euvp': 23.7502}
+  [ep2] step 50/225 loss=0.11070 120s (2.41s/step)
+  [ep2] step 100/225 loss=0.11074 239s (2.39s/step)
+  [ep2] step 150/225 loss=0.11132 358s (2.39s/step)
+  [ep2] step 200/225 loss=0.11111 477s (2.38s/step)
+[iso] epoch 2/6 train_loss=0.11132 (535s)
+  [val-ep2] 25/130 80s eta 336s
+  [val-ep2] 50/130 136s eta 218s
+  [val-ep2] 75/130 200s eta 147s
+  [val-ep2] 100/130 209s eta 63s
+  [val-ep2] 125/130 218s eta 9s
+[iso] ep2 val weighted=24.1162 pooled=25.3702 groups={'coral': 35.8567, 'uieb': 20.0228, 'euvp': 23.6919}
+  [ep3] step 50/225 loss=0.11031 121s (2.42s/step)
+  [ep3] step 100/225 loss=0.11061 240s (2.40s/step)
+  [ep3] step 150/225 loss=0.11080 360s (2.40s/step)
+  [ep3] step 200/225 loss=0.11084 479s (2.40s/step)
+[iso] epoch 3/6 train_loss=0.11080 (537s)
+  [val-ep3] 25/130 80s eta 336s
+  [val-ep3] 50/130 136s eta 218s
+  [val-ep3] 75/130 200s eta 147s
+  [val-ep3] 100/130 209s eta 63s
+  [val-ep3] 125/130 218s eta 9s
+[iso] ep3 val weighted=24.1531 pooled=25.3933 groups={'coral': 35.8422, 'uieb': 20.0471, 'euvp': 23.733}
+  [ep4] step 50/225 loss=0.11088 120s (2.39s/step)
+  [ep4] step 100/225 loss=0.11102 238s (2.38s/step)
+  [ep4] step 150/225 loss=0.11100 358s (2.39s/step)
+  [ep4] step 200/225 loss=0.11149 477s (2.39s/step)
+[iso] epoch 4/6 train_loss=0.11151 (536s)
+  [val-ep4] 25/130 80s eta 334s
+  [val-ep4] 50/130 135s eta 217s
+  [val-ep4] 75/130 199s eta 146s
+  [val-ep4] 100/130 207s eta 62s
+  [val-ep4] 125/130 216s eta 9s
+[iso] ep4 val weighted=24.1432 pooled=25.4151 groups={'coral': 35.8079, 'uieb': 20.1713, 'euvp': 23.7145}
+  [ep5] step 50/225 loss=0.11088 119s (2.39s/step)
+  [ep5] step 100/225 loss=0.11087 236s (2.36s/step)
+  [ep5] step 150/225 loss=0.11087 352s (2.35s/step)
+  [ep5] step 200/225 loss=0.11076 469s (2.35s/step)
+[iso] epoch 5/6 train_loss=0.11087 (526s)
+  [val-ep5] 25/130 75s eta 314s
+  [val-ep5] 50/130 127s eta 203s
+  [val-ep5] 75/130 187s eta 137s
+  [val-ep5] 100/130 195s eta 58s
+  [val-ep5] 125/130 203s eta 8s
+[iso] ep5 val weighted=24.1357 pooled=25.3933 groups={'coral': 35.8964, 'uieb': 20.0403, 'euvp': 23.7103}
+  [ep6] step 50/225 loss=0.11054 117s (2.33s/step)
+  [ep6] step 100/225 loss=0.11128 232s (2.32s/step)
+  [ep6] step 150/225 loss=0.11184 347s (2.32s/step)
+  [ep6] step 200/225 loss=0.11237 463s (2.31s/step)
+[iso] epoch 6/6 train_loss=0.11227 (519s)
+  [val-ep6] 25/130 76s eta 320s
+  [val-ep6] 50/130 130s eta 207s
+  [val-ep6] 75/130 190s eta 140s
+  [val-ep6] 100/130 199s eta 60s
+  [val-ep6] 125/130 207s eta 8s
+[iso] ep6 val weighted=24.1851 pooled=25.4168 groups={'coral': 35.7863, 'uieb': 20.1129, 'euvp': 23.7679}
+[model] converted FDFEF -> 3-band copies (step-0 equivalent)
+[model] FineSSM head ch=48 grid=16 state=16 expand=1 residual=False deg=True colour_op=full3x3 freq=False gate=False fadapter=False dcnres=off (inference returns J only)
+[iso] no improvement over step-0 on val; test skipped
+[iso] done in 4866s best_ep=0 (no improvement)
+[iso-sbatch] exit=0 2026-12-21 12:46:40

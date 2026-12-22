@@ -1,0 +1,92 @@
+/home/liuziang/project/ARC-Depth/venv/lib64/python3.9/site-packages/torch/_utils.py:831: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.  To access UntypedStorage directly, use tensor.untyped_storage() instead of tensor.storage()
+  return self.fget.__get__(instance, owner)()
+[sbar] loaded SandBAR 24.088M on cuda (1s)
+[sbar] evaluating 1352 pairs crop=0 full_metrics=True
+Setting up [LPIPS] perceptual loss: trunk [alex], v[0.1], spatial [off]
+/home/liuziang/project/ARC-Depth/venv/lib64/python3.9/site-packages/torchvision/models/_utils.py:208: UserWarning: The parameter 'pretrained' is deprecated since 0.13 and may be removed in the future, please use 'weights' instead.
+  warnings.warn(
+/home/liuziang/project/ARC-Depth/venv/lib64/python3.9/site-packages/torchvision/models/_utils.py:223: UserWarning: Arguments other than a weight enum or `None` for 'weights' are deprecated since 0.13 and may be removed in the future. The current behavior is equivalent to passing `weights=AlexNet_Weights.IMAGENET1K_V1`. You can also use `weights=AlexNet_Weights.DEFAULT` to get the most up-to-date weights.
+  warnings.warn(msg)
+Loading model from: /home/liuziang/project/ARC-Depth/venv/lib64/python3.9/site-packages/lpips/weights/v0.1/alex.pth
+  [25/1352] 10s eta 537s
+  [50/1352] 13s eta 339s
+  [75/1352] 16s eta 272s
+  [100/1352] 19s eta 239s
+  [125/1352] 22s eta 220s
+  [150/1352] 25s eta 203s
+  [175/1352] 28s eta 191s
+  [200/1352] 31s eta 181s
+  [225/1352] 34s eta 172s
+  [250/1352] 37s eta 164s
+  [275/1352] 40s eta 157s
+  [300/1352] 43s eta 150s
+  [325/1352] 46s eta 144s
+  [350/1352] 48s eta 138s
+  [375/1352] 51s eta 133s
+  [400/1352] 54s eta 129s
+  [425/1352] 58s eta 125s
+  [450/1352] 61s eta 122s
+  [475/1352] 64s eta 119s
+  [500/1352] 68s eta 116s
+  [525/1352] 71s eta 112s
+  [550/1352] 75s eta 109s
+  [575/1352] 79s eta 106s
+  [600/1352] 82s eta 103s
+  [625/1352] 85s eta 99s
+  [650/1352] 89s eta 96s
+  [675/1352] 93s eta 93s
+  [700/1352] 96s eta 90s
+  [725/1352] 100s eta 86s
+  [750/1352] 103s eta 83s
+  [775/1352] 107s eta 80s
+  [800/1352] 110s eta 76s
+  [825/1352] 114s eta 73s
+  [850/1352] 117s eta 69s
+  [875/1352] 121s eta 66s
+  [900/1352] 124s eta 62s
+  [925/1352] 127s eta 59s
+  [950/1352] 130s eta 55s
+  [975/1352] 133s eta 52s
+  [1000/1352] 136s eta 48s
+  [1025/1352] 139s eta 44s
+  [1050/1352] 143s eta 41s
+  [1075/1352] 146s eta 38s
+  [1100/1352] 149s eta 34s
+  [1125/1352] 152s eta 31s
+  [1150/1352] 156s eta 27s
+  [1175/1352] 159s eta 24s
+  [1200/1352] 169s eta 21s
+  [1225/1352] 180s eta 19s
+Traceback (most recent call last):
+  File "/project/liuziang/ARC-Depth/phys_head/eval_external_sandbar.py", line 139, in <module>
+    main()
+  File "/project/liuziang/ARC-Depth/phys_head/eval_external_sandbar.py", line 98, in main
+    out = model(xp)
+  File "/home/liuziang/project/ARC-Depth/venv/lib64/python3.9/site-packages/torch/nn/modules/module.py", line 1518, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/home/liuziang/project/ARC-Depth/venv/lib64/python3.9/site-packages/torch/nn/modules/module.py", line 1527, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/project/liuziang/ARC-Depth/phys_head/external/SandBAR/SandBAR/sandbar_code/models/sandbar.py", line 633, in forward
+    out_dec_level1 = self.decoder_level1(inp_dec_level1)
+  File "/home/liuziang/project/ARC-Depth/venv/lib64/python3.9/site-packages/torch/nn/modules/module.py", line 1518, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/home/liuziang/project/ARC-Depth/venv/lib64/python3.9/site-packages/torch/nn/modules/module.py", line 1527, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/home/liuziang/project/ARC-Depth/venv/lib64/python3.9/site-packages/torch/nn/modules/container.py", line 215, in forward
+    input = module(input)
+  File "/home/liuziang/project/ARC-Depth/venv/lib64/python3.9/site-packages/torch/nn/modules/module.py", line 1518, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/home/liuziang/project/ARC-Depth/venv/lib64/python3.9/site-packages/torch/nn/modules/module.py", line 1527, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/project/liuziang/ARC-Depth/phys_head/external/SandBAR/SandBAR/sandbar_code/models/sandbar.py", line 442, in forward
+    x = x + run_with_optional_checkpoint(self.ffn, self.norm2(x), checkpoint_enabled)
+  File "/project/liuziang/ARC-Depth/phys_head/external/SandBAR/SandBAR/sandbar_code/models/sandbar.py", line 363, in run_with_optional_checkpoint
+    return module(x, *extra)
+  File "/home/liuziang/project/ARC-Depth/venv/lib64/python3.9/site-packages/torch/nn/modules/module.py", line 1518, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/home/liuziang/project/ARC-Depth/venv/lib64/python3.9/site-packages/torch/nn/modules/module.py", line 1527, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/project/liuziang/ARC-Depth/phys_head/external/SandBAR/SandBAR/sandbar_code/models/sandbar.py", line 134, in forward
+    x = F.gelu(x1) * x2
+torch.cuda.OutOfMemoryError: CUDA out of memory. Tried to allocate 1.48 GiB. GPU 0 has a total capacty of 15.77 GiB of which 720.75 MiB is free. Including non-PyTorch memory, this process has 15.06 GiB memory in use. Of the allocated memory 11.58 GiB is allocated by PyTorch, and 3.10 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting max_split_size_mb to avoid fragmentation.  See documentation for Memory Management and PYTORCH_CUDA_ALLOC_CONF
+[sandbar-sbatch] exit=1 2026-12-21 21:04:33

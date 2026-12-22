@@ -1,0 +1,11 @@
+[model] FineSSM head ch=48 grid=16 state=16 expand=1 residual=False deg=True colour_op=full3x3 freq=False gate=False fadapter=False dcnres=off (inference returns J only)
+[d3full] smoke train=90 test=18 device=cpu
+  [collect train train] 90/90 (151s)
+  [collect test test] 18/18 (19s)
+[d3full] baseline FULL test PSNR 25.210 (coral 34.790, uieb 19.047, euvp 21.792)
+[d3full] fit=81 holdout=9
+[d3full] smoke mlp  FULL test 22.699 vs_base -2.5104 CI[-3.7716,-1.2742] p=0.000 {'coral': 1.809, 'uieb': -2.057, 'euvp': -7.284} gate={'coral': 1.0, 'uieb': 1.0, 'euvp': 1.0}
+  [smoke gate] ep2 holdout_full 35.377 (best 35.377@2) gate_mean=0.978 (0s)
+  [smoke gate] ep3 holdout_full 36.610 (best 36.610@3) gate_mean=0.928 (0s)
+[d3full] smoke gate FULL test 25.757 vs_base +0.5472 CI[+0.2007,+0.9130] p=0.001 {'coral': 1.466, 'uieb': 0.173, 'euvp': 0.002} gate={'coral': 0.92, 'uieb': 0.3, 'euvp': 0.0}
+[d3full] saved results_E/d3full_smokecpu2.json

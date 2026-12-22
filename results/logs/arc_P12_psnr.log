@@ -1,0 +1,43 @@
+[model] FineSSM head ch=48 grid=16 state=16 expand=1 residual=False deg=True colour_op=full3x3 freq=False gate=False fadapter=False dcnres=off (inference returns J only)
+[p12] loaded runs/F_nores/best.pt params=1.902M kwargs={'wide': True, 'deep': True, 'use_fdfef': True, 'use_ssm': True, 'ssm_d_state': 16, 'ssm_expand': 2, 'ssm_bidirectional': True} meta_epoch=30 val=0.05633091245992826
+[p12] trainable params=0.541M (116 tensors), freeze=enc
+[p12] unfrozen: ['deg_pos', 'col_pos', 'net.dec2.res.conv1.weight', 'net.dec2.res.conv1.bias', 'net.dec2.res.conv2.weight', 'net.dec2.res.conv2.bias', 'net.dec2.res.shortcut.weight', 'net.dec2.res.shortcut.bias'] ...
+[p12] sampler effective: euvp_dark:4414 euvp_in:2953 euvp_sc:1736 euvp_test:412 uieb:712 video:2935
+[p12] train=10814 val=1352 (7s)
+  [ep1] step 50/337 loss=0.00496 91s (1.82s/step)
+  [ep1] step 100/337 loss=0.00469 160s (1.60s/step)
+  [ep1] step 150/337 loss=0.00475 228s (1.52s/step)
+  [ep1] step 200/337 loss=0.00474 296s (1.48s/step)
+  [ep1] step 250/337 loss=0.00473 364s (1.45s/step)
+  [ep1] step 300/337 loss=0.00469 432s (1.44s/step)
+[p12] epoch 1/3 train_mse=0.004672 val_psnr=21.8054 lr=5.00e-05 (508s)
+  -> new best val_psnr 21.8054, saved runs/F_nores_psnr/best.pt
+  [ep2] step 50/337 loss=0.00464 68s (1.37s/step)
+  [ep2] step 100/337 loss=0.00458 136s (1.36s/step)
+  [ep2] step 150/337 loss=0.00449 203s (1.35s/step)
+  [ep2] step 200/337 loss=0.00450 270s (1.35s/step)
+  [ep2] step 250/337 loss=0.00460 338s (1.35s/step)
+  [ep2] step 300/337 loss=0.00461 407s (1.36s/step)
+[p12] epoch 2/3 train_mse=0.004607 val_psnr=21.7623 lr=5.00e-05 (472s)
+  [ep3] step 50/337 loss=0.00444 63s (1.25s/step)
+  [ep3] step 100/337 loss=0.00449 130s (1.30s/step)
+  [ep3] step 150/337 loss=0.00453 198s (1.32s/step)
+  [ep3] step 200/337 loss=0.00456 266s (1.33s/step)
+  [ep3] step 250/337 loss=0.00456 333s (1.33s/step)
+  [ep3] step 300/337 loss=0.00456 400s (1.33s/step)
+[p12] epoch 3/3 train_mse=0.004576 val_psnr=21.7259 lr=2.50e-05 (470s)
+  [eval] 100/1352 39s eta 490s
+  [eval] 200/1352 76s eta 439s
+  [eval] 300/1352 113s eta 397s
+  [eval] 400/1352 150s eta 357s
+  [eval] 500/1352 188s eta 320s
+  [eval] 600/1352 226s eta 284s
+  [eval] 700/1352 266s eta 248s
+  [eval] 800/1352 304s eta 210s
+  [eval] 900/1352 340s eta 171s
+  [eval] 1000/1352 381s eta 134s
+  [eval] 1100/1352 422s eta 97s
+  [eval] 1200/1352 483s eta 61s
+  [eval] 1300/1352 741s eta 30s
+[p12] TEST PSNR pooled=24.1466 groups={'coral': 35.49223188451818, 'uieb': 19.94857054078177, 'euvp': 23.754720531460414} (925s)
+[p12] done 2382s

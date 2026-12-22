@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.pt
+*.pth
+*.ckpt
+checkpoints/*
+!checkpoints/README.md
+runs/
+data/*
+!data/README.md

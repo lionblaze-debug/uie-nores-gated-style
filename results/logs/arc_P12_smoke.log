@@ -1,0 +1,9 @@
+[model] FineSSM head ch=48 grid=16 state=16 expand=1 residual=False deg=True colour_op=full3x3 freq=False gate=False fadapter=False dcnres=off (inference returns J only)
+[p12] loaded runs/F_nores/best.pt params=1.902M kwargs={'wide': True, 'deep': True, 'use_fdfef': True, 'use_ssm': True, 'ssm_d_state': 16, 'ssm_expand': 2, 'ssm_bidirectional': True} meta_epoch=30 val=0.05633091245992826
+[p12] trainable params=0.541M (116 tensors), freeze=enc
+[p12] unfrozen: ['deg_pos', 'col_pos', 'net.dec2.res.conv1.weight', 'net.dec2.res.conv1.bias', 'net.dec2.res.conv2.weight', 'net.dec2.res.conv2.bias', 'net.dec2.res.shortcut.weight', 'net.dec2.res.shortcut.bias'] ...
+[p12] sampler effective: euvp_dark:4414 euvp_in:2953 euvp_sc:1736 euvp_test:412 uieb:712 video:2935
+[p12] train=10814 val=1352 (3s)
+[p12] epoch 1/1 train_mse=0.005366 val_psnr=21.6971 lr=5.00e-05 (52s)
+  -> new best val_psnr 21.6971, saved runs/F_nores_psnr_smoke/best.pt
+[p12] done 56s

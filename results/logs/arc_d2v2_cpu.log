@@ -1,0 +1,20 @@
+[d2v2cpu] start 2026-12-20 09:54:58 host=n0530 cpus=4
+[model] FineSSM head ch=48 grid=16 state=16 expand=1 residual=False deg=True colour_op=full3x3 freq=False gate=False fadapter=False dcnres=off (inference returns J only)
+[d2v2] train=2499 test=1352
+  [collect] 25/157
+  [collect] 50/157
+  [collect] 75/157
+  [collect] 100/157
+  [collect] 125/157
+  [collect] 150/157
+  [collect] 25/85
+  [collect] 50/85
+  [collect] 75/85
+[d2v2] baseline test PSNR 23.883 (coral 35.056, uieb 20.694, euvp 23.427); oracle affine 27.496
+[d2v2] const        holdout_best_ep=29 holdout_psnr=25.441 trainfit_psnr=23.368 test_psnr=23.885 per_group={'coral': 35.15068435668945, 'uieb': 20.720518112182617, 'euvp': 23.421003341674805} (119s)
+[d2v2] domain       holdout_best_ep=29 holdout_psnr=25.511 trainfit_psnr=23.380 test_psnr=23.925 per_group={'coral': 35.39425277709961, 'uieb': 20.769920349121094, 'euvp': 23.44754981994629} (120s)
+[d2v2] linear       holdout_best_ep=27 holdout_psnr=22.529 trainfit_psnr=21.820 test_psnr=20.907 per_group={'coral': 30.312114715576172, 'uieb': 19.750946044921875, 'euvp': 20.4083251953125} (122s)
+[d2v2] mlp          holdout_best_ep=27 holdout_psnr=25.969 trainfit_psnr=23.729 test_psnr=23.794 per_group={'coral': 36.116275787353516, 'uieb': 21.654722213745117, 'euvp': 23.187458038330078} (124s)
+[d2v2] saved /project/liuziang/ARC-Depth/phys_head/results_E/affine_head_cpu.json
+[d2v2cpu] exit=0 2026-12-20 10:11:20
+-rw-r--r-- 1 liuziang liuziang 1828 Dec 20 10:11 /project/liuziang/ARC-Depth/phys_head/results_E/affine_head_cpu.json

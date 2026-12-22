@@ -1,0 +1,20 @@
+[p10] cache loaded 24s
+[p10] raws ready (24s)
+[p10] test ens5             pooled 24.2968 d=+0.1597 coral +2.019 uieb +1.155 euvp -0.031
+[p10] test neg_repl42       pooled 24.3047 d=+0.1676 coral +2.028 uieb +1.266 euvp -0.030
+[p10] test neg_repl2        pooled 24.2998 d=+0.1626 coral +2.053 uieb +1.161 euvp -0.030
+[p10] test neg_comb_repl2   pooled 24.2982 d=+0.1611 coral +2.007 uieb +1.209 euvp -0.032
+[p10] test ens6_neg         pooled 24.2995 d=+0.1623 coral +2.038 uieb +1.190 euvp -0.031
+[p10] test ens6_comb        pooled 24.2945 d=+0.1573 coral +2.018 uieb +1.149 euvp -0.033
+[p10] test ens7_neg_comb    pooled 24.2970 d=+0.1598 coral +2.038 uieb +1.175 euvp -0.033
+[p10] test ens5_prot4       pooled 24.2869 d=+0.1497 coral +2.051 uieb +1.042 euvp -0.035
+[p10] hold ens5             pooled 26.1618 d=+0.8268 coral +1.852 uieb +1.852 euvp +0.000
+[p10] hold neg_repl42       pooled 26.1888 d=+0.8539 coral +1.858 uieb +1.957 euvp +0.000
+[p10] hold neg_repl2        pooled 26.1963 d=+0.8613 coral +1.878 uieb +1.972 euvp +0.000
+[p10] hold neg_comb_repl2   pooled 26.2061 d=+0.8712 coral +1.837 uieb +2.045 euvp +0.000
+[p10] hold ens6_neg         pooled 26.1835 d=+0.8485 coral +1.873 uieb +1.924 euvp +0.000
+[p10] hold ens6_comb        pooled 26.1877 d=+0.8528 coral +1.845 uieb +1.964 euvp +0.000
+[p10] hold ens7_neg_comb    pooled 26.2019 d=+0.8670 coral +1.869 uieb +2.002 euvp +0.000
+[p10] hold ens5_prot4       pooled 26.2163 d=+0.8814 coral +1.880 uieb +2.052 euvp +0.000
+[p10] done 30s
+saved results_E/p10_combo.json

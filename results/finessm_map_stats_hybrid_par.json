@@ -1,0 +1,69 @@
+{
+  "ckpt": "/project/liuziang/ARC-Depth/phys_head/runs/F_HPAR/best.pt",
+  "split": "test",
+  "crop": 256,
+  "n_total": 72,
+  "groups": {
+    "overall": {
+      "_n": 72,
+      "psnr_base": 20.806736244095696,
+      "psnr_out": 26.465220875210232,
+      "m_spatial_std": 0.01966098208989327,
+      "m_dev": 0.08147438136964208,
+      "b_abs": 0.01835492938860423,
+      "b_spatial_std": 0.006688697205390781,
+      "res_abs": 0.0,
+      "res_spatial_std": 0.0,
+      "dcn_offset_std": 0.19531108563145003,
+      "dcn_offset_abs": 0.39208724598089856,
+      "dcn_mask_std": 0.031941663991245955,
+      "dcn_mask_dev": 0.06639063756705986
+    },
+    "coral": {
+      "_n": 24,
+      "psnr_base": 23.772965908050537,
+      "psnr_out": 35.343878746032715,
+      "m_spatial_std": 0.00901020661694929,
+      "m_dev": 0.07738912540177505,
+      "b_abs": 0.0208927021206667,
+      "b_spatial_std": 0.0045871210847205175,
+      "res_abs": 0.0,
+      "res_spatial_std": 0.0,
+      "dcn_offset_std": 0.11966044331590335,
+      "dcn_offset_abs": 0.3507566936314106,
+      "dcn_mask_std": 0.022673250719284017,
+      "dcn_mask_dev": 0.04569879096622268
+    },
+    "uieb": {
+      "_n": 24,
+      "psnr_base": 17.901423811912537,
+      "psnr_out": 20.035659154256184,
+      "m_spatial_std": 0.025571976322680712,
+      "m_dev": 0.0730236266584446,
+      "b_abs": 0.021590917623446632,
+      "b_spatial_std": 0.009246702092544487,
+      "res_abs": 0.0,
+      "res_spatial_std": 0.0,
+      "dcn_offset_std": 0.21665824763476849,
+      "dcn_offset_abs": 0.3899918347597122,
+      "dcn_mask_std": 0.039176802383735776,
+      "dcn_mask_dev": 0.06551475450396538
+    },
+    "euvp": {
+      "_n": 24,
+      "psnr_base": 20.745819012324016,
+      "psnr_out": 24.016124725341797,
+      "m_spatial_std": 0.024400763330049813,
+      "m_dev": 0.0940103920487066,
+      "b_abs": 0.012581168421699354,
+      "b_spatial_std": 0.00623226843890734,
+      "res_abs": 0.0,
+      "res_spatial_std": 0.0,
+      "dcn_offset_std": 0.24961456594367823,
+      "dcn_offset_abs": 0.4355132095515728,
+      "dcn_mask_std": 0.033974938870718084,
+      "dcn_mask_dev": 0.08795836723099153
+    }
+  },
+  "grid": 16
+}

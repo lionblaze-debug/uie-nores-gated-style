@@ -1,0 +1,42 @@
+srun: job 5238983 queued and waiting for resources
+srun: job 5238983 has been allocated resources
+[d5] loading cache results_E/d3_cache_nores.pt
+[d5] cache loaded 47s train=2899 test=1352
+[d5] heads loaded ['mlp42', 'gate42', 'mlp123', 'gate123', 'wide', 'pca'] (47s)
+[d5] dom clf holdout bal_acc=0.994 acc=0.990 test acc=0.972 (52s)
+  [stats train] 800/2899 (14s)
+  [stats train] 1600/2899 (27s)
+  [stats train] 2400/2899 (42s)
+  [stats train] 2899/2899 (52s)
+  [stats test] 800/1352 (15s)
+  [stats test] 1352/1352 (25s)
+[d5] gate features: base 678 + extra 27 (stats 20 + dis 5) = 705 (129s)
+[d5] rel2: oof_n=2610 pos_rate=0.532 test mean p=0.358 by group={'coral': 0.78, 'uieb': 0.664, 'euvp': 0.309} (132s)
+  [ft ep 2] holdout full PSNR 26.0113 (138s)
+  [ft ep 4] holdout full PSNR 26.0288 (142s)
+  [ft ep 6] holdout full PSNR 26.0172 (147s)
+  [ft ep 8] holdout full PSNR 26.0622 (152s)
+[d5] mse-finetune best holdout 26.0622 @ep8
+[d5] rel2 tau on holdout: 0.3 table=[(0.3, 1.15, 26.0863), (0.4, 1.124, 26.078), (0.5, 1.11, 26.0678), (0.55, 1.093, 26.055), (0.6, 1.046, 26.0268), (0.65, 0.992, 25.9944), (0.7, 0.88, 25.924), (0.8, 0.713, 25.815)]
+[d5] test    mlp42_dom_soft             pooled 24.2242 d=+0.0871 CI[+0.0351,+0.1358] p=0.0012 {'coral': 1.868, 'uieb': 0.572, 'euvp': -0.06}
+[d5] test    mlp123_dom_soft            pooled 24.2360 d=+0.0988 CI[+0.0442,+0.1507] p=0.0006 {'coral': 1.867, 'uieb': 0.931, 'euvp': -0.073}
+[d5] test    wide_dom_soft              pooled 24.2317 d=+0.0946 CI[+0.0436,+0.1445] p=0.0005 {'coral': 1.858, 'uieb': 0.688, 'euvp': -0.06}
+[d5] test    pca_dom_soft               pooled 24.2434 d=+0.1062 CI[+0.0689,+0.1423] p=0.0000 {'coral': 1.42, 'uieb': 0.831, 'euvp': -0.03}
+[d5] test    mlp_mse_ungated            pooled 24.1137 d=-0.0235 CI[-0.0944,+0.0455] p=0.5186 {'coral': 1.962, 'uieb': 0.989, 'euvp': -0.223}
+[d5] test    mlp_mse_dom_soft           pooled 24.2525 d=+0.1154 CI[+0.0638,+0.1645] p=0.0000 {'coral': 1.962, 'uieb': 0.97, 'euvp': -0.064}
+[d5] test    ens2_dom_soft              pooled 24.2540 d=+0.1168 CI[+0.0652,+0.1653] p=0.0000 {'coral': 1.984, 'uieb': 0.93, 'euvp': -0.06}
+[d5] test    ens4_dom_soft              pooled 24.2789 d=+0.1418 CI[+0.0947,+0.1867] p=0.0000 {'coral': 1.989, 'uieb': 1.149, 'euvp': -0.049}
+[d5] test    ens6_dom_soft              pooled 24.1909 d=+0.0537 CI[+0.0043,+0.1012] p=0.0354 {'coral': 0.335, 'uieb': 1.223, 'euvp': -0.051}
+[d5] test    ensall_dom_soft            pooled 24.2112 d=+0.0741 CI[+0.0250,+0.1216] p=0.0043 {'coral': 0.708, 'uieb': 1.231, 'euvp': -0.052}
+[d5] test    mlp42_domrel2_soft         pooled 24.2352 d=+0.0980 CI[+0.0526,+0.1410] p=0.0000 {'coral': 1.766, 'uieb': 0.557, 'euvp': -0.04}
+[d5] test    ens4_rel2_soft             pooled 24.2421 d=+0.1049 CI[+0.0549,+0.1528] p=0.0001 {'coral': 1.898, 'uieb': 0.96, 'euvp': -0.071}
+[d5] test    ens4_domrel2_soft          pooled 24.2714 d=+0.1343 CI[+0.0917,+0.1751] p=0.0000 {'coral': 1.898, 'uieb': 0.947, 'euvp': -0.036}
+[d5] test    ens4_domrel2_hard          pooled 24.2754 d=+0.1382 CI[+0.0925,+0.1820] p=0.0000 {'coral': 1.989, 'uieb': 1.0, 'euvp': -0.042}
+[d5] test    ens6_domrel2_soft          pooled 24.2329 d=+0.0957 CI[+0.0510,+0.1381] p=0.0001 {'coral': 1.19, 'uieb': 0.984, 'euvp': -0.039}
+[d5] test    ens6_domrel2_hard          pooled 24.1840 d=+0.0468 CI[-0.0022,+0.0932] p=0.0609 {'coral': 0.335, 'uieb': 1.031, 'euvp': -0.045}
+[d5] test    ensall_domrel2_soft        pooled 24.2457 d=+0.1085 CI[+0.0646,+0.1504] p=0.0000 {'coral': 1.422, 'uieb': 0.991, 'euvp': -0.039}
+[d5] test    ensall_domrel2_hard        pooled 24.2044 d=+0.0673 CI[+0.0187,+0.1132] p=0.0077 {'coral': 0.708, 'uieb': 1.04, 'euvp': -0.045}
+[d5] test    mlp_mse_domrel2_soft       pooled 24.2550 d=+0.1179 CI[+0.0744,+0.1590] p=0.0000 {'coral': 1.888, 'uieb': 0.805, 'euvp': -0.044}
+[d5] saved results_E/d5_nores.json
+[d5] saved results_E/d5_nores.npz
+[d5] saved heads results_E/d5_nores_heads.pt

@@ -1,0 +1,21 @@
+{
+  "data": "/project/liuziang/datasets/enhance/enhance_dataset",
+  "out": "runs/F_FUSION_OURS",
+  "epochs": 40,
+  "crop_size": 256,
+  "batch_size": 48,
+  "lr": 0.0002,
+  "weight_decay": 0.0001,
+  "workers": 8,
+  "log_every": 40,
+  "perceptual": true,
+  "perc_weight": 0.05,
+  "amp": true,
+  "source_weight": "video=5",
+  "seed": 42,
+  "resume": false,
+  "max_steps": 0,
+  "device": "cuda",
+  "n_params": 283163,
+  "arch": "FUSION-CVPRW25"
+}

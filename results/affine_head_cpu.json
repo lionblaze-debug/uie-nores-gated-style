@@ -1,0 +1,72 @@
+{
+  "ckpt": "/project/liuziang/ARC-Depth/phys_head/runs/F_nores/best.pt",
+  "crop": 256,
+  "n_probe_train": 2499,
+  "n_test": 1352,
+  "baseline_test": {
+    "psnr": 23.883426666259766,
+    "per_group": {
+      "coral": 35.05586624145508,
+      "uieb": 20.694351196289062,
+      "euvp": 23.426799774169922
+    }
+  },
+  "oracle_affine_test": {
+    "psnr": 27.496204376220703,
+    "per_group": {
+      "coral": 37.04335021972656,
+      "uieb": 29.088064193725586,
+      "euvp": 26.78286361694336
+    }
+  },
+  "methods": {
+    "const": {
+      "test_psnr": 23.885242462158203,
+      "per_group": {
+        "coral": 35.15068435668945,
+        "uieb": 20.720518112182617,
+        "euvp": 23.421003341674805
+      },
+      "trainfit_psnr": 23.367937088012695,
+      "holdout_psnr": 25.441261291503906,
+      "holdout_ep": 29,
+      "secs": 119.1
+    },
+    "domain": {
+      "test_psnr": 23.925172805786133,
+      "per_group": {
+        "coral": 35.39425277709961,
+        "uieb": 20.769920349121094,
+        "euvp": 23.44754981994629
+      },
+      "trainfit_psnr": 23.37955665588379,
+      "holdout_psnr": 25.511287689208984,
+      "holdout_ep": 29,
+      "secs": 120.3
+    },
+    "linear": {
+      "test_psnr": 20.907121658325195,
+      "per_group": {
+        "coral": 30.312114715576172,
+        "uieb": 19.750946044921875,
+        "euvp": 20.4083251953125
+      },
+      "trainfit_psnr": 21.819637298583984,
+      "holdout_psnr": 22.528587341308594,
+      "holdout_ep": 27,
+      "secs": 121.5
+    },
+    "mlp": {
+      "test_psnr": 23.794204711914062,
+      "per_group": {
+        "coral": 36.116275787353516,
+        "uieb": 21.654722213745117,
+        "euvp": 23.187458038330078
+      },
+      "trainfit_psnr": 23.72857666015625,
+      "holdout_psnr": 25.968523025512695,
+      "holdout_ep": 27,
+      "secs": 124.1
+    }
+  }
+}

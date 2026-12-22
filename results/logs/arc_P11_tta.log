@@ -1,0 +1,41 @@
+[model] FineSSM head ch=48 grid=16 state=16 expand=1 residual=False deg=True colour_op=full3x3 freq=False gate=False fadapter=False dcnres=off (inference returns J only)
+[p11] model loaded n_param=1.902M meta={'epoch': 30, 'finessm': None, 'finessm_res': None, 'finessm_nores': None}
+/home/liuziang/project/ARC-Depth/venv/lib64/python3.9/site-packages/torchvision/models/_utils.py:208: UserWarning: The parameter 'pretrained' is deprecated since 0.13 and may be removed in the future, please use 'weights' instead.
+  warnings.warn(
+/home/liuziang/project/ARC-Depth/venv/lib64/python3.9/site-packages/torchvision/models/_utils.py:223: UserWarning: Arguments other than a weight enum or `None` for 'weights' are deprecated since 0.13 and may be removed in the future. The current behavior is equivalent to passing `weights=AlexNet_Weights.IMAGENET1K_V1`. You can also use `weights=AlexNet_Weights.DEFAULT` to get the most up-to-date weights.
+  warnings.warn(msg)
+Setting up [LPIPS] perceptual loss: trunk [alex], v[0.1], spatial [off]
+Loading model from: /home/liuziang/project/ARC-Depth/venv/lib64/python3.9/site-packages/lpips/weights/v0.1/alex.pth
+[p11] test pairs=1352
+  [50/1352] 37s eta 956s
+  [100/1352] 65s eta 813s
+  [150/1352] 93s eta 748s
+  [200/1352] 122s eta 701s
+  [250/1352] 150s eta 662s
+  [300/1352] 179s eta 626s
+  [350/1352] 207s eta 593s
+  [400/1352] 235s eta 560s
+  [450/1352] 264s eta 529s
+  [500/1352] 292s eta 498s
+  [550/1352] 320s eta 467s
+  [600/1352] 349s eta 437s
+  [650/1352] 377s eta 408s
+  [700/1352] 406s eta 378s
+  [750/1352] 435s eta 349s
+  [800/1352] 463s eta 320s
+  [850/1352] 492s eta 290s
+  [900/1352] 520s eta 261s
+  [950/1352] 551s eta 233s
+  [1000/1352] 583s eta 205s
+  [1050/1352] 614s eta 177s
+  [1100/1352] 645s eta 148s
+  [1150/1352] 675s eta 119s
+  [1200/1352] 737s eta 93s
+  [1250/1352] 859s eta 70s
+  [1300/1352] 1120s eta 45s
+  [1350/1352] 1380s eta 2s
+  [1352/1352] 1391s eta 0s
+[p11] psnr   base=24.1371 tta=24.1607 d=+0.0235 CI[+0.0165,+0.0304] p=0 | coral=+0.0930 uieb=+0.0082 euvp=+0.0204
+[p11] ssim   base=0.8719 tta=0.8723 d=+0.0004 CI[+0.0003,+0.0005] p=0 | coral=+0.0003 uieb=+0.0001 euvp=+0.0004
+[p11] lpips  base=0.2076 tta=0.2078 d=+0.0003 CI[+0.0001,+0.0004] p=0 | coral=-0.0003 uieb=-0.0003 euvp=+0.0003
+[p11] saved results_E/p11_tta_x2.json

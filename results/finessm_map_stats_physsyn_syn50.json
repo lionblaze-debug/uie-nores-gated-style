@@ -1,0 +1,53 @@
+{
+  "ckpt": "/project/liuziang/ARC-Depth/phys_head/runs/F_PSYN50/best.pt",
+  "split": "test",
+  "crop": 256,
+  "n_total": 72,
+  "groups": {
+    "overall": {
+      "_n": 72,
+      "psnr_base": 21.620755897627937,
+      "psnr_out": 26.04450488090515,
+      "m_spatial_std": 0.0268628498694549,
+      "m_dev": 0.12028405354875657,
+      "b_abs": 0.03503366511884249,
+      "b_spatial_std": 0.01264007629490354,
+      "res_abs": 0.0,
+      "res_spatial_std": 0.0
+    },
+    "coral": {
+      "_n": 24,
+      "psnr_base": 26.025955200195312,
+      "psnr_out": 34.824072202046715,
+      "m_spatial_std": 0.014956865149239698,
+      "m_dev": 0.10608340427279472,
+      "b_abs": 0.03943336087589463,
+      "b_spatial_std": 0.010169184650294483,
+      "res_abs": 0.0,
+      "res_spatial_std": 0.0
+    },
+    "uieb": {
+      "_n": 24,
+      "psnr_base": 17.4979563554128,
+      "psnr_out": 19.463659048080444,
+      "m_spatial_std": 0.03309872420504689,
+      "m_dev": 0.09395413628468911,
+      "b_abs": 0.0454453913650165,
+      "b_spatial_std": 0.0171613241545856,
+      "res_abs": 0.0,
+      "res_spatial_std": 0.0
+    },
+    "euvp": {
+      "_n": 24,
+      "psnr_base": 21.338356137275696,
+      "psnr_out": 23.8457833925883,
+      "m_spatial_std": 0.03253296025407811,
+      "m_dev": 0.1608146200887859,
+      "b_abs": 0.02022224311561634,
+      "b_spatial_std": 0.010589720079830537,
+      "res_abs": 0.0,
+      "res_spatial_std": 0.0
+    }
+  },
+  "grid": 16
+}

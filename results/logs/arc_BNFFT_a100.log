@@ -1,0 +1,80 @@
+[bnfft] ckpt=runs/F_nores/best.pt out=runs/F_BNFFT device=cuda lr=0.001 epochs=6
+[model] FineSSM head ch=48 grid=16 state=16 expand=1 residual=False deg=True colour_op=full3x3 freq=False gate=False fadapter=False dcnres=off (inference returns J only)
+[bnfft] backbone params=1.902M bottleneck channels=128
+[bnfft] branch params=66112 hidden=32 phase=True
+[bnfft] step0 equivalence max|diff|=0.000e+00 mean|diff|=0.000e+00
+[bnfft] train=10814 steps/ep=225 val_subset=130 test_subset=283
+  [val-base] 25/130 48s eta 200s
+  [val-base] 50/130 82s eta 131s
+  [val-base] 75/130 121s eta 89s
+  [val-base] 100/130 126s eta 38s
+  [val-base] 125/130 132s eta 5s
+[bnfft] val base weighted=24.2621 pooled=25.4157 groups={'coral': 35.9737, 'uieb': 19.8227, 'euvp': 23.8655}
+  [ep1] step 50/225 loss=0.11110 l1=0.04279 65s (1.30s/step)
+  [ep1] step 100/225 loss=0.11064 l1=0.04230 99s (0.99s/step)
+  [ep1] step 150/225 loss=0.11079 l1=0.04214 134s (0.89s/step)
+  [ep1] step 200/225 loss=0.11069 l1=0.04220 169s (0.84s/step)
+[bnfft] epoch 1/6 loss=0.11080 (183s)
+  [val-ep1] 25/130 53s eta 221s
+  [val-ep1] 50/130 92s eta 147s
+  [val-ep1] 75/130 134s eta 99s
+  [val-ep1] 100/130 139s eta 42s
+  [val-ep1] 125/130 145s eta 6s
+[bnfft] ep1 val weighted=24.1707 pooled=25.2473 groups={'coral': 35.3926, 'uieb': 19.8113, 'euvp': 23.7986}
+  [ep2] step 50/225 loss=0.11074 l1=0.04256 36s (0.72s/step)
+  [ep2] step 100/225 loss=0.11074 l1=0.04233 70s (0.70s/step)
+  [ep2] step 150/225 loss=0.11135 l1=0.04254 99s (0.66s/step)
+  [ep2] step 200/225 loss=0.11114 l1=0.04236 134s (0.67s/step)
+[bnfft] epoch 2/6 loss=0.11136 (149s)
+  [val-ep2] 25/130 58s eta 242s
+  [val-ep2] 50/130 90s eta 145s
+  [val-ep2] 75/130 133s eta 98s
+  [val-ep2] 100/130 140s eta 42s
+  [val-ep2] 125/130 149s eta 6s
+[bnfft] ep2 val weighted=24.2378 pooled=25.3768 groups={'coral': 35.8451, 'uieb': 19.822, 'euvp': 23.8459}
+  [ep3] step 50/225 loss=0.11041 l1=0.04144 32s (0.64s/step)
+  [ep3] step 100/225 loss=0.11070 l1=0.04197 66s (0.66s/step)
+  [ep3] step 150/225 loss=0.11089 l1=0.04206 101s (0.67s/step)
+  [ep3] step 200/225 loss=0.11092 l1=0.04184 135s (0.68s/step)
+[bnfft] epoch 3/6 loss=0.11087 (151s)
+  [val-ep3] 25/130 54s eta 225s
+  [val-ep3] 50/130 94s eta 150s
+  [val-ep3] 75/130 140s eta 103s
+  [val-ep3] 100/130 145s eta 44s
+  [val-ep3] 125/130 151s eta 6s
+[bnfft] ep3 val weighted=24.1625 pooled=25.3914 groups={'coral': 35.8914, 'uieb': 19.9857, 'euvp': 23.7452}
+  [ep4] step 50/225 loss=0.11092 l1=0.04185 37s (0.74s/step)
+  [ep4] step 100/225 loss=0.11109 l1=0.04215 73s (0.73s/step)
+  [ep4] step 150/225 loss=0.11108 l1=0.04205 105s (0.70s/step)
+  [ep4] step 200/225 loss=0.11156 l1=0.04231 142s (0.71s/step)
+[bnfft] epoch 4/6 loss=0.11160 (162s)
+  [val-ep4] 25/130 58s eta 242s
+  [val-ep4] 50/130 99s eta 158s
+  [val-ep4] 75/130 138s eta 102s
+  [val-ep4] 100/130 144s eta 43s
+  [val-ep4] 125/130 150s eta 6s
+[bnfft] ep4 val weighted=24.1876 pooled=25.3636 groups={'coral': 35.7906, 'uieb': 19.9105, 'euvp': 23.7856}
+  [ep5] step 50/225 loss=0.11098 l1=0.04171 37s (0.73s/step)
+  [ep5] step 100/225 loss=0.11098 l1=0.04179 73s (0.73s/step)
+  [ep5] step 150/225 loss=0.11098 l1=0.04174 108s (0.72s/step)
+  [ep5] step 200/225 loss=0.11087 l1=0.04190 143s (0.72s/step)
+[bnfft] epoch 5/6 loss=0.11099 (164s)
+  [val-ep5] 25/130 55s eta 231s
+  [val-ep5] 50/130 90s eta 144s
+  [val-ep5] 75/130 130s eta 95s
+  [val-ep5] 100/130 135s eta 40s
+  [val-ep5] 125/130 140s eta 6s
+[bnfft] ep5 val weighted=24.1622 pooled=25.3499 groups={'coral': 35.9225, 'uieb': 19.8112, 'euvp': 23.756}
+  [ep6] step 50/225 loss=0.11065 l1=0.04201 31s (0.62s/step)
+  [ep6] step 100/225 loss=0.11139 l1=0.04213 66s (0.66s/step)
+  [ep6] step 150/225 loss=0.11199 l1=0.04256 97s (0.65s/step)
+  [ep6] step 200/225 loss=0.11251 l1=0.04282 128s (0.64s/step)
+[bnfft] epoch 6/6 loss=0.11241 (143s)
+  [val-ep6] 25/130 50s eta 210s
+  [val-ep6] 50/130 85s eta 136s
+  [val-ep6] 75/130 124s eta 91s
+  [val-ep6] 100/130 130s eta 39s
+  [val-ep6] 125/130 135s eta 5s
+[bnfft] ep6 val weighted=24.2312 pooled=25.3650 groups={'coral': 35.7958, 'uieb': 19.828, 'euvp': 23.841}
+[bnfft] no improvement over step-0 on val; learnability FAILED (1984s)
+[bnfft-sbatch] exit=0 2026-12-21 16:01:32

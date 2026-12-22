@@ -1,0 +1,44 @@
+[model] FineSSM head ch=48 grid=16 state=16 expand=1 residual=False deg=True colour_op=full3x3 freq=False gate=False fadapter=False dcnres=off (inference returns J only)
+[model] FineSSM head ch=48 grid=16 state=16 expand=1 residual=False deg=True colour_op=full3x3 freq=False gate=False fadapter=False dcnres=off (inference returns J only)
+[p13] model 1.902M + style head loaded (0s)
+[p13] trainable dec1+out=81.1K (24 tensors), style=208.3K
+[p13] probe-train images=2899
+  [ep1] 50/181 loss=0.0531 style=0.0531 anchor=0.00000 59s (1.19s/step)
+  [ep1] 100/181 loss=0.0526 style=0.0526 anchor=0.00000 100s (1.00s/step)
+  [ep1] 150/181 loss=0.0525 style=0.0525 anchor=0.00000 140s (0.93s/step)
+[p13] epoch 1 loss=0.0524 style=0.0524 anchor=0.00000 (165s)
+  [ep2] 50/181 loss=0.0517 style=0.0517 anchor=0.00000 41s (0.82s/step)
+  [ep2] 100/181 loss=0.0518 style=0.0518 anchor=0.00000 81s (0.81s/step)
+  [ep2] 150/181 loss=0.0510 style=0.0510 anchor=0.00000 122s (0.81s/step)
+[p13] epoch 2 loss=0.0509 style=0.0509 anchor=0.00000 (147s)
+  [test 50/1352] 22s eta 572s
+  [test 100/1352] 44s eta 545s
+  [test 150/1352] 65s eta 522s
+  [test 200/1352] 87s eta 500s
+  [test 250/1352] 109s eta 480s
+  [test 300/1352] 131s eta 458s
+  [test 350/1352] 152s eta 436s
+  [test 400/1352] 174s eta 413s
+  [test 450/1352] 195s eta 392s
+  [test 500/1352] 217s eta 370s
+  [test 550/1352] 239s eta 348s
+  [test 600/1352] 260s eta 326s
+  [test 650/1352] 282s eta 304s
+  [test 700/1352] 303s eta 282s
+  [test 750/1352] 325s eta 261s
+  [test 800/1352] 346s eta 239s
+  [test 850/1352] 368s eta 217s
+  [test 900/1352] 390s eta 196s
+  [test 950/1352] 412s eta 175s
+  [test 1000/1352] 436s eta 153s
+  [test 1050/1352] 459s eta 132s
+  [test 1100/1352] 482s eta 110s
+  [test 1150/1352] 505s eta 89s
+  [test 1200/1352] 544s eta 69s
+  [test 1250/1352] 618s eta 50s
+  [test 1300/1352] 763s eta 31s
+  [test 1350/1352] 907s eta 1s
+[p13] TEST base=24.1370 {'coral': 35.37166984661205, 'uieb': 19.839636834819665, 'euvp': 23.75947044314809}
+[p13] TEST ungated=24.0339 {'coral': 35.44241219597894, 'uieb': 20.70901870727539, 'euvp': 23.572752776518904}
+[p13] TEST gated=24.1697 {'coral': 35.44241219597894, 'uieb': 20.669963568783878, 'euvp': 23.730126121848244}
+[p13] done 1230s

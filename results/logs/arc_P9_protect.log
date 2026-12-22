@@ -1,0 +1,23 @@
+srun: job 5241600 queued and waiting for resources
+srun: job 5241600 has been allocated resources
+[p9] loading cache results_E/d3_cache_nores.pt
+[p9] cache loaded 7s train=2899 test=1352
+[p9] fit OOF delta quantiles [-0.856 -0.146  0.044  0.77   2.363] pos_frac=0.532
+[p9] fit base PSNR quantiles [18.33 24.58 27.34 36.02 36.68 37.28]
+[p9] weights neg: mean=0.649 min=0.25 max=1.00
+[p9] weights delta: mean=0.510 min=0.15 max=1.00
+[p9] weights easy: mean=0.848 min=0.25 max=1.00
+[p9] weights comb: mean=0.525 min=0.10 max=1.00
+[p9] open-gate test=170 holdout=127
+[p9] ens5 ref: test 24.2968 (d=+0.1597) hold 26.1618 (d=+0.8268)
+[p9] neg   alone test 24.2617 (d=+0.1246) coral +1.820 uieb +0.845 euvp -0.035 | hold 26.0664 (d=+0.7315)
+[p9] neg   ens6  test 24.2995 (d=+0.1623) coral +2.038 uieb +1.190 euvp -0.031 | hold 26.1835 (d=+0.8485)
+[p9] delta alone test 24.2505 (d=+0.1133) coral +1.933 uieb +0.534 euvp -0.031 | hold 26.0851 (d=+0.7502)
+[p9] delta ens6  test 24.2959 (d=+0.1587) coral +2.052 uieb +1.113 euvp -0.031 | hold 26.1796 (d=+0.8447)
+[p9] easy  alone test 24.2406 (d=+0.1035) coral +1.612 uieb +0.680 euvp -0.034 | hold 25.9698 (d=+0.6349)
+[p9] easy  ens6  test 24.2957 (d=+0.1586) coral +2.025 uieb +1.136 euvp -0.031 | hold 26.1629 (d=+0.8279)
+[p9] comb  alone test 24.2272 (d=+0.0901) coral +1.665 uieb +0.582 euvp -0.045 | hold 26.1006 (d=+0.7656)
+[p9] comb  ens6  test 24.2945 (d=+0.1573) coral +2.018 uieb +1.149 euvp -0.033 | hold 26.1877 (d=+0.8528)
+[p9] saved results_E/p9_protect.json
+[p9] saved results_E/p9_protect.npz
+[p9] saved results_E/p9_protect_heads.pt

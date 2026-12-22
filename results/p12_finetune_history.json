@@ -1,0 +1,49 @@
+{
+  "args": {
+    "data": "/project/liuziang/datasets/enhance/enhance_dataset",
+    "ckpt": "runs/F_nores/best.pt",
+    "out": "runs/F_nores_psnr",
+    "epochs": 3,
+    "crop": 256,
+    "batch": 32,
+    "val_batch": 32,
+    "lr": 5e-05,
+    "wd": 0.0001,
+    "workers": 4,
+    "source_weight": "video=5",
+    "freeze": "enc",
+    "loss": "mse",
+    "grad_w": 0.02,
+    "seed": 42,
+    "amp": true,
+    "device": "cuda",
+    "max_steps": 0,
+    "eval_test": true,
+    "tag": "p12_psnr"
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "train_mse": 0.00467224910824894,
+      "val_mse": 0.006598695875496808,
+      "val_psnr": 21.80541887191322,
+      "lr": 5e-05
+    },
+    {
+      "epoch": 2,
+      "train_mse": 0.004607312913254478,
+      "val_mse": 0.006664507706358907,
+      "val_psnr": 21.76231925516155,
+      "lr": 5e-05
+    },
+    {
+      "epoch": 3,
+      "train_mse": 0.004575926761449666,
+      "val_mse": 0.006720587559534821,
+      "val_psnr": 21.725927563049666,
+      "lr": 2.5e-05
+    }
+  ],
+  "best_val_psnr": 21.80541887191322,
+  "best_ep": 1
+}

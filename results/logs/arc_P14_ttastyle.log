@@ -1,0 +1,41 @@
+srun: job 5243833 queued and waiting for resources
+srun: job 5243833 has been allocated resources
+/home/liuziang/project/ARC-Depth/venv/lib64/python3.9/site-packages/torchvision/models/_utils.py:208: UserWarning: The parameter 'pretrained' is deprecated since 0.13 and may be removed in the future, please use 'weights' instead.
+  warnings.warn(
+/home/liuziang/project/ARC-Depth/venv/lib64/python3.9/site-packages/torchvision/models/_utils.py:223: UserWarning: Arguments other than a weight enum or `None` for 'weights' are deprecated since 0.13 and may be removed in the future. The current behavior is equivalent to passing `weights=AlexNet_Weights.IMAGENET1K_V1`. You can also use `weights=AlexNet_Weights.DEFAULT` to get the most up-to-date weights.
+  warnings.warn(msg)
+[model] FineSSM head ch=48 grid=16 state=16 expand=1 residual=False deg=True colour_op=full3x3 freq=False gate=False fadapter=False dcnres=off (inference returns J only)
+Setting up [LPIPS] perceptual loss: trunk [alex], v[0.1], spatial [off]
+Loading model from: /home/liuziang/project/ARC-Depth/venv/lib64/python3.9/site-packages/lpips/weights/v0.1/alex.pth
+[p14] test=1352 open=170 (2s)
+  [50/1352] 53s eta 1384s
+  [100/1352] 104s eta 1307s
+  [150/1352] 155s eta 1244s
+  [200/1352] 206s eta 1187s
+  [250/1352] 259s eta 1142s
+  [300/1352] 312s eta 1096s
+  [350/1352] 366s eta 1047s
+  [400/1352] 419s eta 996s
+  [450/1352] 472s eta 946s
+  [500/1352] 525s eta 895s
+  [550/1352] 579s eta 844s
+  [600/1352] 633s eta 793s
+  [650/1352] 686s eta 741s
+  [700/1352] 740s eta 689s
+  [750/1352] 793s eta 637s
+  [800/1352] 847s eta 584s
+  [850/1352] 901s eta 532s
+  [900/1352] 957s eta 481s
+  [950/1352] 1016s eta 430s
+  [1000/1352] 1078s eta 379s
+  [1050/1352] 1139s eta 328s
+  [1100/1352] 1201s eta 275s
+  [1150/1352] 1261s eta 221s
+  [1200/1352] 1370s eta 174s
+  [1250/1352] 1578s eta 129s
+  [1300/1352] 2000s eta 80s
+  [1350/1352] 2410s eta 4s
+[p14] psnr   base=24.1371 tta=24.1607 final=24.3299 final-base +0.1928 final-tta +0.1693 | groups final={'coral': 37.52956416251176, 'uieb': 21.11760575075732, 'euvp': 23.748888585674585}
+[p14] ssim   base=0.8719 tta=0.8723 final=0.8733 final-base +0.0014 final-tta +0.0010 | groups final={'coral': 0.9886743949877249, 'uieb': 0.8724213543902622, 'euvp': 0.866240042563343}
+[p14] lpips final pooled=0.2062 groups={'coral': 0.01504634810309555, 'uieb': 0.17532575197434158, 'euvp': 0.2203544975173032}
+[p14] saved results_E/p14_tta_style.json (2430s)

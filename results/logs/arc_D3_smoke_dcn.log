@@ -1,0 +1,29 @@
+[D3_dcnres] start 2026-12-20 10:41:14 host=n0530 gpu=
+[model] FineSSM head ch=48 grid=16 state=16 expand=1 residual=False deg=True colour_op=full3x3 freq=False gate=False fadapter=False dcnres=on (inference returns J only)
+[d3] tag=dcnres ckpt=/project/liuziang/ARC-Depth/phys_head/runs/F_DCNRES_l2_005/best.pt probe_train=100 test=60
+/project/liuziang/ARC-Depth/phys_head/probe_gated_style.py:283: RuntimeWarning: Mean of empty slice.
+  f"(coral {p0_ev[ev_groups=='coral'].mean():.3f}, "
+/home/liuziang/project/ARC-Depth/venv/lib64/python3.9/site-packages/numpy/core/_methods.py:129: RuntimeWarning: invalid value encountered in scalar divide
+  ret = ret.dtype.type(ret / rcount)
+/project/liuziang/ARC-Depth/phys_head/probe_gated_style.py:284: RuntimeWarning: Mean of empty slice.
+  f"uieb {p0_ev[ev_groups=='uieb'].mean():.3f}, "
+[d3] baseline crop test PSNR 22.264 (coral nan, uieb nan, euvp 22.264)
+/project/liuziang/ARC-Depth/phys_head/probe_gated_style.py:376: RuntimeWarning: Mean of empty slice.
+  "groups": {g: float(p0_ev[ev_groups == g].mean())
+  [dcnres gate] ep2 holdout 22.330 (best 22.330@2) gate_mean=0.982 (1s)
+/project/liuziang/ARC-Depth/phys_head/probe_gated_style.py:354: RuntimeWarning: Mean of empty slice.
+  g: {"mean": float(tgs[ev_groups == g].mean()),
+/home/liuziang/project/ARC-Depth/venv/lib64/python3.9/site-packages/numpy/core/_methods.py:129: RuntimeWarning: invalid value encountered in divide
+  ret = ret.dtype.type(ret / rcount)
+/home/liuziang/project/ARC-Depth/venv/lib64/python3.9/site-packages/numpy/core/fromnumeric.py:3504: RuntimeWarning: Mean of empty slice.
+  return _methods._mean(a, axis=axis, dtype=dtype,
+/project/liuziang/ARC-Depth/phys_head/probe_gated_style.py:356: RuntimeWarning: Mean of empty slice.
+  "frac_open_(>0.5)": float((tgs[ev_groups == g] > 0.5).mean()),
+/project/liuziang/ARC-Depth/phys_head/probe_gated_style.py:357: RuntimeWarning: Mean of empty slice.
+  "frac_closed_(<0.1)": float((tgs[ev_groups == g] < 0.1).mean())}
+[d3] dcnres gate test 22.124 vs_base -0.1400 CI[-0.2723,-0.0123] github={'coral': {'mean': nan, 'median': nan, 'frac_open_(>0.5)': nan, 'frac_closed_(<0.1)': nan}, 'uieb': {'mean': nan, 'median': nan, 'frac_open_(>0.5)': nan, 'frac_closed_(<0.1)': nan}, 'euvp': {'mean': 0.9819222092628479, 'median': 0.9819490909576416, 'frac_open_(>0.5)': 1.0, 'frac_closed_(<0.1)': 0.0}} (1s)
+[d3] saved /project/liuziang/ARC-Depth/phys_head/results_E/gated_style_dcnres_per_image.npz
+[d3] saved /project/liuziang/ARC-Depth/phys_head/results_E/gated_style_dcnres.json
+[D3_dcnres] exit=0 2026-12-20 10:41:49
+-rw-r--r-- 1 liuziang liuziang 1617 Dec 20 10:41 /project/liuziang/ARC-Depth/phys_head/results_E/gated_style_dcnres.json
+-rw-r--r-- 1 liuziang liuziang 2658 Dec 20 10:41 /project/liuziang/ARC-Depth/phys_head/results_E/gated_style_dcnres_per_image.npz

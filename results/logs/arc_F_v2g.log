@@ -1,0 +1,324 @@
+srun: job 5198520 queued and waiting for resources
+srun: job 5198520 has been allocated resources
+[F_v2_gate] start 2026-12-18 14:27:52 host=g0178 gpu=NVIDIA A100-SXM4-40GB
+[gpu] NVIDIA A100-SXM4-40GB 39.5 GB | torch 2.1.2+cu121 amp=True
+[data] train pairs=10814 val pairs=1352
+[sample] counts   euvp_dark:4414  euvp_in:2953  euvp_sc:1736  euvp_test:412  uieb:712  video:587
+[sample] weights  euvp_dark:x1  euvp_in:x1  euvp_sc:x1  euvp_test:x1  uieb:x1  video:x5
+[sample] effective euvp_dark:33.5%  euvp_in:22.4%  euvp_sc:13.2%  euvp_test:3.1%  uieb:5.4%  video:22.3%
+[finessm] dual-branch low-res SSM head ch=48 grid=16x16 state=16 expand=1 residual=off deg=on colour_op=full3x3 freq=off gate=on (140.3K head params, identity at init)
+[model] RGBEnhancerV7 params=1.76 M (+140.3K FineSSM head)
+[init] warm start from /project/liuziang/ARC-Depth/phys_head/init/Multi-V7-best.pt (epoch 29, val 0.06342)
+[loss] perceptual VGG16 enabled
+  [ep1] train 40/225  1.9min  2.83s/it
+  [ep1] train 80/225  3.2min  2.36s/it
+  [ep1] train 120/225  4.4min  2.21s/it
+  [ep1] train 160/225  5.7min  2.13s/it
+  [ep1] train 200/225  7.0min  2.09s/it
+Epoch 001/30 train=0.12159 val=0.05899 lr=2.00e-04 8.1min ETA 236min
+        new best -> /project/liuziang/ARC-Depth/phys_head/runs/F_v2_gate/best.pt
+  [ep2] train 40/225  1.2min  1.86s/it
+  [ep2] train 80/225  2.5min  1.88s/it
+  [ep2] train 120/225  3.8min  1.89s/it
+  [ep2] train 160/225  5.0min  1.89s/it
+  [ep2] train 200/225  6.3min  1.89s/it
+Epoch 002/30 train=0.12012 val=0.05843 lr=2.00e-04 7.3min ETA 204min
+        new best -> /project/liuziang/ARC-Depth/phys_head/runs/F_v2_gate/best.pt
+  [ep3] train 40/225  1.2min  1.86s/it
+  [ep3] train 80/225  2.5min  1.88s/it
+  [ep3] train 120/225  3.8min  1.89s/it
+  [ep3] train 160/225  5.1min  1.89s/it
+  [ep3] train 200/225  6.3min  1.90s/it
+Epoch 003/30 train=0.11925 val=0.05809 lr=2.00e-04 7.3min ETA 197min
+        new best -> /project/liuziang/ARC-Depth/phys_head/runs/F_v2_gate/best.pt
+  [ep4] train 40/225  1.2min  1.86s/it
+  [ep4] train 80/225  2.5min  1.88s/it
+  [ep4] train 120/225  3.8min  1.89s/it
+  [ep4] train 160/225  5.0min  1.89s/it
+  [ep4] train 200/225  6.3min  1.89s/it
+Epoch 004/30 train=0.11858 val=0.05808 lr=2.00e-04 7.3min ETA 189min
+        new best -> /project/liuziang/ARC-Depth/phys_head/runs/F_v2_gate/best.pt
+  [ep5] train 40/225  1.2min  1.86s/it
+  [ep5] train 80/225  2.5min  1.88s/it
+  [ep5] train 120/225  3.8min  1.88s/it
+  [ep5] train 160/225  5.0min  1.89s/it
+  [ep5] train 200/225  6.3min  1.89s/it
+Epoch 005/30 train=0.11889 val=0.05793 lr=2.00e-04 7.3min ETA 182min
+        new best -> /project/liuziang/ARC-Depth/phys_head/runs/F_v2_gate/best.pt
+  [ep6] train 40/225  1.2min  1.86s/it
+  [ep6] train 80/225  2.5min  1.88s/it
+  [ep6] train 120/225  3.8min  1.88s/it
+  [ep6] train 160/225  5.0min  1.88s/it
+  [ep6] train 200/225  6.3min  1.89s/it
+Epoch 006/30 train=0.11794 val=0.05797 lr=2.00e-04 7.3min ETA 174min
+  [ep7] train 40/225  1.2min  1.86s/it
+  [ep7] train 80/225  2.5min  1.88s/it
+  [ep7] train 120/225  3.8min  1.89s/it
+  [ep7] train 160/225  5.0min  1.89s/it
+  [ep7] train 200/225  6.3min  1.89s/it
+Epoch 007/30 train=0.11722 val=0.05749 lr=2.00e-04 7.3min ETA 168min
+        new best -> /project/liuziang/ARC-Depth/phys_head/runs/F_v2_gate/best.pt
+  [ep8] train 40/225  1.2min  1.87s/it
+  [ep8] train 80/225  2.5min  1.88s/it
+  [ep8] train 120/225  3.8min  1.88s/it
+  [ep8] train 160/225  5.0min  1.89s/it
+  [ep8] train 200/225  6.3min  1.89s/it
+Epoch 008/30 train=0.11668 val=0.05772 lr=2.00e-04 7.2min ETA 159min
+  [ep9] train 40/225  1.2min  1.85s/it
+  [ep9] train 80/225  2.5min  1.87s/it
+  [ep9] train 120/225  3.8min  1.88s/it
+  [ep9] train 160/225  5.0min  1.89s/it
+  [ep9] train 200/225  6.3min  1.89s/it
+Epoch 009/30 train=0.11671 val=0.05833 lr=2.00e-04 7.3min ETA 152min
+  [ep10] train 40/225  1.2min  1.85s/it
+  [ep10] train 80/225  2.5min  1.88s/it
+  [ep10] train 120/225  3.8min  1.89s/it
+  [ep10] train 160/225  5.0min  1.89s/it
+  [ep10] train 200/225  6.3min  1.89s/it
+Epoch 010/30 train=0.11678 val=0.05768 lr=2.00e-04 7.3min ETA 145min
+  [ep11] train 40/225  1.2min  1.87s/it
+  [ep11] train 80/225  2.5min  1.88s/it
+  [ep11] train 120/225  3.8min  1.89s/it
+  [ep11] train 160/225  5.0min  1.89s/it
+  [ep11] train 200/225  6.3min  1.89s/it
+Epoch 011/30 train=0.11620 val=0.05718 lr=2.00e-04 7.3min ETA 138min
+        new best -> /project/liuziang/ARC-Depth/phys_head/runs/F_v2_gate/best.pt
+  [ep12] train 40/225  1.2min  1.87s/it
+  [ep12] train 80/225  2.5min  1.88s/it
+  [ep12] train 120/225  3.8min  1.89s/it
+  [ep12] train 160/225  5.0min  1.89s/it
+  [ep12] train 200/225  6.3min  1.90s/it
+Epoch 012/30 train=0.11655 val=0.05757 lr=2.00e-04 7.3min ETA 131min
+  [ep13] train 40/225  1.3min  1.88s/it
+  [ep13] train 80/225  2.5min  1.89s/it
+  [ep13] train 120/225  3.8min  1.90s/it
+  [ep13] train 160/225  5.1min  1.90s/it
+  [ep13] train 200/225  6.3min  1.90s/it
+Epoch 013/30 train=0.11561 val=0.05756 lr=2.00e-04 7.3min ETA 124min
+  [ep14] train 40/225  1.2min  1.87s/it
+  [ep14] train 80/225  2.5min  1.89s/it
+  [ep14] train 120/225  3.8min  1.90s/it
+  [ep14] train 160/225  5.1min  1.90s/it
+  [ep14] train 200/225  6.3min  1.90s/it
+Epoch 014/30 train=0.11593 val=0.05720 lr=2.00e-04 7.3min ETA 117min
+  [ep15] train 40/225  1.2min  1.86s/it
+  [ep15] train 80/225  2.5min  1.88s/it
+  [ep15] train 120/225  3.8min  1.89s/it
+  [ep15] train 160/225  5.0min  1.89s/it
+  [ep15] train 200/225  6.3min  1.89s/it
+Epoch 015/30 train=0.11713 val=0.05715 lr=2.00e-04 7.3min ETA 109min
+        new best -> /project/liuziang/ARC-Depth/phys_head/runs/F_v2_gate/best.pt
+  [ep16] train 40/225  1.2min  1.87s/it
+  [ep16] train 80/225  2.5min  1.89s/it
+  [ep16] train 120/225  3.8min  1.89s/it
+  [ep16] train 160/225  5.1min  1.90s/it
+  [ep16] train 200/225  6.3min  1.90s/it
+Epoch 016/30 train=0.11636 val=0.05676 lr=2.00e-04 7.3min ETA 102min
+        new best -> /project/liuziang/ARC-Depth/phys_head/runs/F_v2_gate/best.pt
+  [ep17] train 40/225  1.2min  1.85s/it
+  [ep17] train 80/225  2.5min  1.87s/it
+  [ep17] train 120/225  3.8min  1.88s/it
+  [ep17] train 160/225  5.0min  1.88s/it
+  [ep17] train 200/225  6.3min  1.88s/it
+Epoch 017/30 train=0.11601 val=0.05737 lr=2.00e-04 7.3min ETA 94min
+  [ep18] train 40/225  1.2min  1.86s/it
+  [ep18] train 80/225  2.5min  1.88s/it
+  [ep18] train 120/225  3.8min  1.89s/it
+  [ep18] train 160/225  5.0min  1.89s/it
+  [ep18] train 200/225  6.3min  1.89s/it
+Epoch 018/30 train=0.11547 val=0.05702 lr=2.00e-04 7.3min ETA 87min
+  [ep19] train 40/225  1.2min  1.86s/it
+  [ep19] train 80/225  2.5min  1.88s/it
+  [ep19] train 120/225  3.8min  1.88s/it
+  [ep19] train 160/225  5.0min  1.89s/it
+  [ep19] train 200/225  6.3min  1.89s/it
+Epoch 019/30 train=0.11510 val=0.05700 lr=2.00e-04 7.3min ETA 80min
+  [ep20] train 40/225  1.2min  1.86s/it
+  [ep20] train 80/225  2.5min  1.88s/it
+  [ep20] train 120/225  3.8min  1.89s/it
+  [ep20] train 160/225  5.0min  1.89s/it
+  [ep20] train 200/225  6.3min  1.89s/it
+Epoch 020/30 train=0.11520 val=0.05775 lr=2.00e-04 7.3min ETA 73min
+  [ep21] train 40/225  1.2min  1.86s/it
+  [ep21] train 80/225  2.5min  1.88s/it
+  [ep21] train 120/225  3.8min  1.89s/it
+  [ep21] train 160/225  5.0min  1.89s/it
+  [ep21] train 200/225  6.3min  1.89s/it
+Epoch 021/30 train=0.11521 val=0.05625 lr=2.00e-04 7.3min ETA 65min
+        new best -> /project/liuziang/ARC-Depth/phys_head/runs/F_v2_gate/best.pt
+  [ep22] train 40/225  1.2min  1.86s/it
+  [ep22] train 80/225  2.5min  1.88s/it
+  [ep22] train 120/225  3.8min  1.89s/it
+  [ep22] train 160/225  5.0min  1.89s/it
+  [ep22] train 200/225  6.3min  1.89s/it
+Epoch 022/30 train=0.11476 val=0.05730 lr=2.00e-04 7.3min ETA 58min
+  [ep23] train 40/225  1.2min  1.86s/it
+  [ep23] train 80/225  2.5min  1.88s/it
+  [ep23] train 120/225  3.8min  1.88s/it
+  [ep23] train 160/225  5.0min  1.89s/it
+  [ep23] train 200/225  6.3min  1.89s/it
+Epoch 023/30 train=0.11561 val=0.05636 lr=2.00e-04 7.3min ETA 51min
+  [ep24] train 40/225  1.2min  1.86s/it
+  [ep24] train 80/225  2.5min  1.88s/it
+  [ep24] train 120/225  3.8min  1.88s/it
+  [ep24] train 160/225  5.0min  1.89s/it
+  [ep24] train 200/225  6.3min  1.89s/it
+Epoch 024/30 train=0.11402 val=0.05677 lr=2.00e-04 7.3min ETA 44min
+  [ep25] train 40/225  1.2min  1.87s/it
+  [ep25] train 80/225  2.5min  1.89s/it
+  [ep25] train 120/225  3.8min  1.89s/it
+  [ep25] train 160/225  5.1min  1.90s/it
+  [ep25] train 200/225  6.3min  1.90s/it
+Epoch 025/30 train=0.11489 val=0.05877 lr=2.00e-04 7.3min ETA 37min
+  [ep26] train 40/225  1.2min  1.87s/it
+  [ep26] train 80/225  2.5min  1.88s/it
+  [ep26] train 120/225  3.8min  1.89s/it
+  [ep26] train 160/225  5.0min  1.89s/it
+  [ep26] train 200/225  6.3min  1.89s/it
+Epoch 026/30 train=0.11479 val=0.05766 lr=2.00e-04 7.3min ETA 29min
+  [ep27] train 40/225  1.2min  1.87s/it
+  [ep27] train 80/225  2.5min  1.89s/it
+  [ep27] train 120/225  3.8min  1.89s/it
+  [ep27] train 160/225  5.1min  1.89s/it
+  [ep27] train 200/225  6.3min  1.90s/it
+Epoch 027/30 train=0.11459 val=0.05867 lr=2.00e-04 7.3min ETA 22min
+  [ep28] train 40/225  1.2min  1.86s/it
+  [ep28] train 80/225  2.5min  1.88s/it
+  [ep28] train 120/225  3.8min  1.88s/it
+  [ep28] train 160/225  5.0min  1.88s/it
+  [ep28] train 200/225  6.3min  1.89s/it
+Epoch 028/30 train=0.11306 val=0.05772 lr=1.00e-04 7.3min ETA 15min
+  [ep29] train 40/225  1.2min  1.87s/it
+  [ep29] train 80/225  2.5min  1.89s/it
+  [ep29] train 120/225  3.8min  1.89s/it
+  [ep29] train 160/225  5.1min  1.90s/it
+  [ep29] train 200/225  6.3min  1.90s/it
+Epoch 029/30 train=0.11161 val=0.05768 lr=1.00e-04 7.3min ETA 7min
+  [ep30] train 40/225  1.2min  1.87s/it
+  [ep30] train 80/225  2.5min  1.89s/it
+  [ep30] train 120/225  3.8min  1.89s/it
+  [ep30] train 160/225  5.1min  1.90s/it
+  [ep30] train 200/225  6.3min  1.90s/it
+Epoch 030/30 train=0.11223 val=0.05691 lr=1.00e-04 7.3min ETA 0min
+
+Done in 219.4 min. best val=0.05625
+[F_v2_gate] train exit=0 2026-12-18 18:07:44
+/home/liuziang/project/ARC-Depth/venv/lib64/python3.9/site-packages/torchvision/models/_utils.py:208: UserWarning: The parameter 'pretrained' is deprecated since 0.13 and may be removed in the future, please use 'weights' instead.
+  warnings.warn(
+/home/liuziang/project/ARC-Depth/venv/lib64/python3.9/site-packages/torchvision/models/_utils.py:223: UserWarning: Arguments other than a weight enum or `None` for 'weights' are deprecated since 0.13 and may be removed in the future. The current behavior is equivalent to passing `weights=AlexNet_Weights.IMAGENET1K_V1`. You can also use `weights=AlexNet_Weights.DEFAULT` to get the most up-to-date weights.
+  warnings.warn(msg)
+Setting up [LPIPS] perceptual loss: trunk [alex], v[0.1], spatial [off]
+Loading model from: /home/liuziang/project/ARC-Depth/venv/lib64/python3.9/site-packages/lpips/weights/v0.1/alex.pth
+[model] FineSSM head ch=48 grid=16 state=16 expand=1 residual=False deg=True colour_op=full3x3 freq=False gate=True (inference returns J only)
+[model] EBASE-V2G params=1.902M kwargs={'wide': True, 'deep': True, 'use_fdfef': True, 'use_ssm': True, 'ssm_d_state': 16, 'ssm_expand': 2, 'ssm_bidirectional': True}
+[data] test: 1352 pairs, protocol=full
+  [50/1352] 16s (0.321s/img) eta 417s
+  [100/1352] 28s (0.280s/img) eta 350s
+  [150/1352] 40s (0.266s/img) eta 319s
+  [200/1352] 52s (0.259s/img) eta 299s
+  [250/1352] 64s (0.255s/img) eta 281s
+  [300/1352] 76s (0.252s/img) eta 265s
+  [350/1352] 88s (0.251s/img) eta 251s
+  [400/1352] 100s (0.249s/img) eta 237s
+  [450/1352] 112s (0.249s/img) eta 225s
+  [500/1352] 124s (0.248s/img) eta 211s
+  [550/1352] 136s (0.247s/img) eta 198s
+  [600/1352] 148s (0.246s/img) eta 185s
+  [650/1352] 160s (0.247s/img) eta 173s
+  [700/1352] 173s (0.247s/img) eta 161s
+  [750/1352] 185s (0.247s/img) eta 149s
+  [800/1352] 197s (0.247s/img) eta 136s
+  [850/1352] 210s (0.247s/img) eta 124s
+  [900/1352] 222s (0.247s/img) eta 112s
+  [950/1352] 236s (0.248s/img) eta 100s
+  [1000/1352] 249s (0.249s/img) eta 88s
+  [1050/1352] 263s (0.251s/img) eta 76s
+  [1100/1352] 277s (0.252s/img) eta 63s
+  [1150/1352] 290s (0.252s/img) eta 51s
+  [1200/1352] 318s (0.265s/img) eta 40s
+  [1250/1352] 374s (0.299s/img) eta 31s
+  [1300/1352] 492s (0.379s/img) eta 20s
+  [1350/1352] 610s (0.452s/img) eta 1s
+
+[tag] EBASE-V2G  (615s, 0.455s/img)
+group       n    PSNR    SSIM   LPIPS  E-PSNR GradSim    UIQM   UCIQE
+---------------------------------------------------------------------
+coral      74  35.087  0.9866  0.0195  33.089  0.9993  0.4066  0.2820
+euvp     1189  23.591  0.8638  0.2250  22.264  0.9825  0.4245  0.3209
+uieb       89  19.873  0.8539  0.2007  19.488  0.9925  0.2544  0.3196
+ALL      1352  23.976  0.8699  0.2122  22.674  0.9841  0.4124  0.3187
+[saved] /project/liuziang/ARC-Depth/phys_head/results_E/EBASE-V2G__full.csv
+[saved] /project/liuziang/ARC-Depth/phys_head/results_E/EBASE-V2G__full.json
+[model] FineSSM head ch=48 grid=16 state=16 expand=1 residual=False deg=True colour_op=full3x3 freq=False gate=True (inference returns J only)
+[probe] 12/72
+[probe] 24/72
+[probe] 36/72
+[probe] 48/72
+[probe] 60/72
+[probe] 72/72
+{
+  "ckpt": "/project/liuziang/ARC-Depth/phys_head/runs/F_v2_gate/best.pt",
+  "split": "test",
+  "crop": 256,
+  "n_total": 72,
+  "groups": {
+    "overall": {
+      "_n": 72,
+      "psnr_base": 21.652852879630196,
+      "psnr_out": 26.497822602589924,
+      "m_spatial_std": 0.024289977529810533,
+      "m_dev": 0.10819601650453275,
+      "b_abs": 0.02122081527745144,
+      "b_spatial_std": 0.008422039895473668,
+      "res_abs": 0.0,
+      "res_spatial_std": 0.0,
+      "gate_mean": 0.2670035492628813,
+      "gate_std": 0.11002041301172641,
+      "gate_dev": 0.2448535313208898
+    },
+    "coral": {
+      "_n": 24,
+      "psnr_base": 24.961656093597412,
+      "psnr_out": 35.216365893681846,
+      "m_spatial_std": 0.011408699404758712,
+      "m_dev": 0.0923555384700497,
+      "b_abs": 0.025629880372434855,
+      "b_spatial_std": 0.007363288740937908,
+      "res_abs": 0.0,
+      "res_spatial_std": 0.0,
+      "gate_mean": 0.20380228323241076,
+      "gate_std": 0.09576673991978168,
+      "gate_dev": 0.2969350876907508
+    },
+    "uieb": {
+      "_n": 24,
+      "psnr_base": 18.685147762298584,
+      "psnr_out": 20.13312562306722,
+      "m_spatial_std": 0.02951207582373172,
+      "m_dev": 0.09837980521842837,
+      "b_abs": 0.02086991781834513,
+      "b_spatial_std": 0.009442934611191353,
+      "res_abs": 0.0,
+      "res_spatial_std": 0.0,
+      "gate_mean": 0.293969102203846,
+      "gate_std": 0.10629687318578362,
+      "gate_dev": 0.22078958650430044
+    },
+    "euvp": {
+      "_n": 24,
+      "psnr_base": 21.311754782994587,
+      "psnr_out": 24.14397629102071,
+      "m_spatial_std": 0.03194915736094117,
+      "m_dev": 0.1338527058251202,
+      "b_abs": 0.017162647641574342,
+      "b_spatial_std": 0.008459896334291747,
+      "res_abs": 0.0,
+      "res_spatial_std": 0.0,
+      "gate_mean": 0.30323926235238713,
+      "gate_std": 0.12799762592961392,
+      "gate_dev": 0.21683591976761818
+    }
+  },
+  "grid": 16
+}
+[F_v2_gate] done 2026-12-18 18:18:55

@@ -1,0 +1,16 @@
+[bands] ckpt=runs/F_nores/best.pt out=runs/BANDS_smoke device=cpu edges=(0.25, 0.55) width=0.06
+[model] FineSSM head ch=48 grid=16 state=16 expand=1 residual=False deg=True colour_op=full3x3 freq=False gate=False fadapter=False dcnres=off (inference returns J only)
+[model] converted FDFEF -> 3-band copies (step-0 equivalent)
+[model] FineSSM head ch=48 grid=16 state=16 expand=1 residual=False deg=True colour_op=full3x3 freq=False gate=False fadapter=False dcnres=off (inference returns J only)
+[bands] params old=1.902M band=2.011M kwargs={'fdfef_bands': True, 'fdfef_band_edges': (0.25, 0.55), 'fdfef_band_width': 0.06} delta=108416
+[bands] step0 equivalence max|diff|=2.384e-07 mean|diff|=1.772e-08
+[bands] sampler effective: {'euvp_dark': 4414, 'euvp_in': 2953, 'euvp_sc': 1736, 'euvp_test': 412, 'uieb': 712, 'video': 2935}
+[bands] train=10814 steps/ep=2703 val_subset=4 test_subset=0
+[bands] val base weighted=23.7307 pooled=26.7724 groups={'coral': 36.0643, 'uieb': 25.3401, 'euvp': 22.8427}
+[bands] epoch 1/2 train_loss=0.08968 (14s)
+[bands] ep1 val weighted=23.8385 pooled=26.6805 groups={'coral': 35.5588, 'uieb': 25.1397, 'euvp': 23.0117}
+  -> new best val weighted 23.8385 (ep1)
+[bands] epoch 2/2 train_loss=0.13909 (6s)
+[bands] ep2 val weighted=23.4853 pooled=26.2186 groups={'coral': 34.4487, 'uieb': 25.0549, 'euvp': 22.6855}
+[model] FineSSM head ch=48 grid=16 state=16 expand=1 residual=False deg=True colour_op=full3x3 freq=False gate=False fadapter=False dcnres=off (inference returns J only)
+[bands] done in 45s best_ep=1

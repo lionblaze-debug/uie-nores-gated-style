@@ -1,0 +1,35 @@
+[probe0] start 2026-12-20 07:53:24 host=g0173
+[model] FineSSM head ch=48 grid=16 state=16 expand=1 residual=False deg=True colour_op=full3x3 freq=False gate=False fadapter=False dcnres=off (inference returns J only)
+[probe] train imgs=1024 val imgs=512 grid=16 ckpt=/project/liuziang/ARC-Depth/phys_head/runs/F_nores/best.pt
+  [collect] batch 16/64
+  [collect] batch 32/64
+  [collect] batch 48/64
+  [collect] batch 64/64
+  [collect] batch 16/32
+  [collect] batch 32/32
+  [probe:U] ep1 huber=0.3684
+  [probe:U] ep4 huber=0.3064
+  [probe:U] ep8 huber=0.2966
+  [probe:U] ep12 huber=0.2936
+[probe] U        c_in=48 R2 all=0.113 (mean=0.192 std=0.110 cov=0.075) MAE=0.0206
+  [probe:stem_in] ep1 huber=0.3369
+  [probe:stem_in] ep4 huber=0.3046
+  [probe:stem_in] ep8 huber=0.2979
+  [probe:stem_in] ep12 huber=0.2954
+[probe] stem_in  c_in=48 R2 all=0.108 (mean=0.183 std=0.101 cov=0.073) MAE=0.0207
+  [probe:stem_out] ep1 huber=0.3369
+  [probe:stem_out] ep4 huber=0.3109
+  [probe:stem_out] ep8 huber=0.3060
+  [probe:stem_out] ep12 huber=0.3041
+[probe] stem_out c_in=48 R2 all=0.072 (mean=0.138 std=0.070 cov=0.041) MAE=0.0214
+  [probe:raw] ep1 huber=0.3371
+  [probe:raw] ep4 huber=0.3248
+  [probe:raw] ep8 huber=0.3179
+  [probe:raw] ep12 huber=0.3125
+[probe] raw      c_in= 6 R2 all=0.057 (mean=0.056 std=0.066 cov=0.053) MAE=0.0228
+U per-channel R2: [0.353, 0.136, 0.086, 0.075, 0.149, 0.107, 0.085, 0.09, 0.062, 0.072, 0.054, 0.085]
+stem_in per-channel R2: [0.343, 0.127, 0.081, 0.069, 0.136, 0.099, 0.084, 0.083, 0.055, 0.077, 0.061, 0.075]
+stem_out per-channel R2: [0.306, 0.048, 0.06, 0.094, 0.054, 0.063, 0.06, 0.029, 0.038, 0.046, 0.041, 0.03]
+raw per-channel R2: [0.128, 0.025, 0.015, 0.088, 0.06, 0.049, 0.09, 0.014, 0.028, 0.08, 0.077, 0.027]
+[probe] saved /project/liuziang/ARC-Depth/phys_head/results_E/probe_u_colorstats.json
+[probe0] exit=0 2026-12-20 07:55:15

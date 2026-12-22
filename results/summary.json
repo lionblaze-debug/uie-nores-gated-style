@@ -1,0 +1,86 @@
+{
+  "n": 1352,
+  "failure_model": "Coral-V7",
+  "failure_rule": "bottom-20 psnr/ssim + top-20 lpips per group",
+  "per_group": {
+    "coral": {
+      "n": 74,
+      "n_fail": 41,
+      "psnr_in": 19.952472883840656,
+      "psnr_phys": 30.101041074881607,
+      "psnr_net": 35.01531873839481,
+      "gap_phys_minus_net": -5.199493631298433,
+      "t_neg_frac_fail": 0.0,
+      "t_neg_frac_pass": 0.0,
+      "t_gt1_frac_fail": 1.8446180555555556e-05,
+      "A_max_fail": 0.5763301849365234,
+      "psnr_phys_fail": 29.956768210272266,
+      "psnr_phys_pass": 30.145227743102815,
+      "psnr_net_fail": 36.213461013673346,
+      "psnr_net_pass": 34.78884117624013,
+      "pp_oracle_fail": 32.757448631126344,
+      "auc_severity": 0.4146341463414634,
+      "fail_net_above_ceiling_pct": 100.0
+    },
+    "euvp": {
+      "n": 1189,
+      "n_fail": 58,
+      "psnr_in": 16.98349639008213,
+      "psnr_phys": 19.83742609044306,
+      "psnr_net": 19.6679623729641,
+      "gap_phys_minus_net": -0.015759593035067354,
+      "t_neg_frac_fail": 0.0,
+      "t_neg_frac_pass": 0.0,
+      "t_gt1_frac_fail": 0.0012969970703125,
+      "A_max_fail": 0.6614029407501221,
+      "psnr_phys_fail": 22.753279701369003,
+      "psnr_phys_pass": 19.756936082936495,
+      "psnr_net_fail": 21.977371988698277,
+      "psnr_net_pass": 19.613222296173202,
+      "pp_oracle_fail": 24.59248514909287,
+      "auc_severity": 0.6082197627976462,
+      "fail_net_above_ceiling_pct": 55.172413793103445
+    },
+    "uieb": {
+      "n": 89,
+      "n_fail": 45,
+      "psnr_in": 16.94724221531934,
+      "psnr_phys": 22.962410289636107,
+      "psnr_net": 18.569424083445302,
+      "gap_phys_minus_net": 4.136034721618641,
+      "t_neg_frac_fail": 0.0,
+      "t_neg_frac_pass": 0.0009901258680555555,
+      "t_gt1_frac_fail": 7.646176911544229e-05,
+      "A_max_fail": 0.5660029649734497,
+      "psnr_phys_fail": 24.002336052021235,
+      "psnr_phys_pass": 22.07661587571552,
+      "psnr_net_fail": 19.974477655790714,
+      "psnr_net_pass": 17.802339125368988,
+      "pp_oracle_fail": 24.7481460087244,
+      "auc_severity": 0.6621212121212121,
+      "fail_net_above_ceiling_pct": 15.555555555555555
+    }
+  },
+  "auc_pooled": {
+    "Coral-V7": {
+      "psnr_phys": 0.7521385209713024,
+      "in_contrast": 0.24007197387785137,
+      "in_chroma": 0.4536021431199411,
+      "in_A_dcp_max": 0.4552893901766004,
+      "in_clip0": 0.26373942236938924,
+      "in_cast": 0.5538366905813098,
+      "t_neg_frac": 0.4971141464311994,
+      "psnr_in": 0.6074664275202355
+    },
+    "Multi-V7": {
+      "psnr_phys": 0.7443475877192982,
+      "in_contrast": 0.2615076754385965,
+      "in_chroma": 0.41916118421052634,
+      "in_A_dcp_max": 0.47929276315789476,
+      "in_clip0": 0.29912554824561405,
+      "in_cast": 0.5785690789473684,
+      "t_neg_frac": 0.5073218201754386,
+      "psnr_in": 0.6052686403508772
+    }
+  }
+}

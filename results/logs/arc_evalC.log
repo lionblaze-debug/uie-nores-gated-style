@@ -1,0 +1,16 @@
+srun: job 5132303 queued and waiting for resources
+srun: job 5132303 has been allocated resources
+[eval] host=g0140 gpu=NVIDIA A100-SXM4-40GB ckpt=runs/C_rec05/best.pt tag=CREC05
+===== CREC05 / coral =====
+[model] CREC05-coral params=1.820M kwargs={'wide': True, 'deep': True, 'use_fdfef': True, 'use_ssm': True, 'ssm_d_state': 16, 'ssm_expand': 2, 'ssm_bidirectional': True}
+coral      74  23.740  0.9271  0.1424  25.441  0.9988  0.3094  0.2326
+ALL        74  23.740  0.9271  0.1424  25.441  0.9988  0.3094  0.2326
+===== CREC05 / uieb =====
+[model] CREC05-uieb params=1.820M kwargs={'wide': True, 'deep': True, 'use_fdfef': True, 'use_ssm': True, 'ssm_d_state': 16, 'ssm_expand': 2, 'ssm_bidirectional': True}
+uieb       89  17.630  0.7913  0.2894  18.015  0.9917  0.2173  0.3249
+ALL        89  17.630  0.7913  0.2894  18.015  0.9917  0.2173  0.3249
+===== CREC05 / euvp =====
+[model] CREC05-euvp params=1.820M kwargs={'wide': True, 'deep': True, 'use_fdfef': True, 'use_ssm': True, 'ssm_d_state': 16, 'ssm_expand': 2, 'ssm_bidirectional': True}
+euvp     1189  21.353  0.8360  0.2647  20.833  0.9811  0.4011  0.3115
+ALL      1189  21.353  0.8360  0.2647  20.833  0.9811  0.4011  0.3115
+[eval] done

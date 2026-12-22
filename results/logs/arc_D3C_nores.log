@@ -1,0 +1,12 @@
+srun: job 5230534 queued and waiting for resources
+srun: job 5230534 has been allocated resources
+[model] FineSSM head ch=48 grid=16 state=16 expand=1 residual=False deg=True colour_op=full3x3 freq=False gate=False fadapter=False dcnres=off (inference returns J only)
+[d3] tag=nores_crop ckpt=/project/liuziang/ARC-Depth/phys_head/runs/F_nores/best.pt probe_train=2899 test=1352
+  [collect nores_crop] 25/182 (58s)
+  [collect nores_crop] 50/182 (115s)
+  [collect nores_crop] 75/182 (172s)
+  [collect nores_crop] 100/182 (228s)
+  [collect nores_crop] 125/182 (286s)
+srun: Job step aborted: Waiting up to 32 seconds for job step to finish.
+[2026-12-20T11:08:04.077] error: *** STEP 5230534.0 ON n0530 CANCELLED AT 2026-12-20T11:08:04 DUE to SIGNAL Terminated ***
+srun: error: n0530: task 0: Terminated

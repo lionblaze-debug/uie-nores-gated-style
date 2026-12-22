@@ -1,0 +1,76 @@
+[fl] ckpt=runs/F_nores/best.pt out=runs/F_FREQLOSS device=cuda lr=5e-05 epochs=8 fft_w=0.1 scales=(1, 2, 4)
+[model] FineSSM head ch=48 grid=16 state=16 expand=1 residual=False deg=True colour_op=full3x3 freq=False gate=False fadapter=False dcnres=off (inference returns J only)
+[fl] params=1.902M fdfef_bands=None
+[fl] train=10814 steps/ep=225 val_subset=130 test_subset=283
+  [val-base] 25/130 98s eta 410s
+  [val-base] 50/130 166s eta 266s
+  [val-base] 75/130 245s eta 180s
+  [val-base] 100/130 255s eta 77s
+  [val-base] 125/130 266s eta 11s
+[fl] val base weighted=24.2619 pooled=25.4158 groups={'coral': 35.9739, 'uieb': 19.8231, 'euvp': 23.8653}
+  [ep1] step 50/225 loss=0.12873 l1=0.04367 fft=0.16139 222s (4.44s/step)
+  [ep1] step 100/225 loss=0.12789 l1=0.04267 fft=0.16022 413s (4.13s/step)
+  [ep1] step 150/225 loss=0.12766 l1=0.04238 fft=0.15991 599s (4.00s/step)
+  [ep1] step 200/225 loss=0.12761 l1=0.04239 fft=0.15958 782s (3.91s/step)
+[fl] epoch 1/8 loss=0.12784 (l1=0.04250 fft=0.15971) 879s
+  [ep2] step 50/225 loss=0.12705 l1=0.04184 fft=0.15870 188s (3.76s/step)
+  [ep2] step 100/225 loss=0.12830 l1=0.04248 fft=0.16047 375s (3.75s/step)
+  [ep2] step 150/225 loss=0.12817 l1=0.04233 fft=0.16068 571s (3.81s/step)
+  [ep2] step 200/225 loss=0.12794 l1=0.04237 fft=0.15983 766s (3.83s/step)
+[fl] epoch 2/8 loss=0.12772 (l1=0.04230 fft=0.15959) 858s
+  [val-ep2] 25/130 117s eta 490s
+  [val-ep2] 50/130 196s eta 314s
+  [val-ep2] 75/130 282s eta 206s
+  [val-ep2] 100/130 294s eta 88s
+  [val-ep2] 125/130 308s eta 12s
+[fl] ep2 val weighted=24.0733 pooled=25.3392 groups={'coral': 35.7115, 'uieb': 20.099, 'euvp': 23.6464}
+  [ep3] step 50/225 loss=0.12665 l1=0.04229 fft=0.15790 188s (3.77s/step)
+  [ep3] step 100/225 loss=0.12734 l1=0.04258 fft=0.15781 372s (3.72s/step)
+  [ep3] step 150/225 loss=0.12698 l1=0.04243 fft=0.15698 553s (3.68s/step)
+  [ep3] step 200/225 loss=0.12722 l1=0.04251 fft=0.15752 744s (3.72s/step)
+[fl] epoch 3/8 loss=0.12726 (l1=0.04242 fft=0.15765) 840s
+  [ep4] step 50/225 loss=0.12579 l1=0.04123 fft=0.15750 199s (3.98s/step)
+  [ep4] step 100/225 loss=0.12589 l1=0.04135 fft=0.15649 402s (4.02s/step)
+  [ep4] step 150/225 loss=0.12567 l1=0.04149 fft=0.15635 591s (3.94s/step)
+  [ep4] step 200/225 loss=0.12584 l1=0.04142 fft=0.15667 782s (3.91s/step)
+[fl] epoch 4/8 loss=0.12598 (l1=0.04147 fft=0.15677) 874s
+  [val-ep4] 25/130 119s eta 499s
+  [val-ep4] 50/130 202s eta 323s
+  [val-ep4] 75/130 288s eta 211s
+  [val-ep4] 100/130 299s eta 90s
+  [val-ep4] 125/130 312s eta 12s
+[fl] ep4 val weighted=24.2146 pooled=25.3407 groups={'coral': 35.69, 'uieb': 19.8489, 'euvp': 23.8272}
+  [ep5] step 50/225 loss=0.12512 l1=0.04133 fft=0.15498 191s (3.82s/step)
+  [ep5] step 100/225 loss=0.12601 l1=0.04150 fft=0.15642 378s (3.78s/step)
+  [ep5] step 150/225 loss=0.12652 l1=0.04179 fft=0.15714 570s (3.80s/step)
+  [ep5] step 200/225 loss=0.12696 l1=0.04190 fft=0.15799 772s (3.86s/step)
+[fl] epoch 5/8 loss=0.12705 (l1=0.04201 fft=0.15815) 866s
+  [ep6] step 50/225 loss=0.12624 l1=0.04136 fft=0.15762 201s (4.02s/step)
+  [ep6] step 100/225 loss=0.12563 l1=0.04135 fft=0.15702 390s (3.90s/step)
+  [ep6] step 150/225 loss=0.12578 l1=0.04136 fft=0.15696 581s (3.88s/step)
+  [ep6] step 200/225 loss=0.12588 l1=0.04154 fft=0.15703 781s (3.90s/step)
+[fl] epoch 6/8 loss=0.12611 (l1=0.04157 fft=0.15732) 874s
+  [val-ep6] 25/130 112s eta 470s
+  [val-ep6] 50/130 190s eta 304s
+  [val-ep6] 75/130 272s eta 199s
+  [val-ep6] 100/130 286s eta 86s
+  [val-ep6] 125/130 300s eta 12s
+[fl] ep6 val weighted=24.1181 pooled=25.4651 groups={'coral': 35.9284, 'uieb': 20.3134, 'euvp': 23.6679}
+  [ep7] step 50/225 loss=0.12635 l1=0.04137 fft=0.15740 189s (3.77s/step)
+  [ep7] step 100/225 loss=0.12716 l1=0.04202 fft=0.15861 375s (3.75s/step)
+  [ep7] step 150/225 loss=0.12797 l1=0.04229 fft=0.16013 570s (3.80s/step)
+  [ep7] step 200/225 loss=0.12750 l1=0.04206 fft=0.15895 772s (3.86s/step)
+[fl] epoch 7/8 loss=0.12728 (l1=0.04200 fft=0.15865) 868s
+  [ep8] step 50/225 loss=0.12574 l1=0.04179 fft=0.15641 191s (3.83s/step)
+  [ep8] step 100/225 loss=0.12605 l1=0.04186 fft=0.15675 378s (3.78s/step)
+  [ep8] step 150/225 loss=0.12621 l1=0.04188 fft=0.15696 564s (3.76s/step)
+  [ep8] step 200/225 loss=0.12591 l1=0.04178 fft=0.15646 747s (3.73s/step)
+[fl] epoch 8/8 loss=0.12601 (l1=0.04177 fft=0.15679) 840s
+  [val-ep8] 25/130 110s eta 462s
+  [val-ep8] 50/130 186s eta 298s
+  [val-ep8] 75/130 274s eta 201s
+  [val-ep8] 100/130 289s eta 87s
+  [val-ep8] 125/130 301s eta 12s
+[fl] ep8 val weighted=24.0790 pooled=25.2764 groups={'coral': 35.6439, 'uieb': 19.9084, 'euvp': 23.6714}
+[fl] no improvement over step-0 on val; test skipped (8432s)
+[fl-sbatch] exit=0 2026-12-21 17:48:14

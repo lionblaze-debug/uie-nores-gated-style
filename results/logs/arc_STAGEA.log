@@ -1,0 +1,70 @@
+srun: job 5247303 queued and waiting for resources
+srun: job 5247303 has been allocated resources
+[stageA] subset=283 {'coral': 74, 'uieb': 89, 'euvp': 120} protocols=['full', 'crop'] device=cuda
+[model] FineSSM head ch=48 grid=16 state=16 expand=1 residual=False deg=True colour_op=full3x3 freq=False gate=False fadapter=False dcnres=off (inference returns J only)
+[stageA] ckpt=runs/F_nores/best.pt params=1.902M film=finessm
+  [full/base] 40/283 89s
+  [full/base] 80/283 173s
+  [full/base] 120/283 216s
+  [full/base] 160/283 289s
+  [full/base] 200/283 300s
+  [full/base] 240/283 310s
+  [full/base] 280/283 320s
+[stageA] full  base       pooled=25.3627 groups={'coral': 35.3726, 'uieb': 19.8405, 'euvp': 23.2856} (320.6s)
+  [full/fdfef_off] 40/283 74s
+  [full/fdfef_off] 80/283 146s
+  [full/fdfef_off] 120/283 180s
+  [full/fdfef_off] 160/283 242s
+  [full/fdfef_off] 200/283 251s
+  [full/fdfef_off] 240/283 259s
+  [full/fdfef_off] 280/283 267s
+[stageA] full  fdfef_off  pooled=21.6142 groups={'coral': 25.9899, 'uieb': 19.2469, 'euvp': 20.6716} (267.9s)
+  [full/ssm_off] 40/283 1s
+  [full/ssm_off] 80/283 3s
+  [full/ssm_off] 120/283 5s
+  [full/ssm_off] 160/283 7s
+  [full/ssm_off] 200/283 8s
+  [full/ssm_off] 240/283 8s
+  [full/ssm_off] 280/283 9s
+[stageA] full  ssm_off    pooled=25.1337 groups={'coral': 34.9043, 'uieb': 19.7618, 'euvp': 23.0926} (8.8s)
+  [full/both_off] 40/283 1s
+  [full/both_off] 80/283 3s
+  [full/both_off] 120/283 4s
+  [full/both_off] 160/283 6s
+  [full/both_off] 200/283 7s
+  [full/both_off] 240/283 7s
+  [full/both_off] 280/283 7s
+[stageA] full  both_off   pooled=21.9159 groups={'coral': 26.6695, 'uieb': 19.3435, 'euvp': 20.8925} (7.4s)
+  [crop/base] 40/283 8s
+  [crop/base] 80/283 17s
+  [crop/base] 120/283 26s
+  [crop/base] 160/283 35s
+  [crop/base] 200/283 43s
+  [crop/base] 240/283 51s
+  [crop/base] 280/283 59s
+[stageA] crop  base       pooled=25.7162 groups={'coral': 35.7617, 'uieb': 20.663, 'euvp': 23.2693} (59.5s)
+  [crop/fdfef_off] 40/283 8s
+  [crop/fdfef_off] 80/283 17s
+  [crop/fdfef_off] 120/283 24s
+  [crop/fdfef_off] 160/283 33s
+  [crop/fdfef_off] 200/283 41s
+  [crop/fdfef_off] 240/283 49s
+  [crop/fdfef_off] 280/283 57s
+[stageA] crop  fdfef_off  pooled=21.6532 groups={'coral': 25.6859, 'uieb': 19.6792, 'euvp': 20.6306} (57.2s)
+  [crop/ssm_off] 40/283 1s
+  [crop/ssm_off] 80/283 2s
+  [crop/ssm_off] 120/283 3s
+  [crop/ssm_off] 160/283 5s
+  [crop/ssm_off] 200/283 6s
+  [crop/ssm_off] 240/283 6s
+  [crop/ssm_off] 280/283 6s
+[stageA] crop  ssm_off    pooled=25.4992 groups={'coral': 35.3011, 'uieb': 20.6023, 'euvp': 23.0865} (6.5s)
+  [crop/both_off] 40/283 1s
+  [crop/both_off] 80/283 2s
+  [crop/both_off] 120/283 3s
+  [crop/both_off] 160/283 4s
+  [crop/both_off] 200/283 4s
+  [crop/both_off] 240/283 5s
+  [crop/both_off] 280/283 5s
+[stageA] crop  both_off   pooled=21.9387 groups={'coral': 26.3881, 'uieb': 19.6951, 'euvp': 20.8589} (5.0s)
+[stageA] done in 733s -> results_E/stagea_diag.json

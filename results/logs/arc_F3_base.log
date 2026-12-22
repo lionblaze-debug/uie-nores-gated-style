@@ -1,0 +1,209 @@
+srun: job 5214257 queued and waiting for resources
+srun: job 5214257 has been allocated resources
+[F3_base] start 2026-12-19 13:27:39 host=g0167 gpu=NVIDIA A100-SXM4-40GB
+[gpu] NVIDIA A100-SXM4-40GB 39.5 GB | torch 2.1.2+cu121 amp=True
+[data] train pairs=10814 val pairs=1352
+[sample] counts   euvp_dark:4414  euvp_in:2953  euvp_sc:1736  euvp_test:412  uieb:712  video:587
+[sample] weights  euvp_dark:x1  euvp_in:x1  euvp_sc:x1  euvp_test:x1  uieb:x1  video:x5
+[sample] effective euvp_dark:33.5%  euvp_in:22.4%  euvp_sc:13.2%  euvp_test:3.1%  uieb:5.4%  video:22.3%
+[finessm] dual-branch low-res SSM head ch=48 grid=16x16 state=16 expand=1 residual=off deg=on colour_op=full3x3 freq=off gate=off fadapter=on (spatial bias 16x16) (161.2K head params, identity at init)
+[model] RGBEnhancerV7 params=1.76 M (+161.2K FineSSM head)
+[init] partial restore: 19 missing, 0 unexpected keys
+[init] warm start from /project/liuziang/ARC-Depth/phys_head/runs/F_nores/best.pt (epoch 30, val 0.05633)
+[loss] perceptual VGG16 enabled
+[fadapter] base frozen; trainable adapter params=20980
+[fadapter] stats from 1152 train crops: mean=[0.15531454980373383, 0.19569812715053558, 0.1823425143957138, 0.05363514646887779, 0.059775788336992264, 0.05715931951999664, -0.04038356989622116, -0.013355609029531479, 0.35040950775146484, 0.30596742033958435, 0.3144228160381317, 0.4066306948661804] std=[0.04557916522026062, 0.051448091864585876, 0.05057523772120476, 0.0173543319106102, 0.019624223932623863, 0.01924259401857853, 0.03982321918010712, 0.017904382199048996, 0.08987642079591751, 0.07470306009054184, 0.07590752840042114, 0.09195652604103088]
+  [ep1] train 40/225  0.4min  0.55s/it
+  [ep1] train 80/225  0.6min  0.45s/it
+  [ep1] train 120/225  0.8min  0.42s/it
+  [ep1] train 160/225  1.1min  0.40s/it
+  [ep1] train 200/225  1.3min  0.39s/it
+Epoch 001/5 train=0.11162 val=0.05645 lr=1.00e-03 1.7min ETA 7min
+        new best -> /project/liuziang/ARC-Depth/phys_head/runs/F3_base/best.pt
+  [ep2] train 40/225  0.2min  0.36s/it
+  [ep2] train 80/225  0.5min  0.36s/it
+  [ep2] train 120/225  0.7min  0.36s/it
+  [ep2] train 160/225  1.0min  0.36s/it
+  [ep2] train 200/225  1.2min  0.36s/it
+Epoch 002/5 train=0.11048 val=0.05637 lr=1.00e-03 1.5min ETA 4min
+        new best -> /project/liuziang/ARC-Depth/phys_head/runs/F3_base/best.pt
+  [ep3] train 40/225  0.2min  0.36s/it
+  [ep3] train 80/225  0.5min  0.36s/it
+  [ep3] train 120/225  0.7min  0.36s/it
+  [ep3] train 160/225  1.0min  0.36s/it
+  [ep3] train 200/225  1.2min  0.36s/it
+Epoch 003/5 train=0.11156 val=0.05636 lr=1.00e-03 1.5min ETA 3min
+        new best -> /project/liuziang/ARC-Depth/phys_head/runs/F3_base/best.pt
+  [ep4] train 40/225  0.2min  0.37s/it
+  [ep4] train 80/225  0.5min  0.36s/it
+  [ep4] train 120/225  0.7min  0.36s/it
+  [ep4] train 160/225  1.0min  0.36s/it
+  [ep4] train 200/225  1.2min  0.36s/it
+Epoch 004/5 train=0.11065 val=0.05627 lr=1.00e-03 1.5min ETA 1min
+        new best -> /project/liuziang/ARC-Depth/phys_head/runs/F3_base/best.pt
+  [ep5] train 40/225  0.2min  0.36s/it
+  [ep5] train 80/225  0.5min  0.36s/it
+  [ep5] train 120/225  0.7min  0.36s/it
+  [ep5] train 160/225  0.9min  0.35s/it
+  [ep5] train 200/225  1.2min  0.35s/it
+Epoch 005/5 train=0.11212 val=0.05639 lr=1.00e-03 1.5min ETA 0min
+
+Done in 7.6 min. best val=0.05627
+[F3_base] train exit=0 2026-12-19 13:36:06
+/home/liuziang/project/ARC-Depth/venv/lib64/python3.9/site-packages/torchvision/models/_utils.py:208: UserWarning: The parameter 'pretrained' is deprecated since 0.13 and may be removed in the future, please use 'weights' instead.
+  warnings.warn(
+/home/liuziang/project/ARC-Depth/venv/lib64/python3.9/site-packages/torchvision/models/_utils.py:223: UserWarning: Arguments other than a weight enum or `None` for 'weights' are deprecated since 0.13 and may be removed in the future. The current behavior is equivalent to passing `weights=AlexNet_Weights.IMAGENET1K_V1`. You can also use `weights=AlexNet_Weights.DEFAULT` to get the most up-to-date weights.
+  warnings.warn(msg)
+Setting up [LPIPS] perceptual loss: trunk [alex], v[0.1], spatial [off]
+Loading model from: /home/liuziang/project/ARC-Depth/venv/lib64/python3.9/site-packages/lpips/weights/v0.1/alex.pth
+[model] FineSSM head ch=48 grid=16 state=16 expand=1 residual=False deg=True colour_op=full3x3 freq=False gate=False fadapter=True spatial (inference returns J only)
+[model] EBASE-F3B params=1.923M kwargs={'wide': True, 'deep': True, 'use_fdfef': True, 'use_ssm': True, 'ssm_d_state': 16, 'ssm_expand': 2, 'ssm_bidirectional': True}
+[data] test: 1352 pairs, protocol=full
+  [50/1352] 16s (0.314s/img) eta 409s
+  [100/1352] 27s (0.273s/img) eta 341s
+  [150/1352] 39s (0.259s/img) eta 312s
+  [200/1352] 50s (0.252s/img) eta 291s
+  [250/1352] 62s (0.248s/img) eta 273s
+  [300/1352] 73s (0.245s/img) eta 258s
+  [350/1352] 85s (0.243s/img) eta 243s
+  [400/1352] 96s (0.241s/img) eta 229s
+  [450/1352] 108s (0.240s/img) eta 216s
+  [500/1352] 119s (0.239s/img) eta 203s
+  [550/1352] 131s (0.238s/img) eta 191s
+  [600/1352] 142s (0.237s/img) eta 178s
+  [650/1352] 154s (0.236s/img) eta 166s
+  [700/1352] 165s (0.236s/img) eta 154s
+  [750/1352] 177s (0.235s/img) eta 142s
+  [800/1352] 188s (0.235s/img) eta 130s
+  [850/1352] 200s (0.235s/img) eta 118s
+  [900/1352] 211s (0.235s/img) eta 106s
+  [950/1352] 224s (0.236s/img) eta 95s
+  [1000/1352] 237s (0.237s/img) eta 83s
+  [1050/1352] 250s (0.238s/img) eta 72s
+  [1100/1352] 262s (0.239s/img) eta 60s
+  [1150/1352] 275s (0.239s/img) eta 48s
+  [1200/1352] 301s (0.251s/img) eta 38s
+  [1250/1352] 355s (0.284s/img) eta 29s
+  [1300/1352] 469s (0.361s/img) eta 19s
+  [1350/1352] 582s (0.431s/img) eta 1s
+
+[tag] EBASE-F3B  (587s, 0.434s/img)
+group       n    PSNR    SSIM   LPIPS  E-PSNR GradSim    UIQM   UCIQE
+---------------------------------------------------------------------
+coral      74  35.440  0.9874  0.0181  33.276  0.9993  0.4092  0.2830
+euvp     1189  23.756  0.8663  0.2200  22.377  0.9828  0.4243  0.3244
+uieb       89  19.924  0.8542  0.1989  19.524  0.9921  0.2584  0.3271
+ALL      1352  24.143  0.8722  0.2075  22.785  0.9843  0.4126  0.3223
+[saved] /project/liuziang/ARC-Depth/phys_head/results_E/EBASE-F3B__full.csv
+[saved] /project/liuziang/ARC-Depth/phys_head/results_E/EBASE-F3B__full.json
+[model] FineSSM head ch=48 grid=16 state=16 expand=1 residual=False deg=True colour_op=full3x3 freq=False gate=False fadapter=True spatial (inference returns J only)
+[probe] 12/72
+[probe] 24/72
+[probe] 36/72
+[probe] 48/72
+[probe] 60/72
+[probe] 72/72
+{
+  "ckpt": "/project/liuziang/ARC-Depth/phys_head/runs/F3_base/best.pt",
+  "split": "test",
+  "crop": 256,
+  "n_total": 72,
+  "groups": {
+    "overall": {
+      "_n": 72,
+      "psnr_base": 21.77668727768792,
+      "psnr_out": 26.582213507758247,
+      "m_spatial_std": 0.02486351325124916,
+      "m_dev": 0.12478852965351608,
+      "b_abs": 0.022927375950126186,
+      "b_spatial_std": 0.009053328941162262,
+      "res_abs": 0.0,
+      "res_spatial_std": 0.0,
+      "fad_gate": 0.40648137053681743,
+      "fad_dm_abs": 0.0,
+      "fad_db_abs": 0.00978270752077353,
+      "fad_bias_spatial_std": 0.001166482713920737,
+      "fad_bias_dev_from_mean": 0.0009228291787116581
+    },
+    "coral": {
+      "_n": 24,
+      "psnr_base": 25.83605122566223,
+      "psnr_out": 35.193724711736046,
+      "m_spatial_std": 0.012058243504725397,
+      "m_dev": 0.11807333553830783,
+      "b_abs": 0.028220856717477243,
+      "b_spatial_std": 0.008298331949238976,
+      "res_abs": 0.0,
+      "res_spatial_std": 0.0,
+      "fad_gate": 0.5269471990565459,
+      "fad_dm_abs": 0.0,
+      "fad_db_abs": 0.006691550098670025,
+      "fad_bias_spatial_std": 0.0006838769404566847,
+      "fad_bias_dev_from_mean": 0.0005398769365759412
+    },
+    "uieb": {
+      "_n": 24,
+      "psnr_base": 18.49824555714925,
+      "psnr_out": 20.509001851081848,
+      "m_spatial_std": 0.03338820607556651,
+      "m_dev": 0.10050627216696739,
+      "b_abs": 0.022832136523599427,
+      "b_spatial_std": 0.010228351224213839,
+      "res_abs": 0.0,
+      "res_spatial_std": 0.0,
+      "fad_gate": 0.41960470875104267,
+      "fad_dm_abs": 0.0,
+      "fad_db_abs": 0.012520388064634366,
+      "fad_bias_spatial_std": 0.0015152801934164017,
+      "fad_bias_dev_from_mean": 0.0012002933969294343
+    },
+    "euvp": {
+      "_n": 24,
+      "psnr_base": 20.995765050252277,
+      "psnr_out": 24.043913960456848,
+      "m_spatial_std": 0.029144090173455577,
+      "m_dev": 0.15578598125527301,
+      "b_abs": 0.017729134609301884,
+      "b_spatial_std": 0.008633303650033971,
+      "res_abs": 0.0,
+      "res_spatial_std": 0.0,
+      "fad_gate": 0.2728922038028638,
+      "fad_dm_abs": 0.0,
+      "fad_db_abs": 0.010136184399016201,
+      "fad_bias_spatial_std": 0.0013002910078891243,
+      "fad_bias_dev_from_mean": 0.001028317202629599
+    }
+  },
+  "grid": 16,
+  "fad_gate_by_group": {
+    "coral": {
+      "n": 24,
+      "mean": 0.5269471990565459,
+      "std": 0.03790438398488068,
+      "min": 0.4298213720321655,
+      "max": 0.5625103116035461
+    },
+    "overall": {
+      "n": 72,
+      "mean": 0.40648137053681743,
+      "std": 0.14184637205827136,
+      "min": 0.09124471992254257,
+      "max": 0.5899150371551514
+    },
+    "uieb": {
+      "n": 24,
+      "mean": 0.41960470875104267,
+      "std": 0.13067120221368103,
+      "min": 0.105388343334198,
+      "max": 0.5899150371551514
+    },
+    "euvp": {
+      "n": 24,
+      "mean": 0.2728922038028638,
+      "std": 0.0965358538033253,
+      "min": 0.09124471992254257,
+      "max": 0.47414836287498474
+    }
+  }
+}
+[F3_base] done 2026-12-19 13:46:42

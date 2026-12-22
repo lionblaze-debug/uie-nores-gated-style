@@ -1,0 +1,16 @@
+[model] FineSSM head ch=48 grid=16 state=16 expand=1 residual=False deg=True colour_op=full3x3 freq=False gate=False fadapter=False dcnres=off (inference returns J only)
+[d3full] smoke train=40 test=18 device=cpu
+  [collect train train] 40/40 (71s)
+  [collect test test] 18/18 (19s)
+[d3full] baseline FULL test PSNR 25.210 (coral 34.790, uieb 19.047, euvp 21.792)
+[d3full] fit=40 holdout=0
+/project/liuziang/ARC-Depth/phys_head/probe_gated_style_full.py:259: RuntimeWarning: Mean of empty slice.
+  hm = float(hps.mean())
+/home/liuziang/project/ARC-Depth/venv/lib64/python3.9/site-packages/numpy/core/_methods.py:129: RuntimeWarning: invalid value encountered in scalar divide
+  ret = ret.dtype.type(ret / rcount)
+[d3full] smoke mlp  FULL test 22.787 vs_base -2.4227 CI[-3.8171,-0.9581] p=0.001 {'coral': 0.257, 'uieb': -1.81, 'euvp': -5.716} gate={'coral': 1.0, 'uieb': 1.0, 'euvp': 1.0}
+/project/liuziang/ARC-Depth/phys_head/probe_gated_style_full.py:265: RuntimeWarning: Mean of empty slice.
+  f"(best {best[0]:.3f}@{best[2]+1}) gate_mean={hgs.mean():.3f} "
+  [smoke gate] ep2 holdout_full nan (best -1000000000.000@0) gate_mean=nan (0s)
+[d3full] smoke gate FULL test 22.267 vs_base -2.9426 CI[-4.0258,-1.9513] p=0.000 {'coral': 1.685, 'uieb': -3.711, 'euvp': -6.802} gate={'coral': 0.98, 'uieb': 0.87, 'euvp': 0.68}
+[d3full] saved results_E/d3full_smokecpu.json

@@ -1,0 +1,180 @@
+{
+  "args": {
+    "data": "/project/liuziang/datasets/enhance/enhance_dataset",
+    "ckpt": "runs/F_nores/best.pt",
+    "out_dir": "runs/F_FREQLOSS",
+    "out_json": "results_E/freq_loss.json",
+    "test_npz": "results_E/freq_loss_test.npz",
+    "base_test_npz": "results_E/stagea_diag.npz",
+    "epochs": 8,
+    "lr": 5e-05,
+    "batch": 48,
+    "crop": 256,
+    "workers": 6,
+    "wd": 0.0001,
+    "perceptual_weight": 0.05,
+    "grad_weight": 0.1,
+    "fft_w": 0.1,
+    "fft_scales": [
+      1,
+      2,
+      4
+    ],
+    "source_weight": "video=5",
+    "val_coral": 30,
+    "val_uieb": 40,
+    "val_euvp": 60,
+    "val_seed": 0,
+    "eval_every": 2,
+    "test_coral": 74,
+    "test_uieb": 89,
+    "test_euvp": 120,
+    "test_seed": 42,
+    "skip_test": false,
+    "skip_val": false,
+    "max_steps": 0,
+    "seed": 42,
+    "amp": true,
+    "device": "cuda",
+    "tag": "freq_loss"
+  },
+  "params": 1902223,
+  "val_base": {
+    "pooled_sample": 25.415823300405787,
+    "groups": {
+      "coral": 35.9738729640632,
+      "uieb": 19.82312990184507,
+      "euvp": 23.865260734284217
+    },
+    "weighted": 24.26192320537635,
+    "n": 130
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.12783676753441492,
+      "l1": 0.04250101652410295,
+      "grad": 0.035401488401823576,
+      "perc": 1.316486774550544,
+      "fft": 0.15971261468198564,
+      "seconds": 879.4,
+      "val": null
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.12771598647038143,
+      "l1": 0.042304820020993554,
+      "grad": 0.035493625286552644,
+      "perc": 1.3180529038111368,
+      "fft": 0.15959157834450405,
+      "seconds": 857.9,
+      "val": {
+        "pooled_sample": 25.33916108149204,
+        "groups": {
+          "coral": 35.71147178300057,
+          "uieb": 20.099000344759162,
+          "euvp": 23.646446221893026
+        },
+        "weighted": 24.073287352408588,
+        "n": 130
+      }
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.12726033982303409,
+      "l1": 0.04242157917883661,
+      "grad": 0.0353277445005046,
+      "perc": 1.310827759106954,
+      "fft": 0.15764596972200606,
+      "seconds": 839.5,
+      "val": null
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.12598155124319924,
+      "l1": 0.04147249387370216,
+      "grad": 0.03494090002444055,
+      "perc": 1.3067568021350437,
+      "fft": 0.15677125612894693,
+      "seconds": 873.6,
+      "val": {
+        "pooled_sample": 25.340690404554266,
+        "groups": {
+          "coral": 35.68996414179726,
+          "uieb": 19.848945480753635,
+          "euvp": 23.82721681846653
+        },
+        "weighted": 24.21462595520471,
+        "n": 130
+      }
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.1270528256893158,
+      "l1": 0.042011307511064744,
+      "grad": 0.03540041085746553,
+      "perc": 1.3137205192777845,
+      "fft": 0.15815450002749762,
+      "seconds": 866.1,
+      "val": null
+    },
+    {
+      "epoch": 6,
+      "train_loss": 0.12610610160562727,
+      "l1": 0.04156757896973027,
+      "grad": 0.03484901987844043,
+      "perc": 1.306422972679138,
+      "fft": 0.15732470644844904,
+      "seconds": 874.3,
+      "val": {
+        "pooled_sample": 25.46506903642654,
+        "groups": {
+          "coral": 35.92838066574998,
+          "uieb": 20.313401341945184,
+          "euvp": 23.667858351419056
+        },
+        "weighted": 24.118103896846065,
+        "n": 130
+      }
+    },
+    {
+      "epoch": 7,
+      "train_loss": 0.12728257245487637,
+      "l1": 0.04199675319923295,
+      "grad": 0.035346202908290755,
+      "perc": 1.3177314625846015,
+      "fft": 0.1586462430159251,
+      "seconds": 867.6,
+      "val": null
+    },
+    {
+      "epoch": 8,
+      "train_loss": 0.1260110252433353,
+      "l1": 0.04177005572451486,
+      "grad": 0.0347663868467013,
+      "perc": 1.3017000065909492,
+      "fft": 0.15679329209857518,
+      "seconds": 840.0,
+      "val": {
+        "pooled_sample": 25.2764448545578,
+        "groups": {
+          "coral": 35.64392117455289,
+          "uieb": 19.90836623531042,
+          "euvp": 23.67142577405851
+        },
+        "weighted": 24.079008881076263,
+        "n": 130
+      }
+    }
+  ],
+  "best": {
+    "epoch": 0,
+    "val_weighted": 24.26192320537635,
+    "note": "no epoch beat step-0 on val (or val skipped)"
+  },
+  "test": {
+    "skipped": "no val improvement"
+  },
+  "gate_pass": false,
+  "elapsed_s": 8431.8
+}

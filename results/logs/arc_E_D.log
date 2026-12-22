@@ -1,0 +1,206 @@
+srun: job 5158989 queued and waiting for resources
+srun: job 5158989 has been allocated resources
+[E-D] start 2026-12-16 19:51:23 host=g0151 gpu=NVIDIA A100-SXM4-40GB
+[gpu] NVIDIA A100-SXM4-40GB 39.5 GB | torch 2.1.2+cu121 amp=True
+[data] train pairs=10814 val pairs=1352
+[sample] counts   euvp_dark:4414  euvp_in:2953  euvp_sc:1736  euvp_test:412  uieb:712  video:587
+[sample] weights  euvp_dark:x1  euvp_in:x1  euvp_sc:x1  euvp_test:x1  uieb:x1  video:x5
+[sample] effective euvp_dark:33.5%  euvp_in:22.4%  euvp_sc:13.2%  euvp_test:3.1%  uieb:5.4%  video:22.3%
+[phys] transmission head ch=32 t in [0.1, 1]; rec weight 0.1, tv 0.02; A from input statistics (learned residual); t=perpix (no per-image logit)
+[model] RGBEnhancerV7 params=1.76 M (+62.4K phys head)
+[init] warm start from /project/liuziang/ARC-Depth/phys_head/init/Multi-V7-best.pt (epoch 29, val 0.06342)
+[loss] perceptual VGG16 enabled
+  [ep1] train 40/225  1.6min  2.34s/it
+  [ep1] train 80/225  2.4min  1.83s/it
+  [ep1] train 120/225  3.3min  1.65s/it
+  [ep1] train 160/225  4.2min  1.57s/it
+  [ep1] train 200/225  5.1min  1.52s/it
+Epoch 001/30 train=0.12793 val=0.06633 lr=2.00e-04 5.8min ETA 170min
+        new best -> /project/liuziang/ARC-Depth/phys_head/runs/E_D/best.pt
+  [ep2] train 40/225  0.9min  1.30s/it
+  [ep2] train 80/225  1.7min  1.31s/it
+  [ep2] train 120/225  2.6min  1.31s/it
+  [ep2] train 160/225  3.5min  1.31s/it
+  [ep2] train 200/225  4.4min  1.31s/it
+Epoch 002/30 train=0.12800 val=0.06616 lr=2.00e-04 5.1min ETA 142min
+        new best -> /project/liuziang/ARC-Depth/phys_head/runs/E_D/best.pt
+  [ep3] train 40/225  0.9min  1.31s/it
+  [ep3] train 80/225  1.8min  1.32s/it
+  [ep3] train 120/225  2.6min  1.32s/it
+  [ep3] train 160/225  3.5min  1.32s/it
+  [ep3] train 200/225  4.4min  1.32s/it
+Epoch 003/30 train=0.12607 val=0.06605 lr=2.00e-04 5.1min ETA 137min
+        new best -> /project/liuziang/ARC-Depth/phys_head/runs/E_D/best.pt
+  [ep4] train 40/225  0.9min  1.30s/it
+  [ep4] train 80/225  1.7min  1.31s/it
+  [ep4] train 120/225  2.6min  1.31s/it
+  [ep4] train 160/225  3.5min  1.31s/it
+  [ep4] train 200/225  4.4min  1.31s/it
+Epoch 004/30 train=0.12754 val=0.06628 lr=2.00e-04 5.1min ETA 131min
+  [ep5] train 40/225  0.9min  1.30s/it
+  [ep5] train 80/225  1.7min  1.31s/it
+  [ep5] train 120/225  2.6min  1.31s/it
+  [ep5] train 160/225  3.5min  1.31s/it
+  [ep5] train 200/225  4.4min  1.31s/it
+Epoch 005/30 train=0.12716 val=0.06598 lr=2.00e-04 5.0min ETA 126min
+        new best -> /project/liuziang/ARC-Depth/phys_head/runs/E_D/best.pt
+  [ep6] train 40/225  0.9min  1.28s/it
+  [ep6] train 80/225  1.7min  1.30s/it
+  [ep6] train 120/225  2.6min  1.30s/it
+  [ep6] train 160/225  3.5min  1.31s/it
+  [ep6] train 200/225  4.4min  1.31s/it
+Epoch 006/30 train=0.12642 val=0.06550 lr=2.00e-04 5.0min ETA 121min
+        new best -> /project/liuziang/ARC-Depth/phys_head/runs/E_D/best.pt
+  [ep7] train 40/225  0.9min  1.30s/it
+  [ep7] train 80/225  1.7min  1.31s/it
+  [ep7] train 120/225  2.6min  1.31s/it
+  [ep7] train 160/225  3.5min  1.31s/it
+  [ep7] train 200/225  4.4min  1.32s/it
+Epoch 007/30 train=0.12610 val=0.06584 lr=2.00e-04 5.1min ETA 117min
+  [ep8] train 40/225  0.9min  1.29s/it
+  [ep8] train 80/225  1.7min  1.30s/it
+  [ep8] train 120/225  2.6min  1.30s/it
+  [ep8] train 160/225  3.5min  1.31s/it
+  [ep8] train 200/225  4.4min  1.31s/it
+Epoch 008/30 train=0.12602 val=0.06552 lr=2.00e-04 5.0min ETA 111min
+  [ep9] train 40/225  0.9min  1.29s/it
+  [ep9] train 80/225  1.7min  1.30s/it
+  [ep9] train 120/225  2.6min  1.31s/it
+  [ep9] train 160/225  3.5min  1.31s/it
+  [ep9] train 200/225  4.4min  1.31s/it
+Epoch 009/30 train=0.12614 val=0.06536 lr=2.00e-04 5.1min ETA 106min
+        new best -> /project/liuziang/ARC-Depth/phys_head/runs/E_D/best.pt
+  [ep10] train 40/225  0.9min  1.30s/it
+  [ep10] train 80/225  1.7min  1.31s/it
+  [ep10] train 120/225  2.6min  1.31s/it
+  [ep10] train 160/225  3.5min  1.31s/it
+  [ep10] train 200/225  4.4min  1.32s/it
+Epoch 010/30 train=0.12540 val=0.06551 lr=2.00e-04 5.1min ETA 102min
+  [ep11] train 40/225  0.9min  1.30s/it
+  [ep11] train 80/225  1.7min  1.31s/it
+  [ep11] train 120/225  2.6min  1.31s/it
+  [ep11] train 160/225  3.5min  1.31s/it
+  [ep11] train 200/225  4.4min  1.31s/it
+Epoch 011/30 train=0.12413 val=0.06523 lr=2.00e-04 5.0min ETA 96min
+        new best -> /project/liuziang/ARC-Depth/phys_head/runs/E_D/best.pt
+  [ep12] train 40/225  0.9min  1.30s/it
+  [ep12] train 80/225  1.7min  1.31s/it
+  [ep12] train 120/225  2.6min  1.31s/it
+  [ep12] train 160/225  3.5min  1.31s/it
+  [ep12] train 200/225  4.4min  1.31s/it
+Epoch 012/30 train=0.12466 val=0.06530 lr=2.00e-04 5.0min ETA 91min
+  [ep13] train 40/225  0.9min  1.29s/it
+  [ep13] train 80/225  1.7min  1.30s/it
+  [ep13] train 120/225  2.6min  1.30s/it
+  [ep13] train 160/225  3.5min  1.30s/it
+  [ep13] train 200/225  4.3min  1.30s/it
+Epoch 013/30 train=0.12460 val=0.06502 lr=2.00e-04 5.0min ETA 86min
+        new best -> /project/liuziang/ARC-Depth/phys_head/runs/E_D/best.pt
+  [ep14] train 40/225  0.9min  1.29s/it
+  [ep14] train 80/225  1.7min  1.31s/it
+  [ep14] train 120/225  2.6min  1.31s/it
+  [ep14] train 160/225  3.5min  1.31s/it
+  [ep14] train 200/225  4.4min  1.31s/it
+Epoch 014/30 train=0.12382 val=0.06507 lr=2.00e-04 5.1min ETA 81min
+  [ep15] train 40/225  0.9min  1.30s/it
+  [ep15] train 80/225  1.7min  1.31s/it
+  [ep15] train 120/225  2.6min  1.32s/it
+  [ep15] train 160/225  3.5min  1.32s/it
+  [ep15] train 200/225  4.4min  1.32s/it
+Epoch 015/30 train=0.12522 val=0.06520 lr=2.00e-04 5.1min ETA 76min
+  [ep16] train 40/225  0.9min  1.30s/it
+  [ep16] train 80/225  1.8min  1.31s/it
+  [ep16] train 120/225  2.6min  1.31s/it
+  [ep16] train 160/225  3.5min  1.31s/it
+  [ep16] train 200/225  4.4min  1.32s/it
+Epoch 016/30 train=0.12327 val=0.06486 lr=2.00e-04 5.1min ETA 71min
+        new best -> /project/liuziang/ARC-Depth/phys_head/runs/E_D/best.pt
+  [ep17] train 40/225  0.9min  1.29s/it
+  [ep17] train 80/225  1.7min  1.30s/it
+  [ep17] train 120/225  2.6min  1.30s/it
+  [ep17] train 160/225  3.5min  1.31s/it
+  [ep17] train 200/225  4.4min  1.31s/it
+Epoch 017/30 train=0.12428 val=0.06537 lr=2.00e-04 5.0min ETA 66min
+  [ep18] train 40/225  0.9min  1.30s/it
+  [ep18] train 80/225  1.8min  1.31s/it
+  [ep18] train 120/225  2.6min  1.31s/it
+  [ep18] train 160/225  3.5min  1.31s/it
+  [ep18] train 200/225  4.4min  1.31s/it
+Epoch 018/30 train=0.12388 val=0.06496 lr=2.00e-04 5.1min ETA 61min
+  [ep19] train 40/225  0.9min  1.30s/it
+  [ep19] train 80/225  1.7min  1.31s/it
+  [ep19] train 120/225  2.6min  1.31s/it
+  [ep19] train 160/225  3.5min  1.31s/it
+  [ep19] train 200/225  4.4min  1.32s/it
+Epoch 019/30 train=0.12504 val=0.06526 lr=2.00e-04 5.1min ETA 56min
+  [ep20] train 40/225  0.9min  1.30s/it
+  [ep20] train 80/225  1.7min  1.31s/it
+  [ep20] train 120/225  2.6min  1.31s/it
+  [ep20] train 160/225  3.5min  1.31s/it
+  [ep20] train 200/225  4.4min  1.31s/it
+Epoch 020/30 train=0.12401 val=0.06472 lr=2.00e-04 5.1min ETA 51min
+        new best -> /project/liuziang/ARC-Depth/phys_head/runs/E_D/best.pt
+  [ep21] train 40/225  0.9min  1.28s/it
+  [ep21] train 80/225  1.7min  1.30s/it
+  [ep21] train 120/225  2.6min  1.31s/it
+  [ep21] train 160/225  3.5min  1.31s/it
+  [ep21] train 200/225  4.4min  1.31s/it
+Epoch 021/30 train=0.12321 val=0.06496 lr=2.00e-04 5.1min ETA 46min
+  [ep22] train 40/225  0.9min  1.30s/it
+  [ep22] train 80/225  1.7min  1.31s/it
+  [ep22] train 120/225  2.6min  1.31s/it
+  [ep22] train 160/225  3.5min  1.31s/it
+  [ep22] train 200/225  4.4min  1.31s/it
+Epoch 022/30 train=0.12480 val=0.06438 lr=2.00e-04 5.0min ETA 40min
+        new best -> /project/liuziang/ARC-Depth/phys_head/runs/E_D/best.pt
+  [ep23] train 40/225  0.9min  1.30s/it
+  [ep23] train 80/225  1.7min  1.31s/it
+  [ep23] train 120/225  2.6min  1.31s/it
+  [ep23] train 160/225  3.5min  1.31s/it
+  [ep23] train 200/225  4.4min  1.31s/it
+Epoch 023/30 train=0.12323 val=0.06488 lr=2.00e-04 5.1min ETA 35min
+  [ep24] train 40/225  0.9min  1.31s/it
+  [ep24] train 80/225  1.8min  1.32s/it
+  [ep24] train 120/225  2.6min  1.32s/it
+  [ep24] train 160/225  3.5min  1.32s/it
+  [ep24] train 200/225  4.4min  1.32s/it
+Epoch 024/30 train=0.12365 val=0.06502 lr=2.00e-04 5.1min ETA 31min
+  [ep25] train 40/225  0.9min  1.29s/it
+  [ep25] train 80/225  1.7min  1.31s/it
+  [ep25] train 120/225  2.6min  1.31s/it
+  [ep25] train 160/225  3.5min  1.31s/it
+  [ep25] train 200/225  4.4min  1.31s/it
+Epoch 025/30 train=0.12297 val=0.06509 lr=2.00e-04 5.1min ETA 25min
+  [ep26] train 40/225  0.9min  1.30s/it
+  [ep26] train 80/225  1.7min  1.31s/it
+  [ep26] train 120/225  2.6min  1.31s/it
+  [ep26] train 160/225  3.5min  1.32s/it
+  [ep26] train 200/225  4.4min  1.32s/it
+Epoch 026/30 train=0.12352 val=0.06496 lr=2.00e-04 5.1min ETA 20min
+  [ep27] train 40/225  0.9min  1.30s/it
+  [ep27] train 80/225  1.7min  1.31s/it
+  [ep27] train 120/225  2.6min  1.31s/it
+  [ep27] train 160/225  3.5min  1.32s/it
+  [ep27] train 200/225  4.4min  1.32s/it
+Epoch 027/30 train=0.12218 val=0.06452 lr=2.00e-04 5.1min ETA 15min
+  [ep28] train 40/225  0.9min  1.30s/it
+  [ep28] train 80/225  1.8min  1.32s/it
+  [ep28] train 120/225  2.6min  1.32s/it
+  [ep28] train 160/225  3.5min  1.32s/it
+  [ep28] train 200/225  4.4min  1.32s/it
+Epoch 028/30 train=0.12321 val=0.06482 lr=2.00e-04 5.1min ETA 10min
+  [ep29] train 40/225  0.9min  1.29s/it
+  [ep29] train 80/225  1.7min  1.30s/it
+  [ep29] train 120/225  2.6min  1.31s/it
+  [ep29] train 160/225  3.5min  1.31s/it
+  [ep29] train 200/225  4.4min  1.31s/it
+Epoch 029/30 train=0.12248 val=0.06485 lr=1.00e-04 5.1min ETA 5min
+  [ep30] train 40/225  0.9min  1.29s/it
+  [ep30] train 80/225  1.7min  1.30s/it
+  [ep30] train 120/225  2.6min  1.31s/it
+  [ep30] train 160/225  3.5min  1.31s/it
+  [ep30] train 200/225  4.4min  1.31s/it
+Epoch 030/30 train=0.12155 val=0.06442 lr=1.00e-04 5.1min ETA 0min
+
+Done in 152.7 min. best val=0.06438
+[E-D] done 2026-12-16 22:26:10

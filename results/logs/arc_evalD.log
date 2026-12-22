@@ -1,0 +1,16 @@
+srun: job 5143835 queued and waiting for resources
+srun: job 5143835 has been allocated resources
+[eval] host=g0151 gpu=NVIDIA A100-SXM4-40GB ckpt=runs/D_perpix/best.pt tag=CDPERPIX
+===== CDPERPIX / coral =====
+[model] CDPERPIX-coral params=1.824M kwargs={'wide': True, 'deep': True, 'use_fdfef': True, 'use_ssm': True, 'ssm_d_state': 16, 'ssm_expand': 2, 'ssm_bidirectional': True}
+coral      74  23.940  0.9283  0.1311  25.550  0.9987  0.3108  0.2320
+ALL        74  23.940  0.9283  0.1311  25.550  0.9987  0.3108  0.2320
+===== CDPERPIX / uieb =====
+[model] CDPERPIX-uieb params=1.824M kwargs={'wide': True, 'deep': True, 'use_fdfef': True, 'use_ssm': True, 'ssm_d_state': 16, 'ssm_expand': 2, 'ssm_bidirectional': True}
+uieb       89  18.080  0.8070  0.2734  18.486  0.9920  0.2162  0.3126
+ALL        89  18.080  0.8070  0.2734  18.486  0.9920  0.2162  0.3126
+===== CDPERPIX / euvp =====
+[model] CDPERPIX-euvp params=1.824M kwargs={'wide': True, 'deep': True, 'use_fdfef': True, 'use_ssm': True, 'ssm_d_state': 16, 'ssm_expand': 2, 'ssm_bidirectional': True}
+euvp     1189  21.350  0.8365  0.2618  20.805  0.9810  0.4004  0.3085
+ALL      1189  21.350  0.8365  0.2618  20.805  0.9810  0.4004  0.3085
+[eval] done

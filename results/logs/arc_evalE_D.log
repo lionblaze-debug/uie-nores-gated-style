@@ -1,0 +1,50 @@
+srun: job 5168344 queued and waiting for resources
+srun: job 5168344 has been allocated resources
+[eval] 2026-12-17 07:47:59 host=g0178 arm=D ckpt=/project/liuziang/ARC-Depth/phys_head/runs/E_D/best.pt
+/home/liuziang/project/ARC-Depth/venv/lib64/python3.9/site-packages/torchvision/models/_utils.py:208: UserWarning: The parameter 'pretrained' is deprecated since 0.13 and may be removed in the future, please use 'weights' instead.
+  warnings.warn(
+/home/liuziang/project/ARC-Depth/venv/lib64/python3.9/site-packages/torchvision/models/_utils.py:223: UserWarning: Arguments other than a weight enum or `None` for 'weights' are deprecated since 0.13 and may be removed in the future. The current behavior is equivalent to passing `weights=AlexNet_Weights.IMAGENET1K_V1`. You can also use `weights=AlexNet_Weights.DEFAULT` to get the most up-to-date weights.
+  warnings.warn(msg)
+Setting up [LPIPS] perceptual loss: trunk [alex], v[0.1], spatial [off]
+Loading model from: /home/liuziang/project/ARC-Depth/venv/lib64/python3.9/site-packages/lpips/weights/v0.1/alex.pth
+[model] physical head ch=32 t_min=0.1 rec_w=0.1 A=learned t=perpix (inference returns J only)
+[model] EBASE-D params=1.824M kwargs={'wide': True, 'deep': True, 'use_fdfef': True, 'use_ssm': True, 'ssm_d_state': 16, 'ssm_expand': 2, 'ssm_bidirectional': True}
+[data] test: 1352 pairs, protocol=full
+  [50/1352] 22s (0.440s/img) eta 573s
+  [100/1352] 32s (0.324s/img) eta 405s
+  [150/1352] 42s (0.280s/img) eta 337s
+  [200/1352] 54s (0.272s/img) eta 314s
+  [250/1352] 65s (0.260s/img) eta 287s
+  [300/1352] 77s (0.258s/img) eta 271s
+  [350/1352] 88s (0.250s/img) eta 251s
+  [400/1352] 97s (0.242s/img) eta 231s
+  [450/1352] 106s (0.236s/img) eta 213s
+  [500/1352] 115s (0.231s/img) eta 197s
+  [550/1352] 125s (0.227s/img) eta 182s
+  [600/1352] 137s (0.229s/img) eta 172s
+  [650/1352] 147s (0.225s/img) eta 158s
+  [700/1352] 157s (0.225s/img) eta 147s
+  [750/1352] 167s (0.222s/img) eta 134s
+  [800/1352] 176s (0.219s/img) eta 121s
+  [850/1352] 185s (0.217s/img) eta 109s
+  [900/1352] 195s (0.216s/img) eta 98s
+  [950/1352] 205s (0.216s/img) eta 87s
+  [1000/1352] 215s (0.215s/img) eta 76s
+  [1050/1352] 225s (0.215s/img) eta 65s
+  [1100/1352] 242s (0.220s/img) eta 55s
+  [1150/1352] 254s (0.221s/img) eta 45s
+  [1200/1352] 279s (0.233s/img) eta 35s
+  [1250/1352] 331s (0.265s/img) eta 27s
+  [1300/1352] 440s (0.338s/img) eta 18s
+  [1350/1352] 550s (0.407s/img) eta 1s
+
+[tag] EBASE-D  (554s, 0.410s/img)
+group       n    PSNR    SSIM   LPIPS  E-PSNR GradSim    UIQM   UCIQE
+---------------------------------------------------------------------
+coral      74  33.256  0.9844  0.0298  31.964  0.9992  0.4118  0.2892
+euvp     1189  22.593  0.8570  0.2331  21.507  0.9823  0.4092  0.3234
+uieb       89  19.350  0.8467  0.2112  18.915  0.9925  0.2512  0.3308
+ALL      1352  22.963  0.8633  0.2205  21.909  0.9839  0.3990  0.3220
+[saved] /project/liuziang/ARC-Depth/phys_head/results_E/EBASE-D__full.csv
+[saved] /project/liuziang/ARC-Depth/phys_head/results_E/EBASE-D__full.json
+[eval] done 2026-12-17 07:57:47

@@ -1,0 +1,504 @@
+{
+  "split": "train",
+  "n": 10814,
+  "crop": 256,
+  "counts_group": {
+    "coral": 587,
+    "euvp": 9515,
+    "uieb": 712
+  },
+  "counts_source": {
+    "coral": 587,
+    "euvp-dark": 4414,
+    "euvp-imagenet": 2953,
+    "euvp-scenes": 1736,
+    "euvp-testsamples": 412,
+    "uieb": 712
+  },
+  "per_group": {
+    "coral": {
+      "n": 587,
+      "psnr_in_mean": 20.254159927368164,
+      "psnr_oracle_affine_mean": 37.217613220214844,
+      "oracle_gain_mean": 16.963451385498047,
+      "align_corr_mean": 0.9950926303863525,
+      "align_corr_p05": 0.9940032303333283,
+      "align_corr_lt_0.2_pct": 0.0,
+      "align_corr_lt_0.1_pct": 0.0,
+      "gt_clip_mean": 2.1324181943782605e-05,
+      "gt_clip_gt_2pct_pct": 0.0
+    },
+    "euvp": {
+      "n": 9515,
+      "psnr_in_mean": 17.229001998901367,
+      "psnr_oracle_affine_mean": 26.35474395751953,
+      "oracle_gain_mean": 9.125741958618164,
+      "align_corr_mean": 0.8381058573722839,
+      "align_corr_p05": 0.577242398262024,
+      "align_corr_lt_0.2_pct": 0.0,
+      "align_corr_lt_0.1_pct": 0.0,
+      "gt_clip_mean": 0.03547140210866928,
+      "gt_clip_gt_2pct_pct": 42.438255386232264
+    },
+    "uieb": {
+      "n": 712,
+      "psnr_in_mean": 17.39533233642578,
+      "psnr_oracle_affine_mean": 33.28504180908203,
+      "oracle_gain_mean": 15.889708518981934,
+      "align_corr_mean": 0.9719710350036621,
+      "align_corr_p05": 0.9218019068241119,
+      "align_corr_lt_0.2_pct": 0.0,
+      "align_corr_lt_0.1_pct": 0.0,
+      "gt_clip_mean": 0.036348856985569,
+      "gt_clip_gt_2pct_pct": 27.808988764044944
+    }
+  },
+  "overall": {
+    "psnr_in_mean": 17.404163360595703,
+    "psnr_oracle_affine_mean": 27.40069007873535,
+    "align_corr_mean": 0.8554410934448242,
+    "align_corr_lt_0.2_pct": 0.0,
+    "align_corr_lt_0.1_pct": 0.0,
+    "gt_clip_mean": 0.03360489010810852,
+    "gt_clip_gt_2pct_pct": 39.171444423894954,
+    "worst_align_examples": [
+      {
+        "name": "euvp_in__n01917289_340.jpg",
+        "corr": 0.3504894971847534,
+        "psnr_in": 10.032601356506348,
+        "psnr_aff": 24.13229751586914
+      },
+      {
+        "name": "euvp_in__n01917289_3651.jpg",
+        "corr": 0.35504060983657837,
+        "psnr_in": 15.12213134765625,
+        "psnr_aff": 21.26365852355957
+      },
+      {
+        "name": "euvp_in__n01496331_20916.jpg",
+        "corr": 0.38979098200798035,
+        "psnr_in": 15.852052688598633,
+        "psnr_aff": 21.35148811340332
+      },
+      {
+        "name": "euvp_in__n02606052_12782.jpg",
+        "corr": 0.3904779851436615,
+        "psnr_in": 17.930635452270508,
+        "psnr_aff": 24.434627532958984
+      },
+      {
+        "name": "euvp_test__test_p159_.jpg",
+        "corr": 0.3943919539451599,
+        "psnr_in": 21.592445373535156,
+        "psnr_aff": 27.454378128051758
+      },
+      {
+        "name": "euvp_sc__im_f422_.jpg",
+        "corr": 0.39802756905555725,
+        "psnr_in": 17.991294860839844,
+        "psnr_aff": 19.569503784179688
+      },
+      {
+        "name": "euvp_sc__im_f46_.jpg",
+        "corr": 0.4034998118877411,
+        "psnr_in": 20.039108276367188,
+        "psnr_aff": 21.372766494750977
+      },
+      {
+        "name": "euvp_in__n01917289_4069.jpg",
+        "corr": 0.41161203384399414,
+        "psnr_in": 14.82270622253418,
+        "psnr_aff": 25.83675765991211
+      },
+      {
+        "name": "euvp_sc__im_f16_.jpg",
+        "corr": 0.41283950209617615,
+        "psnr_in": 19.211475372314453,
+        "psnr_aff": 21.468542098999023
+      },
+      {
+        "name": "euvp_in__n01917289_4866.jpg",
+        "corr": 0.4153626561164856,
+        "psnr_in": 21.314565658569336,
+        "psnr_aff": 25.88013458251953
+      }
+    ],
+    "worst_clip_examples": [
+      {
+        "name": "euvp_dark__267160_n01496331_3965.jpeg",
+        "clip": 0.7992147207260132,
+        "psnr_in": 19.89693832397461,
+        "psnr_aff": 33.62472915649414
+      },
+      {
+        "name": "euvp_dark__265094_00033124.jpg",
+        "clip": 0.6645050048828125,
+        "psnr_in": 8.2252197265625,
+        "psnr_aff": 20.819875717163086
+      },
+      {
+        "name": "euvp_in__n02606052_20459.jpg",
+        "clip": 0.6552022695541382,
+        "psnr_in": 20.468271255493164,
+        "psnr_aff": 31.713314056396484
+      },
+      {
+        "name": "euvp_dark__269208_00017780.jpg",
+        "clip": 0.6358795166015625,
+        "psnr_in": 19.47736358642578,
+        "psnr_aff": 25.67242431640625
+      },
+      {
+        "name": "euvp_dark__268183_00008544.jpg",
+        "clip": 0.5577545166015625,
+        "psnr_in": 13.679431915283203,
+        "psnr_aff": 19.708078384399414
+      },
+      {
+        "name": "euvp_in__n02607072_10577.jpg",
+        "clip": 0.512237548828125,
+        "psnr_in": 19.43377113342285,
+        "psnr_aff": 29.423912048339844
+      },
+      {
+        "name": "euvp_dark__268604_00011270.jpg",
+        "clip": 0.4806976318359375,
+        "psnr_in": 18.12990379333496,
+        "psnr_aff": 30.816314697265625
+      },
+      {
+        "name": "euvp_dark__266090_00022665.jpg",
+        "clip": 0.4787038266658783,
+        "psnr_in": 18.066797256469727,
+        "psnr_aff": 20.481430053710938
+      },
+      {
+        "name": "uieb__364_img_.png",
+        "clip": 0.4773457944393158,
+        "psnr_in": 18.557985305786133,
+        "psnr_aff": 26.344669342041016
+      },
+      {
+        "name": "euvp_test__test_p161_.jpg",
+        "clip": 0.4679463803768158,
+        "psnr_in": 24.214008331298828,
+        "psnr_aff": 30.500564575195312
+      }
+    ]
+  },
+  "affine_variance": {
+    "r2_group_per_param": [
+      0.20026423209229294,
+      0.0926398755275255,
+      0.010950751049260132,
+      0.0011041947347570913,
+      0.38410996293175603,
+      0.007245494046717593,
+      0.02032197800318658,
+      0.08002647377130057,
+      0.11347415579730247,
+      0.18035572737437888,
+      0.26994417927583847,
+      0.2676940786409795
+    ],
+    "r2_group_mean": 0.13567759193710796,
+    "r2_source_per_param": [
+      0.4844481608737967,
+      0.09435504574483933,
+      0.11100820835892677,
+      0.19282257298287375,
+      0.3917888459201434,
+      0.05578061540852974,
+      0.028296915389858457,
+      0.08186016900496385,
+      0.27688906466529895,
+      0.18680842882427628,
+      0.31056287014502926,
+      0.2896008297868581
+    ],
+    "r2_source_mean": 0.20868514392544954,
+    "group_mean_params": {
+      "coral": [
+        0.9898599874628057,
+        -0.0475536449586265,
+        0.02186566421830307,
+        0.6338963957417763,
+        1.3398307994439613,
+        0.3022469527625956,
+        -0.22356177131554947,
+        -0.006377560230722606,
+        1.0571459423135046,
+        -0.10273720283423006,
+        -0.21148912267191447,
+        -0.23749031593588385
+      ],
+      "euvp": [
+        0.5271959992568389,
+        0.146985788765831,
+        0.1305180858809024,
+        0.7069152973963636,
+        0.7611931708859376,
+        0.11813929535658697,
+        -0.1310781181406945,
+        0.1374237569791224,
+        0.741309294307552,
+        0.00768057598675833,
+        -0.042833480704059186,
+        -0.04008282338274136
+      ],
+      "uieb": [
+        1.4458859931635724,
+        0.024958071043042245,
+        0.018023042313538195,
+        0.6703861701083789,
+        1.5122503794499496,
+        0.09742436722030398,
+        -0.38146582300723414,
+        -0.059587946643833246,
+        1.4818543116195817,
+        -0.16463807825893934,
+        -0.26232227407410097,
+        -0.29045168215424577
+      ]
+    }
+  },
+  "affine_clusters": {
+    "k4": [
+      {
+        "n": 975,
+        "group": {
+          "coral": 519,
+          "uieb": 391,
+          "euvp": 65
+        },
+        "source_top": {
+          "coral": 519,
+          "uieb": 391,
+          "euvp-imagenet": 61,
+          "euvp-testsamples": 3
+        }
+      },
+      {
+        "n": 5870,
+        "group": {
+          "euvp": 5507,
+          "uieb": 295,
+          "coral": 68
+        },
+        "source_top": {
+          "euvp-imagenet": 2819,
+          "euvp-scenes": 1705,
+          "euvp-dark": 616,
+          "euvp-testsamples": 367
+        }
+      },
+      {
+        "n": 961,
+        "group": {
+          "euvp": 940,
+          "uieb": 21
+        },
+        "source_top": {
+          "euvp-dark": 902,
+          "uieb": 21,
+          "euvp-scenes": 14,
+          "euvp-testsamples": 13
+        }
+      },
+      {
+        "n": 3008,
+        "group": {
+          "euvp": 3003,
+          "uieb": 5
+        },
+        "source_top": {
+          "euvp-dark": 2895,
+          "euvp-imagenet": 62,
+          "euvp-testsamples": 29,
+          "euvp-scenes": 17
+        }
+      }
+    ],
+    "k8": [
+      {
+        "n": 1111,
+        "group": {
+          "coral": 587,
+          "uieb": 270,
+          "euvp": 254
+        },
+        "source_top": {
+          "coral": 587,
+          "uieb": 270,
+          "euvp-imagenet": 238,
+          "euvp-dark": 11
+        }
+      },
+      {
+        "n": 1884,
+        "group": {
+          "euvp": 1876,
+          "uieb": 8
+        },
+        "source_top": {
+          "euvp-dark": 1694,
+          "euvp-imagenet": 100,
+          "euvp-scenes": 55,
+          "euvp-testsamples": 27
+        }
+      },
+      {
+        "n": 560,
+        "group": {
+          "euvp": 546,
+          "uieb": 14
+        },
+        "source_top": {
+          "euvp-dark": 530,
+          "uieb": 14,
+          "euvp-testsamples": 8,
+          "euvp-imagenet": 4
+        }
+      },
+      {
+        "n": 1723,
+        "group": {
+          "euvp": 1721,
+          "uieb": 2
+        },
+        "source_top": {
+          "euvp-dark": 1685,
+          "euvp-testsamples": 16,
+          "euvp-imagenet": 12,
+          "euvp-scenes": 8
+        }
+      },
+      {
+        "n": 175,
+        "group": {
+          "uieb": 166,
+          "euvp": 9
+        },
+        "source_top": {
+          "uieb": 166,
+          "euvp-imagenet": 9
+        }
+      },
+      {
+        "n": 2,
+        "group": {
+          "uieb": 2
+        },
+        "source_top": {
+          "uieb": 2
+        }
+      },
+      {
+        "n": 5304,
+        "group": {
+          "euvp": 5109,
+          "uieb": 195
+        },
+        "source_top": {
+          "euvp-imagenet": 2590,
+          "euvp-scenes": 1669,
+          "euvp-dark": 494,
+          "euvp-testsamples": 356
+        }
+      },
+      {
+        "n": 55,
+        "group": {
+          "uieb": 55
+        },
+        "source_top": {
+          "uieb": 55
+        }
+      }
+    ]
+  },
+  "near_duplicate": {
+    "n_top_pairs": 300,
+    "top_sim_mean": 0.9946712325016658,
+    "top_style_gap_mean": 1.2400131066640219,
+    "top_style_gap_median": 0.05614662170410156,
+    "top_style_gap_gt_1dB_pct": 10.333333333333334,
+    "top_affine_dist_mean": 0.304859419950144,
+    "control_n": 300,
+    "control_sim_mean": 0.9019796218474706,
+    "control_style_gap_mean": 7.466342223485311,
+    "control_affine_dist_mean": 1.5689189823468526,
+    "examples": [
+      {
+        "a": "uieb__684_img_.png",
+        "b": "uieb__815_img_.png",
+        "sim": 1.0000017881393433,
+        "style_gap": 6.19389533996582,
+        "affine_dist": 0.35583266615867615
+      },
+      {
+        "a": "euvp_dark__264539_scuba_madagascar_728.jpg",
+        "b": "euvp_dark__271386_scuba_costa_rica_271.jpg",
+        "sim": 1.0000007152557373,
+        "style_gap": 0.0,
+        "affine_dist": 0.0
+      },
+      {
+        "a": "euvp_dark__264968_scuba_barbados_64.jpg",
+        "b": "euvp_dark__265859_scuba_grenada_161.jpg",
+        "sim": 1.0000007152557373,
+        "style_gap": 0.0,
+        "affine_dist": 0.0
+      },
+      {
+        "a": "euvp_dark__264968_scuba_barbados_64.jpg",
+        "b": "euvp_dark__266336_scuba_caribbean_212.jpg",
+        "sim": 1.0000007152557373,
+        "style_gap": 0.0,
+        "affine_dist": 7.087648555170745e-05
+      },
+      {
+        "a": "euvp_dark__264804_n01914609_12780.jpeg",
+        "b": "euvp_dark__270661_n02607072_4866.jpeg",
+        "sim": 1.0000003576278687,
+        "style_gap": 0.0,
+        "affine_dist": 0.0
+      },
+      {
+        "a": "euvp_dark__264628_scuba_grenada_781.jpg",
+        "b": "euvp_dark__267409_scuba_madagascar_384.jpg",
+        "sim": 1.000000238418579,
+        "style_gap": 0.0,
+        "affine_dist": 0.0
+      },
+      {
+        "a": "euvp_dark__265115_sea_turtle_jellyfish_332.jpg",
+        "b": "euvp_dark__266408_sea_turtle_side_436.jpg",
+        "sim": 1.0000001192092896,
+        "style_gap": 0.0,
+        "affine_dist": 0.0
+      },
+      {
+        "a": "uieb__180_img_.png",
+        "b": "uieb__646_img_.png",
+        "sim": 1.0,
+        "style_gap": 0.0,
+        "affine_dist": 0.0
+      },
+      {
+        "a": "euvp_dark__264474_scuba_aquarium_437.jpg",
+        "b": "euvp_dark__268899_scuba_palawan_824.jpg",
+        "sim": 0.9999999403953552,
+        "style_gap": 0.0,
+        "affine_dist": 0.0
+      },
+      {
+        "a": "uieb__701_img_.png",
+        "b": "uieb__786_img_.png",
+        "sim": 0.9999998211860657,
+        "style_gap": 0.0,
+        "affine_dist": 0.0
+      }
+    ]
+  }
+}

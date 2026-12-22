@@ -1,0 +1,50 @@
+srun: job 5230366 queued and waiting for resources
+srun: job 5230366 has been allocated resources
+[D3_dcnres] start 2026-12-20 11:06:19 host=g0167 gpu=NVIDIA A100-SXM4-40GB
+[model] FineSSM head ch=48 grid=16 state=16 expand=1 residual=False deg=True colour_op=full3x3 freq=False gate=False fadapter=False dcnres=on (inference returns J only)
+[d3] tag=dcnres ckpt=/project/liuziang/ARC-Depth/phys_head/runs/F_DCNRES_l2_005/best.pt probe_train=2899 test=1352
+  [collect dcnres] 25/182 (10s)
+  [collect dcnres] 50/182 (18s)
+  [collect dcnres] 75/182 (26s)
+  [collect dcnres] 100/182 (35s)
+  [collect dcnres] 125/182 (43s)
+  [collect dcnres] 150/182 (51s)
+  [collect dcnres] 175/182 (59s)
+  [collect dcnres] 25/85 (10s)
+  [collect dcnres] 50/85 (18s)
+  [collect dcnres] 75/85 (26s)
+[d3] baseline crop test PSNR 23.910 (coral 35.249, uieb 20.731, euvp 23.442)
+  [dcnres mlp] ep10 holdout 25.592 (best 25.592@10) gate_mean=1.000 (17s)
+  [dcnres mlp] ep16 holdout 25.705 (best 25.705@16) gate_mean=1.000 (28s)
+  [dcnres mlp] ep18 holdout 25.552 (best 25.705@16) gate_mean=1.000 (31s)
+  [dcnres mlp] ep20 holdout 25.710 (best 25.710@20) gate_mean=1.000 (35s)
+  [dcnres mlp] ep30 holdout 25.572 (best 25.710@20) gate_mean=1.000 (52s)
+  [dcnres mlp] ep40 holdout 25.651 (best 25.727@38) gate_mean=1.000 (69s)
+[d3] dcnres mlp  test 23.985 vs_base +0.0756 CI[-0.0059,+0.1592] github={'coral': {'mean': 1.0, 'median': 1.0, 'frac_open_(>0.5)': 1.0, 'frac_closed_(<0.1)': 0.0}, 'uieb': {'mean': 1.0, 'median': 1.0, 'frac_open_(>0.5)': 1.0, 'frac_closed_(<0.1)': 0.0}, 'euvp': {'mean': 1.0, 'median': 1.0, 'frac_open_(>0.5)': 1.0, 'frac_closed_(<0.1)': 0.0}} (70s)
+  [dcnres gate] ep10 holdout 25.306 (best 25.423@4) gate_mean=1.000 (17s)
+  [dcnres gate] ep16 holdout 25.606 (best 25.606@16) gate_mean=0.845 (27s)
+  [dcnres gate] ep18 holdout 25.559 (best 25.606@16) gate_mean=0.522 (31s)
+  [dcnres gate] ep20 holdout 25.402 (best 25.606@16) gate_mean=0.520 (34s)
+  [dcnres gate] ep30 holdout 25.786 (best 25.786@30) gate_mean=0.382 (52s)
+  [dcnres gate] ep40 holdout 25.699 (best 25.786@30) gate_mean=0.297 (69s)
+[d3] dcnres gate test 23.973 vs_base +0.0635 CI[-0.0160,+0.1435] github={'coral': {'mean': 0.17086796462535858, 'median': 0.1717899888753891, 'frac_open_(>0.5)': 0.0, 'frac_closed_(<0.1)': 0.0}, 'uieb': {'mean': 0.6702569723129272, 'median': 0.6534474492073059, 'frac_open_(>0.5)': 0.898876404494382, 'frac_closed_(<0.1)': 0.0}, 'euvp': {'mean': 0.3354380428791046, 'median': 0.2795180082321167, 'frac_open_(>0.5)': 0.32380151387720774, 'frac_closed_(<0.1)': 0.3137089991589571}} (69s)
+[d3] full-image eval start (dcnres)
+  [full dcnres] 100/1352 (31s)
+  [full dcnres] 200/1352 (61s)
+  [full dcnres] 300/1352 (91s)
+  [full dcnres] 400/1352 (121s)
+  [full dcnres] 500/1352 (151s)
+  [full dcnres] 600/1352 (181s)
+  [full dcnres] 700/1352 (212s)
+  [full dcnres] 800/1352 (242s)
+  [full dcnres] 900/1352 (272s)
+  [full dcnres] 1000/1352 (304s)
+  [full dcnres] 1100/1352 (336s)
+  [full dcnres] 1200/1352 (379s)
+  [full dcnres] 1300/1352 (533s)
+[d3] full done (638s) base=24.170 methods={'mlp': 23.741, 'gate': 23.95}
+[d3] saved /project/liuziang/ARC-Depth/phys_head/results_E/gated_style_dcnres_per_image.npz
+[d3] saved /project/liuziang/ARC-Depth/phys_head/results_E/gated_style_dcnres.json
+[D3_dcnres] exit=0 2026-12-20 11:21:03
+-rw-r--r-- 1 liuziang liuziang  8325 Dec 20 11:21 /project/liuziang/ARC-Depth/phys_head/results_E/gated_style_dcnres.json
+-rw-r--r-- 1 liuziang liuziang 65212 Dec 20 11:21 /project/liuziang/ARC-Depth/phys_head/results_E/gated_style_dcnres_per_image.npz

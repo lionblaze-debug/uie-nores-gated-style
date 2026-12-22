@@ -1,0 +1,66 @@
+# Experiments and Failures
+
+This file records the negative results that shaped the final P14 snapshot.
+All numbers are on the custom 1,352-pair test protocol unless noted; the
+official weighting is 74/89/1189 (EUVP 88%). Most ablations were screened on
+validation first and only run on test when validation passed.
+
+## 1. Backbone / structural arms
+
+| Arm | Setup | Outcome |
+| --- | --- | --- |
+| Residual physics head (PhysLite) | physics consistency, TV, channel params | retired earlier; did not beat plain fineSSM |
+| DCNRES | trainable depthwise residual adapter on NORES | +0.0304 dB pooled (24.1676) |
+| Stage A diagnostics | shut FDFEF / SSM / check residual saturation | FDFEF on all 5 blocks contributes -3.75 dB when off; SSM only -0.23 dB but 36x slower inference; |tanh|>0.95 only 0.2%; ~50% of y0-GT MSE is bias, ~79% low-frequency energy |
+| Stage A2 global affine head | output-space global affine on frozen NORES, 8 configs | failed guardrail: holdout EVUP delta < -0.01 in all configs; test sample mean +0.475 (coral +0.98 / UIEB +1.02 / EUVP -0.24), official weighted **-0.091** |
+| 3-band FDFEF (full fine-tune) | +108K band gating params, 8ep all-param fine-tune lr 5e-5 | no epoch beat step-0 on val (base 24.262; best ep6 24.240); test 283 official weighted **-0.006** |
+| 3-band FDFEF (isolated) | freeze 1.848M, train only 162.6K band gates, 6ep lr 2e-4 | 6/6 epochs below step-0 (24.262 -> 24.116..24.185); bands do drift 12.96% mean relative, max 54.2%, but train loss flat (0.1107 -> 0.1123) |
+| Multi-scale FFT magnitude L1 | 0.1 * multiscale FFT magnitude L1, 8ep full fine-tune | all val checks below step-0 (best ep4 -0.047); coral/EUVP down, UIEB up; fail |
+| Bottleneck zero-init FFT branch | 66K-param parallel branch on SSM, frozen backbone, 6ep | step-0 exact (max diff 0.0); 6/6 val below base, train loss not decreasing -> not learnable in this regime |
+| NORES continuation | resume ep30 -> ep60 with lr 1e-4 | no epoch beat val loss 0.05633 (best 0.05669), no `best.pt`, test skipped; NORES converged at 30ep |
+
+## 2. Style head / gating arms
+
+- D3 crop-256 style head failed to transfer to full-image protocol; moved to
+  full-image caching (D3-full).
+- Ungated style head is negative on EUVP (e.g. mlp_ungated -0.026 dB pooled,
+  UIEB positive, EUVP negative); hard/soft domain gate recovers coral/UIEB
+  gains while closing EUVP.
+- D4 OOF reliability predictor: reliability alone +0.069 dB; domain x
+  reliability +0.125; weaker than the pure domain gate ensemble.
+- Wide (`hid=512`) and PCA/low-rank heads did not outperform the standard MLP
+  on their own; both entered the final 5-head ensemble as diversity members.
+- P13 joint decoder+style fine-tune failed: base barely moved and gated output
+  24.1697, below P14.
+- P12 MSE fine-tune gave only +0.0096 dB; kept as a diversity member (`mse`).
+
+## 3. Kept positive additions
+
+| Component | Gain (test pooled) |
+| --- | --- |
+| Full-image style heads + domain gate (D3v2) | +0.11 to +0.13 dB (single head) |
+| 5-head ensemble (D5/D6) | +0.160 dB |
+| Protected head replace (P9/P10) | +0.168 dB |
+| hflip TTA (P11) | +0.0235 dB standalone |
+| **P14 combined** | **+0.1928 dB** |
+| EUVP gate-off (P14.1, needs tag) | +0.0273 dB more |
+
+## 4. Ceiling and diagnostics
+
+- Oracle over base + five gated heads on clean EUVP: only +0.011 dB; remaining
+  head-side oracle is +0.057 dB total (closing all EUVP misses +0.027, UIEB
+  per-image oracle +0.030). UIEB reliability AUC is only 0.615.
+- This bounds all "frozen NORES + output-head" improvements; only changing the
+  backbone can move EUVP materially.
+- 30-epoch continuation showed NORES val loss already at its best at ep30.
+
+## 5. External SOTA audit
+
+- SandBAR (24.1M): reported 26.58 dB pooled on our 1,352 was inflated by
+  training leakage (286/1,352 pairs in its train split; leaked pairs score
+  ~32-33 dB). On clean 1,066 pairs, SandBAR weighted 24.668 vs P14 24.325;
+  the gap is entirely EUVP (-0.964), while P14 leads coral by +9.185.
+- FUSION (0.28M CVPRW 2025) has no public checkpoint; FUSION source is bundled
+  under `scripts/fusion_src/` for same-data retraining. The first run crashed
+  on an official CBAM bug (`gate_channels // reduction_ratio == 0` for C=1);
+  fixed with `max(1, ...)` and resubmitted (still training at snapshot time).

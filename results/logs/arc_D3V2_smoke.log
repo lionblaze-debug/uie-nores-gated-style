@@ -1,0 +1,31 @@
+[model] FineSSM head ch=48 grid=16 state=16 expand=1 residual=False deg=True colour_op=full3x3 freq=False gate=False fadapter=False dcnres=off (inference returns J only)
+[d3v2] collecting full cache smoke: train=40 test=12
+  [collect train train] 40/40 (66s)
+  [collect test test] 12/12 (13s)
+[d3v2] saving cache results_E/d3v2_smoke_cache.pt
+[d3v2] cache saved (1s)
+[d3v2] smoke train=40 test=12 baseline full PSNR 25.580 (coral 34.590, uieb 19.124, euvp 23.025)
+  [style mlp] best holdout full 36.417 @ep2 (0s)
+  [style gate] best holdout full 37.136 @ep3 (0s)
+[d3v2] domain clf holdout bal_acc=1.000 @ep4; test argmax acc=0.333
+/project/liuziang/ARC-Depth/phys_head/probe_gated_style_full2.py:336: RuntimeWarning: Mean of empty slice.
+  res["gate_mean"] = {g: float(gs[grp[idxs] == g].mean()) for g in ("coral", "uieb", "euvp")}
+/home/liuziang/project/ARC-Depth/venv/lib64/python3.9/site-packages/numpy/core/_methods.py:129: RuntimeWarning: invalid value encountered in scalar divide
+  ret = ret.dtype.type(ret / rcount)
+[d3v2] smoke [holdout] mlp_ungated              pooled 36.4166 d=+1.7347 CI[+0.1230,+3.0233] p=0.0366 {'coral': 1.735} gate={'coral': 1.0, 'uieb': nan, 'euvp': nan}
+[d3v2] smoke [test] mlp_ungated              pooled 21.7418 d=-3.8379 CI[-5.9286,-1.9483] p=0.0000 {'coral': 1.745, 'uieb': -4.543, 'euvp': -8.716} gate={'coral': 1.0, 'uieb': 1.0, 'euvp': 1.0}
+[d3v2] smoke [holdout] mlp_dom_soft             pooled 36.3713 d=+1.6894 CI[+0.3110,+3.0126] p=0.0366 {'coral': 1.689} gate={'coral': 0.79, 'uieb': nan, 'euvp': nan}
+[d3v2] smoke [test] mlp_dom_soft             pooled 21.6998 d=-3.8799 CI[-5.9661,-1.9967] p=0.0000 {'coral': 1.619, 'uieb': -4.543, 'euvp': -8.716} gate={'coral': 0.8, 'uieb': 1.0, 'euvp': 1.0}
+[d3v2] smoke [holdout] mlp_dom_hard             pooled 36.4166 d=+1.7347 CI[+0.1230,+3.0233] p=0.0366 {'coral': 1.735} gate={'coral': 1.0, 'uieb': nan, 'euvp': nan}
+[d3v2] smoke [test] mlp_dom_hard             pooled 21.7418 d=-3.8379 CI[-5.9286,-1.9483] p=0.0000 {'coral': 1.745, 'uieb': -4.543, 'euvp': -8.716} gate={'coral': 1.0, 'uieb': 1.0, 'euvp': 1.0}
+[d3v2] smoke [holdout] mlp_dom_oracle           pooled 36.4166 d=+1.7347 CI[+0.1230,+3.0233] p=0.0366 {'coral': 1.735} gate={'coral': 1.0, 'uieb': nan, 'euvp': nan}
+[d3v2] smoke [test] mlp_dom_oracle           pooled 24.6471 d=-0.9326 CI[-1.4975,-0.3478] p=0.0009 {'coral': 1.745, 'uieb': -4.543, 'euvp': 0.0} gate={'coral': 1.0, 'uieb': 1.0, 'euvp': 0.0}
+[d3v2] smoke [holdout] gate_ungated             pooled 37.1283 d=+2.4463 CI[+1.2575,+3.2434] p=0.0000 {'coral': 2.446} gate={'coral': 1.0, 'uieb': nan, 'euvp': nan}
+[d3v2] smoke [test] gate_ungated             pooled 23.1544 d=-2.4253 CI[-3.9823,-1.1320] p=0.0000 {'coral': 2.585, 'uieb': -3.47, 'euvp': -6.391} gate={'coral': 1.0, 'uieb': 1.0, 'euvp': 1.0}
+[d3v2] smoke [holdout] gate_dom_soft            pooled 37.0240 d=+2.3420 CI[+1.1197,+3.2617] p=0.0000 {'coral': 2.342} gate={'coral': 0.78, 'uieb': nan, 'euvp': nan}
+[d3v2] smoke [test] gate_dom_soft            pooled 23.5419 d=-2.0379 CI[-3.6252,-0.8275] p=0.0000 {'coral': 2.405, 'uieb': -2.786, 'euvp': -5.732} gate={'coral': 0.79, 'uieb': 0.87, 'euvp': 0.88}
+[d3v2] smoke [holdout] gate_dom_hard            pooled 37.1361 d=+2.4542 CI[+1.2515,+3.2629] p=0.0000 {'coral': 2.454} gate={'coral': 0.98, 'uieb': nan, 'euvp': nan}
+[d3v2] smoke [test] gate_dom_hard            pooled 23.6026 d=-1.9772 CI[-3.5636,-0.7551] p=0.0000 {'coral': 2.587, 'uieb': -2.786, 'euvp': -5.732} gate={'coral': 0.98, 'uieb': 0.87, 'euvp': 0.88}
+[d3v2] smoke [holdout] gate_dom_oracle          pooled 37.1361 d=+2.4542 CI[+1.2515,+3.2629] p=0.0000 {'coral': 2.454} gate={'coral': 0.98, 'uieb': nan, 'euvp': nan}
+[d3v2] smoke [test] gate_dom_oracle          pooled 25.5133 d=-0.0664 CI[-0.5596,+0.3359] p=0.8387 {'coral': 2.587, 'uieb': -2.786, 'euvp': 0.0} gate={'coral': 0.98, 'uieb': 0.87, 'euvp': 0.0}
+[d3v2] saved results_E/d3v2_smoke.json

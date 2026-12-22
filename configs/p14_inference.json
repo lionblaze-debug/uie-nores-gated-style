@@ -1,0 +1,42 @@
+{
+  "name": "P14",
+  "backbone": {
+    "checkpoint": "checkpoints/nores_best.pt",
+    "arch": "RGBEnhancerV7 (FDFEF + 16x16 FineSSM nores + SimpleSSM bottleneck)",
+    "params": "~1.90M",
+    "frozen": true
+  },
+  "protocol": {
+    "resolution": "full",
+    "pad_multiple": 16,
+    "output_clamp": [0.0, 1.0],
+    "group_weights": {"coral": 74, "uieb": 89, "euvp": 1189}
+  },
+  "tta": "hflip average: 0.5 * (y0(x) + flip(y0(flip(x))))",
+  "style_head": {
+    "feature_dim": 678,
+    "features": "frozen NORES enc1/enc2/enc3 channel mean/std + degradation/colour branch stats + image stats",
+    "standardization": "xm/xs stored in checkpoints/d3v2_nores_heads.pt",
+    "residual_affine": "M = I + 0.8 * tanh(raw[:9]); b = 0.3 * tanh(raw[9:12]); out = clamp(M @ y0 + b, 0, 1)",
+    "members": {
+      "neg": {"file": "checkpoints/p9_protect_heads.pt", "key": "neg", "class": "GatedStyleHead(d_in=678, hid=256, use_gate=False)"},
+      "mlp123": {"file": "checkpoints/d3v2_nores_s123_heads.pt", "key": "methods.mlp[style.*]", "class": "GatedStyleHead(d_in=678, hid=256, use_gate=False)"},
+      "wide": {"file": "checkpoints/d4_nores_extra_heads.pt", "key": "wide", "class": "GatedStyleHead(d_in=678, hid=512, use_gate=False)"},
+      "pca": {"file": "checkpoints/d4_nores_extra_heads.pt", "key": "pca+basis", "class": "LowRankStyleHead(d_in=678, hid=256)"},
+      "mse": {"file": "checkpoints/d5_nores_heads.pt", "key": "mse", "class": "GatedStyleHead(d_in=678, hid=256, use_gate=False)"}
+    },
+    "ensemble": "mean of raw 12-d outputs over the five members"
+  },
+  "gate": {
+    "classifier_file": "checkpoints/gate_clf_ens.pt",
+    "classifier": "5-seed 3-class DomainClf ensemble (coral=0, uieb=1, euvp=2), 60 epochs, seed 42+1000+97k",
+    "score": "pdom = p(coral) + p(uieb)",
+    "tau": 0.8,
+    "rule": "if pdom >= tau: style output; else: TTA output"
+  },
+  "variant_p14_1": {
+    "description": "same as P14 but gate forced closed for images tagged EUVP (requires domain tag)",
+    "weighted_psnr_1352": 24.35727,
+    "note": "val-selected rule; +0.0273 dB over P14 on test 1352, +0.0186 dB on val 1352"
+  }
+}

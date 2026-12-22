@@ -1,0 +1,19 @@
+[a2] train=26 test=6 device=cpu
+[model] FineSSM head ch=48 grid=16 state=16 expand=1 residual=False deg=True colour_op=full3x3 freq=False gate=False fadapter=False dcnres=off (inference returns J only)
+[a2] ckpt=runs/F_nores/best.pt params=1.902M film=finessm
+[a2] cache done in 33s feat_dim=556
+[a2] fit=20 hold=6 by_group_hold={'coral': 2, 'uieb': 2, 'euvp': 2}
+[a2] holdout base weighted=25.0223 groups={'coral': 33.5634, 'uieb': 21.9329, 'euvp': 24.7219}
+[a2] mse          wd=0.0001 ep=  4 hold_sel=14.9486 (base 25.0223) d_coral=-0.275 d_uieb=+0.296 d_euvp=-0.089 ok=False
+[a2] mse          wd=0.001 ep=  4 hold_sel=14.9486 (base 25.0223) d_coral=-0.275 d_uieb=+0.296 d_euvp=-0.089 ok=False
+[a2] pmse         wd=0.0001 ep=  2 hold_sel=14.8055 (base 25.0223) d_coral=+0.237 d_uieb=+0.145 d_euvp=-0.272 ok=False
+[a2] pmse         wd=0.001 ep=  2 hold_sel=14.8055 (base 25.0223) d_coral=+0.237 d_uieb=+0.145 d_euvp=-0.272 ok=False
+[a2] gated_mse    wd=0.0001 ep=  4 hold_sel=14.9862 (base 25.0223) d_coral=-0.098 d_uieb=+0.276 d_euvp=-0.055 ok=False
+[a2] gated_mse    wd=0.001 ep=  4 hold_sel=14.9862 (base 25.0223) d_coral=-0.098 d_uieb=+0.276 d_euvp=-0.055 ok=False
+[a2] gated_pmse   wd=0.0001 ep=  2 hold_sel=14.8366 (base 25.0223) d_coral=+0.211 d_uieb=+0.130 d_euvp=-0.234 ok=False
+[a2] gated_pmse   wd=0.001 ep=  2 hold_sel=14.8366 (base 25.0223) d_coral=+0.211 d_uieb=+0.130 d_euvp=-0.234 ok=False
+[a2] CHOSEN variant=gated_mse wd=0.001 hold_sel=14.9862 base 25.0223
+[a2] test oracle per-image affine (moments, unclamped) pooled=26.5858 {'coral': 37.6479, 'uieb': 21.7102, 'euvp': 25.0392}
+[a2] test moments base pooled=22.2744 {'coral': 35.457, 'uieb': 12.227, 'euvp': 21.491} | head pooled=21.8965 {'coral': 32.528, 'uieb': 12.167, 'euvp': 21.671}
+[a2] head -> results_E/stagea2_smoke_heads.pt
+[a2] done in 33s -> results_E/stagea2_smoke.json

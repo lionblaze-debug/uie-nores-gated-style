@@ -1,0 +1,35 @@
+srun: job 5230891 queued and waiting for resources
+srun: job 5230891 has been allocated resources
+[model] FineSSM head ch=48 grid=16 state=16 expand=1 residual=False deg=True colour_op=full3x3 freq=False gate=False fadapter=False dcnres=on (inference returns J only)
+[d3] tag=dcnres_cropfeat ckpt=runs/F_DCNRES_l2_005/best.pt probe_train=2899 test=1352
+  [collect dcnres_cropfeat] 25/182 (9s)
+  [collect dcnres_cropfeat] 50/182 (17s)
+  [collect dcnres_cropfeat] 75/182 (25s)
+  [collect dcnres_cropfeat] 100/182 (33s)
+  [collect dcnres_cropfeat] 125/182 (41s)
+  [collect dcnres_cropfeat] 150/182 (49s)
+  [collect dcnres_cropfeat] 175/182 (57s)
+  [collect dcnres_cropfeat] 25/85 (10s)
+  [collect dcnres_cropfeat] 50/85 (18s)
+  [collect dcnres_cropfeat] 75/85 (26s)
+[d3] baseline crop test PSNR 23.910 (coral 35.249, uieb 20.731, euvp 23.442)
+  [dcnres_cropfeat mlp] ep10 holdout 25.592 (best 25.592@10) gate_mean=1.000 (18s)
+  [dcnres_cropfeat mlp] ep16 holdout 25.705 (best 25.705@16) gate_mean=1.000 (29s)
+  [dcnres_cropfeat mlp] ep18 holdout 25.552 (best 25.705@16) gate_mean=1.000 (32s)
+  [dcnres_cropfeat mlp] ep20 holdout 25.710 (best 25.710@20) gate_mean=1.000 (36s)
+  [dcnres_cropfeat mlp] ep30 holdout 25.572 (best 25.710@20) gate_mean=1.000 (54s)
+  [dcnres_cropfeat mlp] ep40 holdout 25.651 (best 25.727@38) gate_mean=1.000 (72s)
+[d3] dcnres_cropfeat mlp  test 23.985 vs_base +0.0756 CI[-0.0059,+0.1592] github={'coral': {'mean': 1.0, 'median': 1.0, 'frac_open_(>0.5)': 1.0, 'frac_closed_(<0.1)': 0.0}, 'uieb': {'mean': 1.0, 'median': 1.0, 'frac_open_(>0.5)': 1.0, 'frac_closed_(<0.1)': 0.0}, 'euvp': {'mean': 1.0, 'median': 1.0, 'frac_open_(>0.5)': 1.0, 'frac_closed_(<0.1)': 0.0}} (72s)
+  [dcnres_cropfeat gate] ep10 holdout 25.306 (best 25.423@4) gate_mean=1.000 (18s)
+  [dcnres_cropfeat gate] ep16 holdout 25.606 (best 25.606@16) gate_mean=0.845 (29s)
+  [dcnres_cropfeat gate] ep18 holdout 25.559 (best 25.606@16) gate_mean=0.522 (32s)
+  [dcnres_cropfeat gate] ep20 holdout 25.402 (best 25.606@16) gate_mean=0.520 (36s)
+  [dcnres_cropfeat gate] ep30 holdout 25.786 (best 25.786@30) gate_mean=0.382 (54s)
+  [dcnres_cropfeat gate] ep40 holdout 25.699 (best 25.786@30) gate_mean=0.297 (72s)
+[d3] dcnres_cropfeat gate test 23.973 vs_base +0.0635 CI[-0.0160,+0.1435] github={'coral': {'mean': 0.17086796462535858, 'median': 0.1717899888753891, 'frac_open_(>0.5)': 0.0, 'frac_closed_(<0.1)': 0.0}, 'uieb': {'mean': 0.6702569723129272, 'median': 0.6534474492073059, 'frac_open_(>0.5)': 0.898876404494382, 'frac_closed_(<0.1)': 0.0}, 'euvp': {'mean': 0.3354380428791046, 'median': 0.2795180082321167, 'frac_open_(>0.5)': 0.32380151387720774, 'frac_closed_(<0.1)': 0.3137089991589571}} (72s)
+[d3] saved heads results_E/gated_style_dcnres_heads.pt
+[d3] full-image eval start (dcnres_cropfeat)
+  [full dcnres_cropfeat] 100/120 (127s)
+[d3] full done (172s) base=25.966 methods={'mlp': 25.139, 'gate': 25.363}
+[d3] saved results_E/gated_style_dcnres_cropfeat_per_image.npz
+[d3] saved results_E/gated_style_dcnres_cropfeat.json

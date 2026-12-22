@@ -1,0 +1,19 @@
+srun: job 5192501 queued and waiting for resources
+srun: job 5192501 has been allocated resources
+[smoke-dcn] 2026-12-18 09:10:03 host=g0152 gpu=NVIDIA A100-SXM4-40GB
+[gpu] NVIDIA A100-SXM4-40GB 39.5 GB | torch 2.1.2+cu121 amp=True
+[data] train pairs=10814 val pairs=1352
+[sample] counts   euvp_dark:4414  euvp_in:2953  euvp_sc:1736  euvp_test:412  uieb:712  video:587
+[sample] weights  euvp_dark:x1  euvp_in:x1  euvp_sc:x1  euvp_test:x1  uieb:x1  video:x5
+[sample] effective euvp_dark:33.5%  euvp_in:22.4%  euvp_sc:13.2%  euvp_test:3.1%  uieb:5.4%  video:22.3%
+[finessm] dual-branch low-res SSM head ch=48 grid=16x16 state=16 expand=1 residual=off deg=on colour_op=deformable_conv3x3 (146.8K head params, identity at init)
+[model] RGBEnhancerV7 params=1.76 M (+146.8K FineSSM head)
+[init] warm start from /project/liuziang/ARC-Depth/phys_head/init/Multi-V7-best.pt (epoch 29, val 0.06342)
+[loss] perceptual VGG16 enabled
+[bench] first step ok, loss=0.1263 peak=20.7GB
+[bench] 4 steps in 46.0s -> 11.505 s/step, 43.20 min/epoch @ 10814
+[smoke-dcn] exit=0 2026-12-18 09:13:01
+total 156
+drwxr-xr-x  2 liuziang liuziang 70656 Dec 18 09:12 .
+drwxr-xr-x 11 liuziang liuziang 88064 Dec 18 09:12 ..
+-rw-r--r--  1 liuziang liuziang  1649 Dec 18 09:12 run_config.json

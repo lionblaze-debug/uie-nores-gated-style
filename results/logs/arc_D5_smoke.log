@@ -1,0 +1,31 @@
+[d5] loading cache results_E/d3v2_smoke_cache.pt
+[d5] cache loaded 1s train=40 test=12
+[d5] heads loaded ['mlp42', 'gate42', 'mlp123', 'gate123', 'wide', 'pca'] (1s)
+[d5] dom clf holdout bal_acc=1.000 acc=1.000 test acc=0.583 (2s)
+  [stats train] 40/40 (1s)
+  [stats test] 12/12 (0s)
+[d5] gate features: base 678 + extra 27 (stats 20 + dis 5) = 705 (3s)
+[d5] computing OOF deltas
+  [oof fold 0] n_val=18 mean_delta=+0.653 (3s)
+  [oof fold 1] n_val=18 mean_delta=+0.785 (4s)
+[d5] rel2: oof_n=36 pos_rate=0.667 test mean p=0.651 by group={'coral': 0.588, 'uieb': 0.682, 'euvp': 0.684} (4s)
+  [ft ep 2] holdout full PSNR 37.4820 (4s)
+[d5] mse-finetune best holdout 37.4820 @ep2
+/project/liuziang/ARC-Depth/phys_head/probe_style_v2.py:389: RuntimeWarning: Mean of empty slice.
+  res["gate_mean"] = {gr: float(g[grp == gr].mean()) for gr in ("coral", "uieb", "euvp")}
+/home/liuziang/project/ARC-Depth/venv/lib64/python3.9/site-packages/numpy/core/_methods.py:129: RuntimeWarning: invalid value encountered in divide
+  ret = ret.dtype.type(ret / rcount)
+[d5] rel2 tau on holdout: 0.3 table=[(0.3, 2.791, 37.4726), (0.4, 2.791, 37.4726), (0.5, 2.475, 37.1566), (0.55, 1.803, 36.4848), (0.6, 0.925, 35.6067), (0.65, 0.925, 35.6067), (0.7, 0.0, 34.682), (0.8, 0.0, 34.682)]
+[d5] test    mlp42_dom_soft             pooled 27.4316 d=+1.8519 CI[+1.2937,+2.5906] p=0.0000 {'coral': 2.821, 'uieb': 2.752, 'euvp': -0.017}
+[d5] test    mlp123_dom_soft            pooled 27.6861 d=+2.1064 CI[+1.7528,+2.4855] p=0.0000 {'coral': 2.811, 'uieb': 3.502, 'euvp': 0.006}
+[d5] test    wide_dom_soft              pooled 27.2077 d=+1.6279 CI[+0.8655,+2.4622] p=0.0000 {'coral': 2.623, 'uieb': 2.248, 'euvp': 0.013}
+[d5] test    pca_dom_soft               pooled 27.1299 d=+1.5502 CI[+0.9198,+2.2251] p=0.0000 {'coral': 2.195, 'uieb': 2.507, 'euvp': -0.051}
+[d5] test    mlp_mse_ungated            pooled 26.9321 d=+1.3523 CI[+0.9783,+1.7193] p=0.0000 {'coral': 2.757, 'uieb': 1.346, 'euvp': -0.046}
+[d5] test    mlp_mse_dom_soft           pooled 27.4109 d=+1.8312 CI[+1.2627,+2.6155] p=0.0000 {'coral': 2.76, 'uieb': 2.752, 'euvp': -0.018}
+[d5] test    ens2_dom_soft              pooled 27.7050 d=+2.1253 CI[+1.6628,+2.7355] p=0.0000 {'coral': 2.979, 'uieb': 3.399, 'euvp': -0.003}
+[d5] test    ens4_dom_soft              pooled 27.6582 d=+2.0784 CI[+1.3684,+2.9887] p=0.0000 {'coral': 2.906, 'uieb': 3.34, 'euvp': -0.01}
+[d5] test    ens4_rel2_soft             pooled 26.9685 d=+1.3888 CI[+0.9939,+1.7337] p=0.0000 {'coral': 2.121, 'uieb': 2.065, 'euvp': -0.02}
+[d5] test    ens4_domrel2_soft          pooled 27.2520 d=+1.6723 CI[+0.9432,+2.6936] p=0.0000 {'coral': 2.111, 'uieb': 2.915, 'euvp': -0.009}
+[d5] test    ens4_domrel2_hard          pooled 27.5823 d=+2.0025 CI[+1.1840,+2.9756] p=0.0000 {'coral': 2.906, 'uieb': 3.112, 'euvp': -0.01}
+[d5] saved results_E/d5_smoke.json
+[d5] saved results_E/d5_smoke.npz

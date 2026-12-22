@@ -1,0 +1,219 @@
+srun: job 5130050 queued and waiting for resources
+srun: job 5130050 has been allocated resources
+[C] start 2026-12-15 14:36:36  host=g0154  gpu=NVIDIA A100-SXM4-40GB
+[gpu] NVIDIA A100-SXM4-40GB 39.5 GB | torch 2.1.2+cu121 amp=False
+[data] train pairs=10814 val pairs=1352
+[data] subsampled train to 4096 per epoch
+[phys] transmission head ch=32 t in [0.1, 1]; rec weight 0.5, tv 0.02; A from input statistics (learned residual)
+[model] RGBEnhancerV7 params=1.76 M (+58.5K phys head)
+  [ep1] train 64/256  1.6min  1.50s/it
+  [ep1] train 128/256  2.7min  1.28s/it
+  [ep1] train 192/256  3.8min  1.20s/it
+  [ep1] train 256/256  5.0min  1.16s/it
+Epoch 001/40 train=0.09263 val=0.08578 lr=2.00e-04 5.3min ETA 208min
+        new best -> /project/liuziang/ARC-Depth/phys_head/runs/C_rec05/best.pt
+  [ep2] train 64/256  1.1min  1.04s/it
+  [ep2] train 128/256  2.2min  1.05s/it
+  [ep2] train 192/256  3.4min  1.05s/it
+  [ep2] train 256/256  4.5min  1.05s/it
+Epoch 002/40 train=0.08389 val=0.08475 lr=2.00e-04 4.7min ETA 180min
+        new best -> /project/liuziang/ARC-Depth/phys_head/runs/C_rec05/best.pt
+  [ep3] train 64/256  1.1min  1.03s/it
+  [ep3] train 128/256  2.2min  1.04s/it
+  [ep3] train 192/256  3.3min  1.03s/it
+  [ep3] train 256/256  4.4min  1.02s/it
+Epoch 003/40 train=0.08201 val=0.08354 lr=2.00e-04 4.6min ETA 172min
+        new best -> /project/liuziang/ARC-Depth/phys_head/runs/C_rec05/best.pt
+  [ep4] train 64/256  1.1min  1.03s/it
+  [ep4] train 128/256  2.2min  1.04s/it
+  [ep4] train 192/256  3.3min  1.05s/it
+  [ep4] train 256/256  4.5min  1.05s/it
+Epoch 004/40 train=0.08068 val=0.08252 lr=2.00e-04 4.7min ETA 171min
+        new best -> /project/liuziang/ARC-Depth/phys_head/runs/C_rec05/best.pt
+  [ep5] train 64/256  1.1min  1.02s/it
+  [ep5] train 128/256  2.2min  1.03s/it
+  [ep5] train 192/256  3.3min  1.03s/it
+  [ep5] train 256/256  4.4min  1.04s/it
+Epoch 005/40 train=0.07993 val=0.08333 lr=2.00e-04 4.7min ETA 164min
+  [ep6] train 64/256  1.1min  1.03s/it
+  [ep6] train 128/256  2.2min  1.04s/it
+  [ep6] train 192/256  3.3min  1.04s/it
+  [ep6] train 256/256  4.5min  1.04s/it
+Epoch 006/40 train=0.07931 val=0.08277 lr=2.00e-04 4.7min ETA 161min
+  [ep7] train 64/256  1.1min  1.00s/it
+  [ep7] train 128/256  2.1min  1.00s/it
+  [ep7] train 192/256  3.2min  1.01s/it
+  [ep7] train 256/256  4.3min  1.01s/it
+Epoch 007/40 train=0.07870 val=0.08298 lr=2.00e-04 4.6min ETA 151min
+  [ep8] train 64/256  1.1min  1.02s/it
+  [ep8] train 128/256  2.2min  1.03s/it
+  [ep8] train 192/256  3.3min  1.03s/it
+  [ep8] train 256/256  4.4min  1.03s/it
+Epoch 008/40 train=0.07823 val=0.08259 lr=2.00e-04 4.7min ETA 150min
+  [ep9] train 64/256  1.1min  1.03s/it
+  [ep9] train 128/256  2.2min  1.04s/it
+  [ep9] train 192/256  3.3min  1.04s/it
+  [ep9] train 256/256  4.4min  1.04s/it
+Epoch 009/40 train=0.07787 val=0.08132 lr=2.00e-04 4.7min ETA 146min
+        new best -> /project/liuziang/ARC-Depth/phys_head/runs/C_rec05/best.pt
+  [ep10] train 64/256  1.1min  1.00s/it
+  [ep10] train 128/256  2.2min  1.01s/it
+  [ep10] train 192/256  3.3min  1.02s/it
+  [ep10] train 256/256  4.4min  1.02s/it
+Epoch 010/40 train=0.07760 val=0.08086 lr=2.00e-04 4.6min ETA 139min
+        new best -> /project/liuziang/ARC-Depth/phys_head/runs/C_rec05/best.pt
+  [ep11] train 64/256  1.1min  1.03s/it
+  [ep11] train 128/256  2.2min  1.03s/it
+  [ep11] train 192/256  3.3min  1.04s/it
+  [ep11] train 256/256  4.4min  1.04s/it
+Epoch 011/40 train=0.07731 val=0.08157 lr=2.00e-04 4.7min ETA 136min
+  [ep12] train 64/256  1.1min  1.03s/it
+  [ep12] train 128/256  2.2min  1.04s/it
+  [ep12] train 192/256  3.3min  1.04s/it
+  [ep12] train 256/256  4.5min  1.05s/it
+Epoch 012/40 train=0.07710 val=0.08134 lr=2.00e-04 4.7min ETA 133min
+  [ep13] train 64/256  1.1min  1.03s/it
+  [ep13] train 128/256  2.2min  1.05s/it
+  [ep13] train 192/256  3.4min  1.05s/it
+  [ep13] train 256/256  4.5min  1.05s/it
+Epoch 013/40 train=0.07676 val=0.08231 lr=2.00e-04 4.8min ETA 129min
+  [ep14] train 64/256  1.1min  1.04s/it
+  [ep14] train 128/256  2.2min  1.05s/it
+  [ep14] train 192/256  3.4min  1.05s/it
+  [ep14] train 256/256  4.5min  1.05s/it
+Epoch 014/40 train=0.07679 val=0.08033 lr=2.00e-04 4.8min ETA 124min
+        new best -> /project/liuziang/ARC-Depth/phys_head/runs/C_rec05/best.pt
+  [ep15] train 64/256  1.1min  1.00s/it
+  [ep15] train 128/256  2.2min  1.02s/it
+  [ep15] train 192/256  3.3min  1.03s/it
+  [ep15] train 256/256  4.4min  1.03s/it
+Epoch 015/40 train=0.07681 val=0.08188 lr=2.00e-04 4.7min ETA 117min
+  [ep16] train 64/256  1.1min  1.04s/it
+  [ep16] train 128/256  2.2min  1.05s/it
+  [ep16] train 192/256  3.4min  1.05s/it
+  [ep16] train 256/256  4.5min  1.05s/it
+Epoch 016/40 train=0.07645 val=0.08107 lr=2.00e-04 4.8min ETA 114min
+  [ep17] train 64/256  1.1min  1.04s/it
+  [ep17] train 128/256  2.2min  1.05s/it
+  [ep17] train 192/256  3.4min  1.05s/it
+  [ep17] train 256/256  4.5min  1.05s/it
+Epoch 017/40 train=0.07638 val=0.08082 lr=2.00e-04 4.8min ETA 109min
+  [ep18] train 64/256  1.1min  1.02s/it
+  [ep18] train 128/256  2.2min  1.03s/it
+  [ep18] train 192/256  3.3min  1.03s/it
+  [ep18] train 256/256  4.4min  1.04s/it
+Epoch 018/40 train=0.07631 val=0.08110 lr=2.00e-04 4.7min ETA 103min
+  [ep19] train 64/256  1.1min  0.99s/it
+  [ep19] train 128/256  2.1min  1.00s/it
+  [ep19] train 192/256  3.2min  1.00s/it
+  [ep19] train 256/256  4.3min  1.01s/it
+Epoch 019/40 train=0.07609 val=0.08059 lr=2.00e-04 4.6min ETA 96min
+  [ep20] train 64/256  1.1min  1.03s/it
+  [ep20] train 128/256  2.2min  1.04s/it
+  [ep20] train 192/256  3.3min  1.04s/it
+  [ep20] train 256/256  4.5min  1.04s/it
+Epoch 020/40 train=0.07601 val=0.08060 lr=2.00e-04 4.7min ETA 94min
+  [ep21] train 64/256  1.1min  0.99s/it
+  [ep21] train 128/256  2.1min  1.00s/it
+  [ep21] train 192/256  3.2min  1.00s/it
+  [ep21] train 256/256  4.3min  1.00s/it
+Epoch 021/40 train=0.07546 val=0.08057 lr=1.00e-04 4.5min ETA 86min
+  [ep22] train 64/256  1.1min  1.03s/it
+  [ep22] train 128/256  2.2min  1.04s/it
+  [ep22] train 192/256  3.3min  1.04s/it
+  [ep22] train 256/256  4.5min  1.05s/it
+Epoch 022/40 train=0.07533 val=0.08046 lr=1.00e-04 4.7min ETA 85min
+  [ep23] train 64/256  1.1min  1.00s/it
+  [ep23] train 128/256  2.1min  1.00s/it
+  [ep23] train 192/256  3.2min  1.01s/it
+  [ep23] train 256/256  4.3min  1.01s/it
+Epoch 023/40 train=0.07519 val=0.08231 lr=1.00e-04 4.6min ETA 78min
+  [ep24] train 64/256  1.1min  1.00s/it
+  [ep24] train 128/256  2.2min  1.01s/it
+  [ep24] train 192/256  3.2min  1.01s/it
+  [ep24] train 256/256  4.3min  1.01s/it
+Epoch 024/40 train=0.07518 val=0.08033 lr=1.00e-04 4.6min ETA 73min
+  [ep25] train 64/256  1.1min  1.02s/it
+  [ep25] train 128/256  2.2min  1.03s/it
+  [ep25] train 192/256  3.3min  1.04s/it
+  [ep25] train 256/256  4.4min  1.04s/it
+Epoch 025/40 train=0.07511 val=0.08061 lr=1.00e-04 4.7min ETA 70min
+  [ep26] train 64/256  1.1min  0.99s/it
+  [ep26] train 128/256  2.2min  1.01s/it
+  [ep26] train 192/256  3.3min  1.02s/it
+  [ep26] train 256/256  4.4min  1.02s/it
+Epoch 026/40 train=0.07503 val=0.08026 lr=1.00e-04 4.6min ETA 65min
+        new best -> /project/liuziang/ARC-Depth/phys_head/runs/C_rec05/best.pt
+  [ep27] train 64/256  1.1min  1.02s/it
+  [ep27] train 128/256  2.2min  1.03s/it
+  [ep27] train 192/256  3.3min  1.03s/it
+  [ep27] train 256/256  4.4min  1.03s/it
+Epoch 027/40 train=0.07498 val=0.08184 lr=1.00e-04 4.7min ETA 61min
+  [ep28] train 64/256  1.1min  1.03s/it
+  [ep28] train 128/256  2.2min  1.04s/it
+  [ep28] train 192/256  3.3min  1.04s/it
+  [ep28] train 256/256  4.4min  1.04s/it
+Epoch 028/40 train=0.07480 val=0.08169 lr=1.00e-04 4.7min ETA 57min
+  [ep29] train 64/256  1.1min  1.02s/it
+  [ep29] train 128/256  2.2min  1.03s/it
+  [ep29] train 192/256  3.3min  1.03s/it
+  [ep29] train 256/256  4.4min  1.03s/it
+Epoch 029/40 train=0.07493 val=0.08137 lr=1.00e-04 4.7min ETA 51min
+  [ep30] train 64/256  1.1min  1.00s/it
+  [ep30] train 128/256  2.1min  1.00s/it
+  [ep30] train 192/256  3.2min  1.01s/it
+  [ep30] train 256/256  4.3min  1.01s/it
+Epoch 030/40 train=0.07488 val=0.08072 lr=1.00e-04 4.6min ETA 46min
+  [ep31] train 64/256  1.1min  1.00s/it
+  [ep31] train 128/256  2.2min  1.01s/it
+  [ep31] train 192/256  3.2min  1.01s/it
+  [ep31] train 256/256  4.3min  1.01s/it
+Epoch 031/40 train=0.07467 val=0.08110 lr=1.00e-04 4.6min ETA 41min
+  [ep32] train 64/256  1.1min  1.02s/it
+  [ep32] train 128/256  2.2min  1.03s/it
+  [ep32] train 192/256  3.3min  1.03s/it
+  [ep32] train 256/256  4.4min  1.04s/it
+Epoch 032/40 train=0.07468 val=0.08099 lr=1.00e-04 4.7min ETA 38min
+  [ep33] train 64/256  1.1min  0.99s/it
+  [ep33] train 128/256  2.1min  1.00s/it
+  [ep33] train 192/256  3.2min  1.01s/it
+  [ep33] train 256/256  4.3min  1.01s/it
+Epoch 033/40 train=0.07435 val=0.08101 lr=5.00e-05 4.6min ETA 32min
+  [ep34] train 64/256  1.1min  1.00s/it
+  [ep34] train 128/256  2.1min  1.01s/it
+  [ep34] train 192/256  3.2min  1.01s/it
+  [ep34] train 256/256  4.3min  1.01s/it
+Epoch 034/40 train=0.07420 val=0.08192 lr=5.00e-05 4.6min ETA 27min
+  [ep35] train 64/256  1.1min  1.03s/it
+  [ep35] train 128/256  2.2min  1.03s/it
+  [ep35] train 192/256  3.3min  1.04s/it
+  [ep35] train 256/256  4.4min  1.04s/it
+Epoch 035/40 train=0.07410 val=0.08165 lr=5.00e-05 4.7min ETA 24min
+  [ep36] train 64/256  1.1min  1.02s/it
+  [ep36] train 128/256  2.2min  1.03s/it
+  [ep36] train 192/256  3.3min  1.04s/it
+  [ep36] train 256/256  4.4min  1.04s/it
+Epoch 036/40 train=0.07403 val=0.08212 lr=5.00e-05 4.7min ETA 19min
+  [ep37] train 64/256  1.1min  1.03s/it
+  [ep37] train 128/256  2.2min  1.04s/it
+  [ep37] train 192/256  3.3min  1.04s/it
+  [ep37] train 256/256  4.5min  1.04s/it
+Epoch 037/40 train=0.07404 val=0.08180 lr=5.00e-05 4.7min ETA 14min
+  [ep38] train 64/256  1.1min  1.05s/it
+  [ep38] train 128/256  2.3min  1.06s/it
+  [ep38] train 192/256  3.4min  1.06s/it
+  [ep38] train 256/256  4.5min  1.06s/it
+Epoch 038/40 train=0.07392 val=0.08105 lr=5.00e-05 4.8min ETA 10min
+  [ep39] train 64/256  1.1min  1.04s/it
+  [ep39] train 128/256  2.2min  1.05s/it
+  [ep39] train 192/256  3.4min  1.05s/it
+  [ep39] train 256/256  4.5min  1.05s/it
+Epoch 039/40 train=0.07379 val=0.08141 lr=2.50e-05 4.8min ETA 5min
+  [ep40] train 64/256  1.1min  1.00s/it
+  [ep40] train 128/256  2.2min  1.01s/it
+  [ep40] train 192/256  3.3min  1.02s/it
+  [ep40] train 256/256  4.4min  1.02s/it
+Epoch 040/40 train=0.07369 val=0.08209 lr=2.50e-05 4.6min ETA 0min
+
+Done in 187.9 min. best val=0.08026
+[C] done 2026-12-15 17:44:54

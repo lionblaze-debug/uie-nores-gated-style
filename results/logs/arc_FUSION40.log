@@ -1,0 +1,74 @@
+[fusion40] start 2026-12-22 09:00:03 host=g0152 gpu=NVIDIA A100-SXM4-40GB
+[fusion] NVIDIA A100-SXM4-40GB 39.5 GB | torch 2.1.2+cu121 amp=True
+[data] train pairs=10814 val pairs=1352
+[sample] effective euvp_dark:33.5% euvp_in:22.4% euvp_sc:13.2% euvp_test:3.1% uieb:5.4% video:22.3%
+Enhanced Color correction module with Frequency-Aware Attention for underwater images
+[fusion] params=283163 (0.283 M)
+  [ep1] train 40/225  1.2min  1.85s/it
+  [ep1] train 80/225  1.8min  1.32s/it
+  [ep1] train 120/225  2.3min  1.14s/it
+  [ep1] train 160/225  2.8min  1.06s/it
+  [ep1] train 200/225  3.3min  1.00s/it
+Epoch 001/40 train=0.48349 val=0.26774 lr=2.00e-04 4.1min ETA 158min
+        new best -> runs/F_FUSION_OURS/best.pt
+  [ep2] train 40/225  0.5min  0.78s/it
+  [ep2] train 80/225  1.1min  0.79s/it
+  [ep2] train 120/225  1.6min  0.79s/it
+  [ep2] train 160/225  2.1min  0.79s/it
+  [ep2] train 200/225  2.6min  0.79s/it
+Epoch 002/40 train=0.34055 val=0.28042 lr=2.00e-04 3.2min ETA 122min
+  [ep3] train 40/225  0.5min  0.79s/it
+  [ep3] train 80/225  1.1min  0.79s/it
+  [ep3] train 120/225  1.6min  0.79s/it
+  [ep3] train 160/225  2.1min  0.79s/it
+  [ep3] train 200/225  2.6min  0.79s/it
+Epoch 003/40 train=0.27278 val=0.19458 lr=2.00e-04 3.2min ETA 118min
+        new best -> runs/F_FUSION_OURS/best.pt
+  [ep4] train 40/225  0.5min  0.79s/it
+  [ep4] train 80/225  1.1min  0.79s/it
+  [ep4] train 120/225  1.6min  0.79s/it
+  [ep4] train 160/225  2.1min  0.79s/it
+  [ep4] train 200/225  2.6min  0.79s/it
+Epoch 004/40 train=0.22727 val=0.17118 lr=2.00e-04 3.2min ETA 115min
+        new best -> runs/F_FUSION_OURS/best.pt
+  [ep5] train 40/225  0.5min  0.79s/it
+  [ep5] train 80/225  1.1min  0.79s/it
+  [ep5] train 120/225  1.6min  0.79s/it
+  [ep5] train 160/225  2.1min  0.79s/it
+  [ep5] train 200/225  2.6min  0.79s/it
+Epoch 005/40 train=0.19364 val=0.12605 lr=2.00e-04 3.2min ETA 112min
+        new best -> runs/F_FUSION_OURS/best.pt
+  [ep6] train 40/225  0.5min  0.79s/it
+  [ep6] train 80/225  1.1min  0.79s/it
+  [ep6] train 120/225  1.6min  0.79s/it
+  [ep6] train 160/225  2.1min  0.79s/it
+  [ep6] train 200/225  2.6min  0.79s/it
+Epoch 006/40 train=0.17331 val=0.12176 lr=2.00e-04 3.2min ETA 109min
+        new best -> runs/F_FUSION_OURS/best.pt
+  [ep7] train 40/225  0.5min  0.78s/it
+  [ep7] train 80/225  1.1min  0.79s/it
+  [ep7] train 120/225  1.6min  0.79s/it
+  [ep7] train 160/225  2.1min  0.79s/it
+  [ep7] train 200/225  2.6min  0.79s/it
+Epoch 007/40 train=0.15926 val=0.09875 lr=2.00e-04 3.2min ETA 106min
+        new best -> runs/F_FUSION_OURS/best.pt
+  [ep8] train 40/225  0.5min  0.78s/it
+  [ep8] train 80/225  1.1min  0.79s/it
+  [ep8] train 120/225  1.6min  0.79s/it
+  [ep8] train 160/225  2.1min  0.79s/it
+  [ep8] train 200/225  2.6min  0.79s/it
+Epoch 008/40 train=0.15388 val=0.12692 lr=2.00e-04 3.2min ETA 102min
+  [ep9] train 40/225  0.5min  0.79s/it
+  [ep9] train 80/225  1.1min  0.79s/it
+  [ep9] train 120/225  1.6min  0.79s/it
+  [ep9] train 160/225  2.1min  0.79s/it
+  [ep9] train 200/225  2.6min  0.79s/it
+Epoch 009/40 train=0.15104 val=0.11593 lr=2.00e-04 3.2min ETA 99min
+  [ep10] train 40/225  0.5min  0.79s/it
+  [ep10] train 80/225  1.1min  0.79s/it
+  [ep10] train 120/225  1.6min  0.79s/it
+  [ep10] train 160/225  2.1min  0.79s/it
+  [ep10] train 200/225  2.6min  0.79s/it
+Epoch 010/40 train=0.14745 val=0.10173 lr=2.00e-04 3.2min ETA 96min
+  [ep11] train 40/225  0.5min  0.79s/it
+  [ep11] train 80/225  1.1min  0.79s/it

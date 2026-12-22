@@ -1,0 +1,100 @@
+srun: job 5239896 queued and waiting for resources
+srun: job 5239896 has been allocated resources
+[d7] loading cache results_E/d3_cache_nores.pt
+[d7] test=1352 baseline_psnr=24.1372 (25s)
+[d7] ens5 raw ready (25s)
+[d7] variants=['base', 'tau', 'g8'] gates mean={'base': 0.0, 'tau': 0.126, 'g8': 0.121}
+/home/liuziang/project/ARC-Depth/venv/lib64/python3.9/site-packages/torchvision/models/_utils.py:208: UserWarning: The parameter 'pretrained' is deprecated since 0.13 and may be removed in the future, please use 'weights' instead.
+  warnings.warn(
+/home/liuziang/project/ARC-Depth/venv/lib64/python3.9/site-packages/torchvision/models/_utils.py:223: UserWarning: Arguments other than a weight enum or `None` for 'weights' are deprecated since 0.13 and may be removed in the future. The current behavior is equivalent to passing `weights=AlexNet_Weights.IMAGENET1K_V1`. You can also use `weights=AlexNet_Weights.DEFAULT` to get the most up-to-date weights.
+  warnings.warn(msg)
+Setting up [LPIPS] perceptual loss: trunk [alex], v[0.1], spatial [off]
+Loading model from: /home/liuziang/project/ARC-Depth/venv/lib64/python3.9/site-packages/lpips/weights/v0.1/alex.pth
+[d7] lpips loaded (27s)
+  [25/1352] 32s eta 1701s
+  [50/1352] 33s eta 866s
+  [75/1352] 34s eta 586s
+  [100/1352] 36s eta 446s
+  [125/1352] 37s eta 361s
+  [150/1352] 38s eta 305s
+  [175/1352] 39s eta 264s
+  [200/1352] 40s eta 233s
+  [225/1352] 42s eta 208s
+  [250/1352] 43s eta 189s
+  [275/1352] 44s eta 172s
+  [300/1352] 45s eta 158s
+  [325/1352] 46s eta 146s
+  [350/1352] 48s eta 136s
+  [375/1352] 49s eta 127s
+  [400/1352] 50s eta 119s
+  [425/1352] 51s eta 111s
+  [450/1352] 52s eta 105s
+  [475/1352] 53s eta 99s
+  [500/1352] 55s eta 93s
+  [525/1352] 56s eta 88s
+  [550/1352] 57s eta 83s
+  [575/1352] 58s eta 79s
+  [600/1352] 59s eta 74s
+  [625/1352] 61s eta 70s
+  [650/1352] 62s eta 67s
+  [675/1352] 63s eta 63s
+  [700/1352] 64s eta 60s
+  [725/1352] 65s eta 56s
+  [750/1352] 66s eta 53s
+  [775/1352] 68s eta 50s
+  [800/1352] 69s eta 47s
+  [825/1352] 70s eta 45s
+  [850/1352] 71s eta 42s
+  [875/1352] 72s eta 39s
+  [900/1352] 74s eta 37s
+  [925/1352] 75s eta 35s
+  [950/1352] 76s eta 32s
+  [975/1352] 77s eta 30s
+  [1000/1352] 79s eta 28s
+  [1025/1352] 80s eta 26s
+  [1050/1352] 81s eta 23s
+  [1075/1352] 83s eta 21s
+  [1100/1352] 84s eta 19s
+  [1125/1352] 85s eta 17s
+  [1150/1352] 87s eta 15s
+  [1175/1352] 88s eta 13s
+  [1200/1352] 93s eta 12s
+  [1225/1352] 97s eta 10s
+  [1250/1352] 104s eta 9s
+  [1275/1352] 118s eta 7s
+  [1300/1352] 130s eta 5s
+  [1325/1352] 143s eta 3s
+  [1350/1352] 156s eta 0s
+  [1352/1352] 157s eta 0s
+[d7] psnr       base=24.1372  tau=24.2968 (+0.1597)  g8=24.3021 (+0.1649)
+[d7] ssim       base=0.8719  tau=0.8729 (+0.0010)  g8=0.8730 (+0.0011)
+[d7] lpips      base=0.2076  tau=0.2060 (-0.0016)  g8=0.2059 (-0.0016)
+[d7] edge_psnr  base=22.7833  tau=22.8968 (+0.1135)  g8=22.9014 (+0.1181)
+[d7] grad_sim   base=0.9843  tau=0.9843 (+0.0000)  g8=0.9843 (+0.0000)
+[d7] uiqm       base=0.4127  tau=0.4149 (+0.0022)  g8=0.4149 (+0.0022)
+[d7] uciqe      base=0.3231  tau=0.3243 (+0.0012)  g8=0.3243 (+0.0012)
+[d7] group detail:
+   psnr       coral base=35.3722  tau=37.3907  g8=37.3907
+   psnr       uieb  base=19.8399  tau=20.9952  g8=20.9869
+   psnr       euvp  base=23.7596  tau=23.7291  g8=23.7356
+   ssim       coral base=0.9874  tau=0.9883  g8=0.9883
+   ssim       uieb  base=0.8519  tau=0.8716  g8=0.8717
+   ssim       euvp  base=0.8662  tau=0.8658  g8=0.8659
+   lpips      coral base=0.0179  tau=0.0154  g8=0.0154
+   lpips      uieb  base=0.2013  tau=0.1763  g8=0.1764
+   lpips      euvp  base=0.2198  tau=0.2201  g8=0.2200
+   edge_psnr  coral base=33.2494  tau=34.4157  g8=34.4157
+   edge_psnr  uieb  base=19.4162  tau=20.5568  g8=20.5488
+   edge_psnr  euvp  base=22.3839  tau=22.3550  g8=22.3609
+   grad_sim   coral base=0.9993  tau=0.9993  g8=0.9993
+   grad_sim   uieb  base=0.9921  tau=0.9923  g8=0.9923
+   grad_sim   euvp  base=0.9828  tau=0.9828  g8=0.9828
+   uiqm       coral base=0.4092  tau=0.4159  g8=0.4159
+   uiqm       uieb  base=0.2584  tau=0.2825  g8=0.2822
+   uiqm       euvp  base=0.4244  tau=0.4248  g8=0.4247
+   uciqe      coral base=0.2826  tau=0.2874  g8=0.2874
+   uciqe      uieb  base=0.3293  tau=0.3440  g8=0.3441
+   uciqe      euvp  base=0.3251  tau=0.3251  g8=0.3251
+[d7] saved results_E/d7_metric_full.json
+[d7] saved results_E/d7_metric_full.npz
+[d7] saved results_E/d7_metric_full.csv

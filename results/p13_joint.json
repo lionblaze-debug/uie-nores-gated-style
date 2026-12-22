@@ -1,0 +1,67 @@
+{
+  "tag": "p13_joint",
+  "n": 1352,
+  "open": 170,
+  "tau": 0.8,
+  "base": {
+    "pooled": 24.137013020600087,
+    "groups": {
+      "coral": 35.37166984661205,
+      "uieb": 19.839636834819665,
+      "euvp": 23.75947044314809
+    }
+  },
+  "ungated": {
+    "pooled": 24.033908445806897,
+    "groups": {
+      "coral": 35.44241219597894,
+      "uieb": 20.70901870727539,
+      "euvp": 23.572752776518904
+    }
+  },
+  "gated": {
+    "pooled": 24.16973758801906,
+    "groups": {
+      "coral": 35.44241219597894,
+      "uieb": 20.669963568783878,
+      "euvp": 23.730126121848244
+    }
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "loss": 0.05243325173772501,
+      "style": 0.05243325173772501,
+      "anchor": 0.0
+    },
+    {
+      "epoch": 2,
+      "loss": 0.05087332203160992,
+      "style": 0.05087332203160992,
+      "anchor": 0.0
+    }
+  ],
+  "args": {
+    "data": "/project/liuziang/datasets/enhance/enhance_dataset",
+    "ckpt": "runs/F_nores/best.pt",
+    "style_ckpt": "results_E/p9_protect_heads.pt",
+    "style_name": "neg",
+    "norm_ckpt": "results_E/d5_nores_heads.pt",
+    "d6_npz": "results_E/d6_nores.npz",
+    "out_dir": "runs/P13_joint",
+    "out_json": "results_E/p13_joint.json",
+    "npz": "results_E/p13_joint.npz",
+    "epochs": 2,
+    "batch": 16,
+    "crop": 256,
+    "lr_dec": 2e-05,
+    "lr_style": 0.0001,
+    "anchor": 0.2,
+    "workers": 4,
+    "tau": 0.8,
+    "seed": 42,
+    "device": "cuda",
+    "max_steps": 0,
+    "skip_test": false
+  }
+}

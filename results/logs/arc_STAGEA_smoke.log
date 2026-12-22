@@ -1,0 +1,12 @@
+[stageA] subset=4 {'coral': 1, 'uieb': 1, 'euvp': 2} protocols=['full', 'crop'] device=cpu
+[model] FineSSM head ch=48 grid=16 state=16 expand=1 residual=False deg=True colour_op=full3x3 freq=False gate=False fadapter=False dcnres=off (inference returns J only)
+[stageA] ckpt=runs/F_nores/best.pt params=1.902M film=finessm
+[stageA] full  base       pooled=24.7514 groups={'coral': 35.4573, 'uieb': 12.2265, 'euvp': 25.6609} (6.9s)
+[stageA] full  fdfef_off  pooled=20.8134 groups={'coral': 24.0185, 'uieb': 13.5866, 'euvp': 22.8242} (4.2s)
+[stageA] full  ssm_off    pooled=24.1723 groups={'coral': 35.2793, 'uieb': 12.2745, 'euvp': 24.5678} (3.4s)
+[stageA] full  both_off   pooled=21.3170 groups={'coral': 24.921, 'uieb': 13.5007, 'euvp': 23.4231} (2.0s)
+[stageA] crop  base       pooled=26.1780 groups={'coral': 34.8453, 'uieb': 18.5452, 'euvp': 25.6609} (0.6s)
+[stageA] crop  fdfef_off  pooled=23.0284 groups={'coral': 22.2946, 'uieb': 24.1708, 'euvp': 22.8242} (0.5s)
+[stageA] crop  ssm_off    pooled=25.7481 groups={'coral': 35.0286, 'uieb': 18.8282, 'euvp': 24.5678} (0.3s)
+[stageA] crop  both_off   pooled=23.5073 groups={'coral': 23.2354, 'uieb': 23.9475, 'euvp': 23.4231} (0.2s)
+[stageA] done in 18s -> results_E/stagea_smoke.json

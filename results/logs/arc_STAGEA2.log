@@ -1,0 +1,66 @@
+srun: job 5247968 queued and waiting for resources
+srun: job 5247968 has been allocated resources
+[a2] train=1150 test=283 device=cuda
+[model] FineSSM head ch=48 grid=16 state=16 expand=1 residual=False deg=True colour_op=full3x3 freq=False gate=False fadapter=False dcnres=off (inference returns J only)
+[a2] ckpt=runs/F_nores/best.pt params=1.902M film=finessm
+  [train] 40/1150 73s (1.82s/img) eta 2016s
+  [train] 80/1150 143s (1.79s/img) eta 1917s
+  [train] 120/1150 214s (1.79s/img) eta 1839s
+  [train] 160/1150 285s (1.78s/img) eta 1762s
+  [train] 200/1150 355s (1.78s/img) eta 1688s
+  [train] 240/1150 426s (1.78s/img) eta 1616s
+  [train] 280/1150 477s (1.70s/img) eta 1481s
+  [train] 320/1150 514s (1.61s/img) eta 1332s
+  [train] 360/1150 546s (1.52s/img) eta 1198s
+  [train] 400/1150 594s (1.49s/img) eta 1114s
+  [train] 440/1150 620s (1.41s/img) eta 1000s
+  [train] 480/1150 695s (1.45s/img) eta 969s
+  [train] 520/1150 794s (1.53s/img) eta 962s
+  [train] 560/1150 831s (1.48s/img) eta 875s
+  [train] 600/1150 839s (1.40s/img) eta 770s
+  [train] 640/1150 848s (1.32s/img) eta 676s
+  [train] 680/1150 856s (1.26s/img) eta 592s
+  [train] 720/1150 865s (1.20s/img) eta 516s
+  [train] 760/1150 873s (1.15s/img) eta 448s
+  [train] 800/1150 882s (1.10s/img) eta 386s
+  [train] 840/1150 890s (1.06s/img) eta 329s
+  [train] 880/1150 899s (1.02s/img) eta 276s
+  [train] 920/1150 907s (0.99s/img) eta 227s
+  [train] 960/1150 916s (0.95s/img) eta 181s
+  [train] 1000/1150 925s (0.92s/img) eta 139s
+  [train] 1040/1150 934s (0.90s/img) eta 99s
+  [train] 1080/1150 943s (0.87s/img) eta 61s
+  [train] 1120/1150 952s (0.85s/img) eta 26s
+  [test] 40/283 71s (1.78s/img) eta 433s
+  [test] 80/283 141s (1.76s/img) eta 357s
+  [test] 120/283 175s (1.46s/img) eta 238s
+  [test] 160/283 235s (1.47s/img) eta 181s
+  [test] 200/283 245s (1.23s/img) eta 102s
+  [test] 240/283 254s (1.06s/img) eta 45s
+  [test] 280/283 263s (0.94s/img) eta 3s
+[a2] cache done in 1223s feat_dim=556
+[a2] fit=977 hold=173 by_group_hold={'coral': 38, 'uieb': 45, 'euvp': 90}
+[a2] holdout base weighted=24.3887 groups={'coral': 35.5489, 'uieb': 20.7909, 'euvp': 23.9634}
+[a2] mse          wd=0.0001 ep= 10 hold_sel=14.1665 (base 24.3887) d_coral=+0.634 d_uieb=+1.315 d_euvp=-0.391 ok=False
+[a2] mse          wd=0.001 ep= 10 hold_sel=14.1666 (base 24.3887) d_coral=+0.634 d_uieb=+1.315 d_euvp=-0.391 ok=False
+[a2] pmse         wd=0.0001 ep=  6 hold_sel=14.3852 (base 24.3887) d_coral=+0.756 d_uieb=+0.834 d_euvp=-0.114 ok=False
+[a2] pmse         wd=0.001 ep=  6 hold_sel=14.3852 (base 24.3887) d_coral=+0.756 d_uieb=+0.834 d_euvp=-0.114 ok=False
+[a2] gated_mse    wd=0.0001 ep=  8 hold_sel=14.2246 (base 24.3887) d_coral=+0.367 d_uieb=+1.224 d_euvp=-0.301 ok=False
+[a2] gated_mse    wd=0.001 ep=  8 hold_sel=14.2246 (base 24.3887) d_coral=+0.367 d_uieb=+1.224 d_euvp=-0.301 ok=False
+[a2] gated_pmse   wd=0.0001 ep=  2 hold_sel=14.3323 (base 24.3887) d_coral=+0.378 d_uieb=+0.494 d_euvp=-0.125 ok=False
+[a2] gated_pmse   wd=0.001 ep=  2 hold_sel=14.3323 (base 24.3887) d_coral=+0.378 d_uieb=+0.494 d_euvp=-0.125 ok=False
+[a2] CHOSEN variant=pmse wd=0.001 hold_sel=14.3852 base 24.3887
+[a2] test oracle per-image affine (moments, unclamped) pooled=29.9325 {'coral': 37.6915, 'uieb': 28.517, 'euvp': 26.1976}
+[a2] test moments base pooled=25.3627 {'coral': 35.373, 'uieb': 19.84, 'euvp': 23.286} | head pooled=25.8297 {'coral': 36.337, 'uieb': 20.852, 'euvp': 23.042}
+  [test] 40/283 70s eta 428s
+  [test] 80/283 139s eta 352s
+  [test] 120/283 173s eta 234s
+  [test] 160/283 231s eta 178s
+  [test] 200/283 241s eta 100s
+  [test] 240/283 249s eta 45s
+  [test] 280/283 258s eta 3s
+[a2] TEST actual base=25.3627 {'coral': 35.373, 'uieb': 19.84, 'euvp': 23.286} head=25.8379 {'coral': 36.354, 'uieb': 20.86, 'euvp': 23.045} delta=+0.4752
+[a2] cache -> results_E/stagea2_cache.pt
+[a2] head -> results_E/stagea2_global_heads.pt
+[a2] npz -> results_E/stagea2_global.npz
+[a2] done in 1485s -> results_E/stagea2_global.json

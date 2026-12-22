@@ -1,0 +1,68 @@
+srun: job 5231609 queued and waiting for resources
+srun: job 5231609 has been allocated resources
+[D3FULL_dcnres] start 2026-12-20 12:34:57 host=g0102 gpu=Tesla V100-SXM2-16GB
+[model] FineSSM head ch=48 grid=16 state=16 expand=1 residual=False deg=True colour_op=full3x3 freq=False gate=False fadapter=False dcnres=on (inference returns J only)
+[d3full] full_dcnres train=2899 test=1352 device=cuda
+  [collect train train] 100/2899 (301s)
+  [collect train train] 200/2899 (601s)
+  [collect train train] 300/2899 (903s)
+  [collect train train] 400/2899 (1205s)
+  [collect train train] 500/2899 (1505s)
+  [collect train train] 600/2899 (1786s)
+  [collect train train] 700/2899 (1988s)
+  [collect train train] 800/2899 (2142s)
+  [collect train train] 900/2899 (2323s)
+  [collect train train] 1000/2899 (2513s)
+  [collect train train] 1100/2899 (2741s)
+  [collect train train] 1200/2899 (3168s)
+  [collect train train] 1300/2899 (3415s)
+  [collect train train] 1400/2899 (3465s)
+  [collect train train] 1500/2899 (3514s)
+  [collect train train] 1600/2899 (3564s)
+  [collect train train] 1700/2899 (3613s)
+  [collect train train] 1800/2899 (3663s)
+  [collect train train] 1900/2899 (3712s)
+  [collect train train] 2000/2899 (3762s)
+  [collect train train] 2100/2899 (3811s)
+  [collect train train] 2200/2899 (3860s)
+  [collect train train] 2300/2899 (3911s)
+  [collect train train] 2400/2899 (3961s)
+  [collect train train] 2500/2899 (4010s)
+  [collect train train] 2600/2899 (4063s)
+  [collect train train] 2700/2899 (4116s)
+  [collect train train] 2800/2899 (4170s)
+  [collect train train] 2899/2899 (4220s)
+  [collect test test] 100/1352 (49s)
+  [collect test test] 200/1352 (99s)
+  [collect test test] 300/1352 (148s)
+  [collect test test] 400/1352 (197s)
+  [collect test test] 500/1352 (247s)
+  [collect test test] 600/1352 (296s)
+  [collect test test] 700/1352 (346s)
+  [collect test test] 800/1352 (395s)
+  [collect test test] 900/1352 (444s)
+  [collect test test] 1000/1352 (497s)
+  [collect test test] 1100/1352 (550s)
+  [collect test test] 1200/1352 (619s)
+  [collect test test] 1300/1352 (849s)
+  [collect test test] 1352/1352 (1008s)
+[d3full] baseline FULL test PSNR 24.170 (coral 35.513, uieb 19.887, euvp 23.785)
+[d3full] fit=2610 holdout=289
+  [full_dcnres mlp] ep10 holdout_full 25.818 (best 25.818@10) gate_mean=1.000 (26s)
+  [full_dcnres mlp] ep20 holdout_full 25.987 (best 25.987@20) gate_mean=1.000 (51s)
+  [full_dcnres mlp] ep30 holdout_full 25.958 (best 25.987@20) gate_mean=1.000 (76s)
+  [full_dcnres mlp] ep40 holdout_full 25.939 (best 25.987@20) gate_mean=1.000 (102s)
+[d3full] full_dcnres mlp  FULL test 24.157 vs_base -0.0126 CI[-0.0701,+0.0420] p=0.686 {'coral': 1.69, 'uieb': 0.722, 'euvp': -0.174} gate={'coral': 1.0, 'uieb': 1.0, 'euvp': 1.0}
+  [full_dcnres gate] ep10 holdout_full 25.800 (best 25.800@10) gate_mean=1.000 (25s)
+  [full_dcnres gate] ep16 holdout_full 25.934 (best 25.934@16) gate_mean=0.774 (41s)
+  [full_dcnres gate] ep18 holdout_full 25.764 (best 25.934@16) gate_mean=0.404 (46s)
+  [full_dcnres gate] ep20 holdout_full 25.930 (best 25.934@16) gate_mean=0.412 (51s)
+  [full_dcnres gate] ep30 holdout_full 26.016 (best 26.016@30) gate_mean=0.256 (77s)
+  [full_dcnres gate] ep40 holdout_full 25.931 (best 26.016@30) gate_mean=0.260 (103s)
+[d3full] full_dcnres gate FULL test 24.190 vs_base +0.0201 CI[-0.0431,+0.0794] p=0.517 {'coral': 1.722, 'uieb': 0.904, 'euvp': -0.152} gate={'coral': 0.17, 'uieb': 0.54, 'euvp': 0.16}
+[d3full] saved heads /project/liuziang/ARC-Depth/phys_head/results_E/gated_style_full_dcnres_heads.pt
+[d3full] saved /project/liuziang/ARC-Depth/phys_head/results_E/gated_style_full_dcnres_per_image.npz
+[d3full] saved /project/liuziang/ARC-Depth/phys_head/results_E/gated_style_full_dcnres.json
+[D3FULL_dcnres] exit=0 2026-12-20 14:05:48
+-rw-r--r-- 1 liuziang liuziang  5302 Dec 20 14:05 /project/liuziang/ARC-Depth/phys_head/results_E/gated_style_full_dcnres.json
+-rw-r--r-- 1 liuziang liuziang 35134 Dec 20 14:05 /project/liuziang/ARC-Depth/phys_head/results_E/gated_style_full_dcnres_per_image.npz
