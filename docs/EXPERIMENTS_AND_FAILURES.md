@@ -161,5 +161,14 @@ Full detail in `docs/uvmulti_temporal_exploration.md`; artifacts under
   temporal proximity (loss 1.0 vs 2.2) but features add nothing over colour
   statistics. S1 stopped; P14 stays final. See
   `docs/uvmulti_temporal_exploration.md`, `results/uvmulti/s0_*`.
+- S0b second chance + frozen NORES degradation head `U` (job 5327912, 48
+  train videos / 54 total, 8640 frames): color_stats well8 0.841, U 0.553,
+  U+color 0.625, enc_time 0.057, enc_shuf 0.795, U+color+time 0.660,
+  U+color+shuf 0.842, enc_sup 0.764. Time over deg+color adds only +0.036
+  (gate 0.05; val and within-video R² both drop). Only `instab ρ` flagged
+  (0.606–0.676) but test R² −4.15 and within-video R² −3.34; within-video
+  color_stats ρ 0.42/0.35/0.44 already. Far-frame `enc_shuf` learns video-level
+  appearance style, not temporal dynamics. S0b fails its gates; line closed,
+  P14 stays final. Results `results/uvmulti/s0b_*`.
 - Conclusion: no positive evidence yet that temporal learning transfers to
   EUVP/UIEB single-frame models; P14 stays final.

@@ -113,8 +113,13 @@ per-image PSNR (computed with the HPC protocol). Individual strips are under
   but the absolute 20.03 still trails the 8-video center 20.12. A temporal
   self-supervised degradation-prior probe (S0) also failed: temporal InfoNCE
   features predict per-frame degradation attributes worse than colour stats
-  (0.540 vs 0.836 test R² on well-conditioned targets). Not used in the final
-  model — see `docs/uvmulti_temporal_exploration.md`.
+  (0.540 vs 0.836 test R² on well-conditioned targets). A second-chance S0b
+  with the frozen NORES degradation head and 48 training videos confirmed it:
+  adjacent-frame InfoNCE adds only +0.036 R² over degradation-head+colour
+  (gate 0.05) and is worse than colour alone; the only strong SSL feature is
+  far-frame within-video InfoNCE (video-level appearance style, ties colour
+  stats). Not used in the final model — see
+  `docs/uvmulti_temporal_exploration.md`.
 
 ## Repository Layout
 

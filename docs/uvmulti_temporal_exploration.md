@@ -242,6 +242,47 @@ any encoder (R² < 0). Per the gate, S1 is stopped; P14 stays final. Summary
 `results/uvmulti/s0_summary.md`, results `results/uvmulti/s0_results.json`,
 `results/uvmulti/s0_attrs.npz`, script `scripts/uvmulti/s0_temporal_degradation_probe.py`.
 
+## S0b: second chance + existing NORES degradation head (job 5327912)
+
+Setup: 48 train videos (+ 3 val / 3 test = 54 videos × 160 = 8640 frames;
+32 extra train videos streamed from a tar on HPC to avoid the 500k inode
+quota). Added frozen NORES degradation-head features `U` (`deg_stem → deg_ssm
+→ deg_norm`, 48ch mean+std = 96-d), online low-res (96×160 Farneback)
+`temporal_instability`, and Spearman / within-video metrics besides R².
+Encoders: 0.9M CNN, adjacent-frame InfoNCE (`enc_time`), far-frame control
+(`enc_shuf`, |Δt|≥40), random, supervised reference (2 seeds), each 3 seeds
+for InfoNCE.
+
+| method (test R², held-out videos) | macro12 | val macro12 | well8 | well8 val | well8 ρ | instab ρ |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| color_stats | 0.161 | 0.726 | **0.841** | 0.737 | **0.954** | 0.128 |
+| U_deghead | −0.023 | 0.660 | 0.553 | 0.681 | 0.896 | −0.318 |
+| U+color | 0.133 | 0.710 | 0.625 | 0.752 | 0.888 | −0.048 |
+| enc_shuf_mean | 0.266 | 0.729 | 0.795 | 0.706 | 0.882 | 0.118 |
+| enc_time_mean | −1.055 | 0.424 | **0.057** | 0.460 | 0.794 | 0.606 |
+| U+color+time | 0.162 | 0.669 | 0.660 | 0.737 | 0.857 | 0.238 |
+| U+color+shuf | **0.517** | **0.896** | **0.842** | **0.914** | 0.916 | −0.170 |
+| enc_sup_mean | 0.366 | 0.715 | 0.764 | 0.725 | 0.904 | −0.196 |
+
+- Gates: temporal adds over deg+color +0.036 (< 0.05) FAIL; time − color
+  −0.785; time − shuf −0.738. Only `instab_predictable` flags true (best ρ
+  0.676), but it is ρ-driven: test R² −4.15, within-video R² −3.34, and
+  within-video color_stats already get ρ 0.42/0.35/0.44 and R² 0.41. Instability
+  target scale shifts across splits (train std 0.0050 → test 0.0012), so the
+  ρ mostly ranks the 3 test videos.
+- U alone is weaker than color (0.553 vs 0.841; within-video R² 0.490 vs
+  0.639); U+color is worse than color (0.625; within 0.286) because the 96-d
+  frozen U overfits 48 training videos in a linear probe. Adding time over
+  U+color gives +0.036 only and lowers val / within-video R².
+- Far-frame `enc_shuf` is the only strong SSL feature (0.795); U+color+shuf
+  ties color on well8 (+0.001, frame-bootstrap CI [−0.005,+0.007], within-video
+  0.534 < 0.639) while its macro12 gain (0.161 → 0.517) comes from ill-
+  conditioned targets (contrast_log, res_luma_rms). It encodes video-level
+  appearance style, not frame-to-frame temporal dynamics.
+- S0b still does not justify S1; temporal line closed, P14 remains final.
+  Summary `results/uvmulti/s0b_summary.md`, `results/uvmulti/s0b_results.json`,
+  `s0b_attrs.npz`, script `scripts/uvmulti/s0b_temporal_prior_probe.py`.
+
 ## Implications for EUVP / UIEB
 
 No positive evidence yet that temporal learning can be transferred to EUVP or
