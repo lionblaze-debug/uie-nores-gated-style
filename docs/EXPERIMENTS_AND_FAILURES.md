@@ -200,3 +200,54 @@ test needs stronger LR/longer full-backbone phase (or anchor-only on EUVP)
 plus re-fitting the P14 style heads on the new backbone.
 Artifacts: `results/backbone_staged/{history.json,test_summary.json,compare.json,test_pred_metrics.npz}`,
 `scripts/finetune_backbone_staged.py`, `scripts/run_staged_unfreeze*.sbatch`.
+
+## 11. Staged backbone unfreeze v2 (stronger LR, longer full-backbone phase, EUVP-only floor gate)
+
+Follow-up to §10: v1 was safe but tiny (+0.016), so v2 raises the backbone
+learning rate and time budget and moves the anchor off 88%-weight EUVP onto a
+guardrail. Recipe (`scripts/finetune_backbone_staged.py`,
+`scripts/run_staged_unfreeze_v2.sbatch`, job 5336850, 30 ep, 6207 s train,
+1h59m): phase ratio 3/5/12 -> head only ep1-5, +enc3/ssm (mid) ep6-12,
++enc1/enc2 (early) ep13-30; group LR 1e-4 / 5e-5 / 2.5e-5 cosine to 2e-6;
+sampling as before (uieb/euvp/coral 0.0658/0.8794/0.0548, 16x48@256 +
+12x12@512 per epoch); output anchor on EUVP only, weight 0.2; EMA 0.99.
+EUVP floor gate: an epoch is eligible to become best only if its EMA val
+EUVP >= step0 EUVP - 0.03 (else fallback to best eligible and record
+`euvp_ok=0`). step0 val weighted 24.3933 (coral 35.043 / UIEB 20.426 /
+EUVP 24.027).
+
+Trajectory: EMA val weighted rose to 24.4188 by ep4 (head-only), then plateaued
+at 24.39-24.42 through the mid and early phases; the EUVP floor gate fired at
+ep21-23 (EUVP 23.995-23.997), and the run ended at best ep30 val 24.4189
+(coral 35.367 / UIEB 20.849 / EUVP 24.005; raw 24.4198). `best_euvp_floor_ok=True`.
+
+Full-res test 1352 (base 24.1371, P14 24.3299, v1 24.1533):
+
+| Model | PSNR | vs base | coral | UIEB | EUVP | macro | SSIM |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| base (NORES) | 24.1371 | — | 35.372 | 19.840 | 23.760 | 26.3237 | 0.87191 |
+| v1 (20 ep) | 24.1533 | +0.0162 | 35.380 | 19.957 | 23.769 | 26.3686 | 0.87194 |
+| **v2 backbone** | **24.2131** | **+0.0760 [+0.0402,+0.1127]** | 35.790 | 20.383 | 23.779 | 26.6507 | 0.87211 |
+| v2 + frozen P14 heads+TTA+gate (job 5336882) | 24.3338 | +0.1967 | 37.363 | 21.168 | 23.760 | 27.4303 | 0.87299 |
+| P14 (incumbent) | 24.3299 | +0.1928 | 37.530 | 21.118 | 23.749 | 27.4654 | 0.87335 |
+
+- v2 vs v1: **+0.0598 [+0.0295,+0.0922]**; vs P14: −0.1169 [−0.1735,−0.0602].
+- Group deltas vs base: coral **+0.418**, UIEB **+0.543**, EUVP +0.020.
+  The improvement is concentrated in UIEB and coral; EUVP (88% of test weight)
+  is nearly unchanged, so the weighted gain is +0.076.
+- Re-applying the frozen P14 style heads/TTA/gate to the v2 backbone yields
+  **24.3338**, vs P14 24.3299: +0.0039 CI [−0.0323,+0.0406] (tie by the
+  promotion rule), macro 27.4303 vs 27.4654 (−0.035) -> P14 stays under the
+  tie-break. Per-group vs P14: coral −0.167, UIEB +0.050, EUVP +0.011.
+  Other v2+head metrics vs its base: SSIM +0.00089, LPIPS −0.00064, edge-PSNR
+  +0.0956, UIQM +0.00245, UCIQE +0.00138.
+- Reading: relaxing the freeze constraint does unlock real backbone gains
+  (v2 clears the +0.05 threshold with CI > 0 and +0.33 macro), but the gains
+  are mostly outside EUVP and are largely absorbed by the frozen style heads;
+  the domain-gate/style-head stack (P14) still sums to the best weighted and
+  macro score. If this line continues, the next step is direction 3/4 (stronger
+  backbone / stronger teacher distillation) and re-fitting style heads on the
+  v2 backbone rather than stacking the frozen P14 heads.
+Artifacts: `results/backbone_staged/staged2/{history.json,test_summary.json,compare.json,test_pred_metrics.npz,staged2_p14_frozen.json,staged2_p14_frozen.npz,arc_STAGED2.log,arc_STG2P14.log}`,
+`scripts/finetune_backbone_staged.py`, `scripts/run_staged_unfreeze_v2*.sbatch`,
+`scripts/run_staged2_p14eval.sbatch`.

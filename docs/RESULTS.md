@@ -404,3 +404,27 @@ Reading:
 Artifacts: `results/uieb_replay_{A,B}_{summary,history}.json`,
 `results/uieb_replay_{A,B}_test_pred.npz`, `results/uieb_replay_*_train.log`,
 `scripts/finetune_uieb_replay.py`, `scripts/run_uieb_replay_{A,B}.sbatch`.
+
+## Staged backbone unfreeze v2 (2026-12-24, 1352 test)
+
+Backbone-only retrain from `runs/F_nores/best.pt` (1.902M): 30 ep, phase split
+3/5/12, LR head/mid/early 1e-4/5e-5/2.5e-5 cosine to 2e-6, EUVP-only anchor
+0.2, EUVP val floor gate -0.03, EMA 0.99. Full-res 1352 test:
+
+| Model | PSNR | vs base (paired CI) | coral | UIEB | EUVP | macro | SSIM |
+| --- | ---: | --- | ---: | ---: | ---: | ---: | ---: |
+| NORES base | 24.1371 | — | 35.372 | 19.840 | 23.760 | 26.3237 | 0.87191 |
+| staged v1 (20 ep) | 24.1533 | +0.0162 [+0.0075,+0.0250] | 35.380 | 19.957 | 23.769 | 26.3686 | 0.87194 |
+| **staged v2 backbone** | **24.2131** | **+0.0760 [+0.0402,+0.1127]** | 35.790 | 20.383 | 23.779 | 26.6507 | 0.87211 |
+| v2 + frozen P14 heads+TTA+gate | 24.3338 | +0.1967 | 37.363 | 21.168 | 23.760 | 27.4303 | 0.87299 |
+| **P14 (final)** | **24.3299** | +0.1928 | 37.530 | 21.118 | 23.749 | 27.4654 | 0.87335 |
+
+- v2 vs v1: +0.0598 [+0.0295,+0.0922]; v2 vs P14: -0.1169 [-0.1735,-0.0602].
+- v2 + frozen P14 heads vs P14: +0.0039 [-0.0323,+0.0406] (weighted tie);
+  macro -0.0350 -> P14 stays incumbent under the tie-break rule.
+- v2 gains are UIEB (+0.543) and coral (+0.418); EUVP +0.020. EUVP floor gate
+  fired at ep21-23; selected best ep30 is eligible (`euvp_ok=1`).
+
+Artifacts: `results/backbone_staged/staged2/`, `docs/EXPERIMENTS_AND_FAILURES.md` §11,
+`scripts/finetune_backbone_staged.py`, `scripts/run_staged_unfreeze_v2*.sbatch`,
+`scripts/run_staged2_p14eval.sbatch`.

@@ -1,0 +1,48 @@
+[stg2p14] start 2026-12-24 01:32:41 host=g0020 gpu=Tesla V100-SXM2-16GB
+[model] FineSSM head ch=48 grid=16 state=16 expand=1 residual=False deg=True colour_op=full3x3 freq=False gate=False fadapter=False dcnres=off (inference returns J only)
+[p14m] heads keys: c42=['mlp', 'gate'] c123=['mlp', 'gate'] cex=['basis', 'wide', 'pca', 'rel', 'xm', 'xs', 'd_in'] cd5=['mse', 'rel2', 'xm', 'xs', 'd_in', 'extra_mean', 'extra_std', 'best_tau'] cp9=['neg', 'delta', 'easy', 'comb']
+Setting up [LPIPS] perceptual loss: trunk [alex], v[0.1], spatial [off]
+/home/liuziang/project/ARC-Depth/venv/lib64/python3.9/site-packages/torchvision/models/_utils.py:208: UserWarning: The parameter 'pretrained' is deprecated since 0.13 and may be removed in the future, please use 'weights' instead.
+  warnings.warn(
+/home/liuziang/project/ARC-Depth/venv/lib64/python3.9/site-packages/torchvision/models/_utils.py:223: UserWarning: Arguments other than a weight enum or `None` for 'weights' are deprecated since 0.13 and may be removed in the future. The current behavior is equivalent to passing `weights=AlexNet_Weights.IMAGENET1K_V1`. You can also use `weights=AlexNet_Weights.DEFAULT` to get the most up-to-date weights.
+  warnings.warn(msg)
+Loading model from: /home/liuziang/project/ARC-Depth/venv/lib64/python3.9/site-packages/lpips/weights/v0.1/alex.pth
+[p14m] test=1352 open=170 (4s)
+  [50/1352] 57s eta 1495s
+  [100/1352] 107s eta 1337s
+  [150/1352] 155s eta 1246s
+  [200/1352] 205s eta 1178s
+  [250/1352] 254s eta 1119s
+  [300/1352] 304s eta 1067s
+  [350/1352] 354s eta 1013s
+  [400/1352] 403s eta 960s
+  [450/1352] 452s eta 907s
+  [500/1352] 501s eta 854s
+  [550/1352] 551s eta 803s
+  [600/1352] 600s eta 752s
+  [650/1352] 650s eta 702s
+  [700/1352] 699s eta 651s
+  [750/1352] 748s eta 601s
+  [800/1352] 797s eta 550s
+  [850/1352] 846s eta 499s
+  [900/1352] 894s eta 449s
+  [950/1352] 946s eta 400s
+  [1000/1352] 999s eta 352s
+  [1050/1352] 1053s eta 303s
+  [1100/1352] 1107s eta 254s
+  [1150/1352] 1158s eta 203s
+  [1200/1352] 1252s eta 159s
+  [1250/1352] 1435s eta 117s
+  [1300/1352] 1817s eta 73s
+  [1350/1352] 2196s eta 3s
+  [1352/1352] 2212s eta 0s
+[p14m] psnr      base=24.21309 tta=24.23632 final=24.33380 d(base)=+0.12071 CI=[+0.07190,+0.16731] p=0.0000 groups={'coral': 37.3631, 'uieb': 21.168, 'euvp': 23.7599}
+[p14m] ssim      base=0.87211 tta=0.87247 final=0.87299 d(base)=+0.00089 CI=[+0.00018,+0.00154] p=0.0147 groups={'coral': 0.9887, 'uieb': 0.8726, 'euvp': 0.8658}
+[p14m] lpips     base=0.20839 tta=0.20866 final=0.20775 d(base)=-0.00064 CI=[-0.00129,+0.00001] p=0.0526 groups={'coral': 0.0162, 'uieb': 0.1741, 'euvp': 0.2222}
+[p14m] edge_psnr base=22.83567 tta=22.85865 final=22.93122 d(base)=+0.09556 CI=[+0.05067,+0.13795] p=0.0000 groups={'coral': 34.3722, 'uieb': 20.852, 'euvp': 22.3748}
+[p14m] grad_sim  base=0.98427 tta=0.98433 final=0.98432 d(base)=+0.00005 CI=[+0.00002,+0.00008] p=0.0022 groups={'coral': 0.9993, 'uieb': 0.9929, 'euvp': 0.9827}
+[p14m] uiqm      base=0.41234 tta=0.41234 final=0.41479 d(base)=+0.00245 CI=[+0.00207,+0.00287] p=0.0000 groups={'coral': 0.4196, 'uieb': 0.2879, 'euvp': 0.424}
+[p14m] uciqe     base=0.32132 tta=0.32125 final=0.32270 d(base)=+0.00138 CI=[+0.00103,+0.00173] p=0.0000 groups={'coral': 0.2885, 'uieb': 0.3433, 'euvp': 0.3233}
+[p14m] saved results_E/staged2_p14_frozen.npz
+[p14m] saved results_E/staged2_p14_frozen.json (2219s)
+[stg2p14] exit=0 2026-12-24 02:09:51

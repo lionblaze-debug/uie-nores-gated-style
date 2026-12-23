@@ -88,7 +88,10 @@ def main() -> None:
     ap.add_argument("--ckpt", type=Path, required=True)
     ap.add_argument("--out", type=Path, required=True)
     ap.add_argument("--epochs", type=int, default=20)
-    ap.add_argument("--stage-epochs", default="5,7", help="phase1,phase2 epochs; rest=phase3")
+    ap.add_argument("--stage-epochs", default=None,
+                    help="explicit phase1,phase2 epoch counts; rest=phase3")
+    ap.add_argument("--phase-ratio", default="3,5,12",
+                    help="phase1,phase2,phase3 ratios when --stage-epochs is unset")
     ap.add_argument("--steps-small", type=int, default=16, help="256-crop steps per epoch")
     ap.add_argument("--steps-large", type=int, default=12, help="512-crop steps per epoch")
     ap.add_argument("--batch-small", type=int, default=48)
@@ -106,6 +109,8 @@ def main() -> None:
     ap.add_argument("--anchor-w", type=float, default=0.5)
     ap.add_argument("--anchor-groups", default="euvp,coral")
     ap.add_argument("--anchor-w-uieb", type=float, default=0.0)
+    ap.add_argument("--euvp-floor-tol", type=float, default=-1.0,
+                    help="if >=0, best checkpoint must keep selected val EUVP >= step0 - tol")
     ap.add_argument("--ema", type=float, default=0.995)
     ap.add_argument("--select", choices=["ema", "raw"], default="ema")
     ap.add_argument("--workers", type=int, default=6)
@@ -130,11 +135,21 @@ def main() -> None:
         anchor_w_by_gid[g] = 0.0
     anchor_ids = [i for i, g in enumerate(MIX_ORDER) if anchor_w_by_gid[g] > 0]
 
-    st = [int(x) for x in args.stage_epochs.split(",")]
-    e1 = max(0, st[0])
-    e2 = max(e1, st[0] + (st[1] if len(st) > 1 else 0))
+    if args.stage_epochs:
+        st = [int(x) for x in args.stage_epochs.split(",")]
+        e1 = max(0, st[0])
+        e2 = max(e1, st[0] + (st[1] if len(st) > 1 else 0))
+    else:
+        pr = [float(x) for x in args.phase_ratio.split(",")]
+        if len(pr) != 3 or sum(pr) <= 0:
+            raise SystemExit("--phase-ratio needs 3 non-negative ratios")
+        pr = [x / sum(pr) for x in pr]
+        e1 = max(1, int(math.floor(args.epochs * pr[0] + 0.5)))
+        e2 = max(e1 + 1, int(math.floor(args.epochs * (pr[0] + pr[1]) + 0.5)))
+        e2 = min(e2, args.epochs)
     print(f"[staged] mix uieb/euvp/coral={['%.4f' % m for m in mix]} lr={args.lr} "
-          f"anchor={anchor_w_by_gid} stages=({e1},{e2})/{args.epochs} "
+          f"anchor={anchor_w_by_gid} euvp_floor_tol={args.euvp_floor_tol} "
+          f"stages=({e1},{e2})/{args.epochs} "
           f"crops={args.crop_small}x{args.batch_small} x{args.steps_small} + "
           f"{args.crop_large}x{args.batch_large} x{args.steps_large} ema={args.ema}",
           flush=True)
@@ -220,6 +235,9 @@ def main() -> None:
 
     best_val = -1e9
     best_ep = 0
+    best_val_any, best_ep_any = -1e9, 0
+    best_ck_any = None
+    best_val_at_best = -1e9
     hist = []
 
     def run_batches(loader, label):
@@ -280,6 +298,9 @@ def main() -> None:
             if ema_model is not None else None
         sel = val_ema if (args.select == "ema" and val_ema is not None) else val_raw
         val_w = sel["weighted"]
+        sel_euvp = float(sel["per_group"]["euvp"])
+        step0_euvp = float(step0["per_group"]["euvp"])
+        euvp_floor_ok = (args.euvp_floor_tol < 0) or (sel_euvp >= step0_euvp - args.euvp_floor_tol)
         hist.append({
             "epoch": ep, "phase": sorted(active), "trainable": int(ntr),
             "train_loss": train_loss, "anchor_l1_x_samples": anc / max(cnt, 1),
@@ -288,6 +309,8 @@ def main() -> None:
             "val_raw_weighted": val_raw["weighted"], "val_raw_groups": val_raw["per_group"],
             "val_ema_weighted": val_ema["weighted"] if val_ema else None,
             "val_ema_groups": val_ema["per_group"] if val_ema else None,
+            "sel_euvp": sel_euvp, "step0_euvp": step0_euvp,
+            "euvp_floor_ok": bool(euvp_floor_ok),
             "sec_train": round(t_train, 1), "steps": ns,
         })
         print(f"[staged] ep {ep}/{args.epochs} phase={sorted(active)} tr={ntr/1e6:.2f}M "
@@ -297,26 +320,29 @@ def main() -> None:
               + (f"val_ema={val_ema['weighted']:.4f} (c {val_ema['per_group']['coral']:.3f} "
                  f"u {val_ema['per_group']['uieb']:.3f} e {val_ema['per_group']['euvp']:.3f}) "
                  if val_ema is not None else "")
-              + f"lr={opt.param_groups[0]['lr']:.2e} t={t_train:.0f}s", flush=True)
+              + f"euvp_ok={int(euvp_floor_ok)} lr={opt.param_groups[0]['lr']:.2e} t={t_train:.0f}s", flush=True)
+        src = ema_model if (args.select == "ema" and ema_model is not None) else model
+        ck = None
+        if val_w > best_val_any:
+            best_val_any, best_ep_any = val_w, ep
+            best_ck_any = dict(orig_ck)
+            best_ck_any["model"] = {k: v.detach().cpu().clone() for k, v in src.state_dict().items()}
+        if val_w > best_val and euvp_floor_ok:
+            best_val, best_ep = val_w, ep
+            ck = dict(orig_ck)
+            ck["model"] = {k: v.detach().cpu().clone() for k, v in src.state_dict().items()}
+            ck["epoch"] = int(orig_ck.get("epoch", 0)) + ep
+            ck["staged_val_weighted"] = float(val_w)
+            ck["staged_epoch"] = ep
+            ck["staged_select"] = args.select
+            ck["staged_euvp_floor_ok"] = True
+            torch.save(ck, args.out / "best.pt")
+            print(f"[staged] new best ep{ep} val_w={val_w:.4f} -> {args.out/'best.pt'}", flush=True)
         (args.out / "history.json").write_text(json.dumps({
             "hist": hist, "best_epoch": best_ep, "best_val_weighted": best_val,
+            "best_epoch_any": best_ep_any, "best_val_any": best_val_any,
             "step0": step0, "args": vars(args), "mix": mix,
             "anchor_w_by_gid": anchor_w_by_gid}, indent=2, default=str), encoding="utf-8")
-        if val_w > best_val:
-            best_val, best_ep = val_w, ep
-            src = ema_model if (args.select == "ema" and ema_model is not None) else model
-            best_ck = dict(orig_ck)
-            best_ck["model"] = {k: v.detach().cpu().clone() for k, v in src.state_dict().items()}
-            best_ck["epoch"] = int(orig_ck.get("epoch", 0)) + ep
-            best_ck["staged_val_weighted"] = float(val_w)
-            best_ck["staged_epoch"] = ep
-            best_ck["staged_select"] = args.select
-            torch.save(best_ck, args.out / "best.pt")
-            (args.out / "history.json").write_text(json.dumps({
-                "hist": hist, "best_epoch": best_ep, "best_val_weighted": best_val,
-                "step0": step0, "args": vars(args), "mix": mix,
-                "anchor_w_by_gid": anchor_w_by_gid}, indent=2, default=str), encoding="utf-8")
-            print(f"[staged] new best ep{ep} val_w={val_w:.4f} -> {args.out/'best.pt'}", flush=True)
 
     for tag, src in (("last", model), ("last_ema", ema_model)):
         if src is None:
@@ -325,7 +351,20 @@ def main() -> None:
         ck["model"] = {k: v.detach().cpu().clone() for k, v in src.state_dict().items()}
         ck["staged_epoch"] = args.epochs
         torch.save(ck, args.out / f"{tag}.pt")
-    print(f"[staged] done {time.time()-t0:.0f}s best_ep={best_ep} best_val={best_val:.4f}", flush=True)
+    if best_ep == 0:
+        # no epoch satisfied the optional EUVP floor: preserve slate fallback
+        print(f"[staged] WARN no epoch met EUVP floor; fallback to unconstrained best ep{best_ep_any}",
+              flush=True)
+        best_val, best_ep = best_val_any, best_ep_any
+        if best_ck_any is not None:
+            best_ck_any["epoch"] = int(orig_ck.get("epoch", 0)) + best_ep_any
+            best_ck_any["staged_val_weighted"] = float(best_val_any)
+            best_ck_any["staged_epoch"] = best_ep_any
+            best_ck_any["staged_select"] = args.select
+            best_ck_any["staged_euvp_floor_ok"] = False
+            torch.save(best_ck_any, args.out / "best.pt")
+    print(f"[staged] done {time.time()-t0:.0f}s best_ep={best_ep} best_val={best_val:.4f} "
+          f"(any_ep={best_ep_any} any_val={best_val_any:.4f})", flush=True)
 
     if args.eval_test:
         best_model, _, _, _, _ = xbench.load_model(args.out / "best.pt", device)
@@ -337,6 +376,9 @@ def main() -> None:
             "best_val_weighted_crop256": best_val,
             "step0_val_weighted_crop256": step0["weighted"],
             "step0_val_groups": step0["per_group"],
+            "best_epoch_any": best_ep_any, "best_val_any": best_val_any,
+            "euvp_floor_tol": args.euvp_floor_tol,
+            "best_euvp_floor_ok": bool(hist[best_ep - 1].get("euvp_floor_ok", True)) if 0 < best_ep <= len(hist) else None,
             "mix": mix, "anchor_w_by_gid": anchor_w_by_gid,
             "val_at_best_raw": sel.get("val_raw_weighted"),
             "val_at_best_ema": sel.get("val_ema_weighted"),

@@ -1,0 +1,63 @@
+[staged2] start 2026-12-23 23:33:34 host=g0049 gpu=Tesla V100-SXM2-16GB
+[staged] mix uieb/euvp/coral=['0.0658', '0.8794', '0.0548'] lr=0.0001 anchor={'uieb': 0.0, 'euvp': 0.2, 'coral': 0.0} euvp_floor_tol=0.03 stages=(5,12)/30 crops=256x48 x16 + 512x12 x12 ema=0.99
+[model] FineSSM head ch=48 grid=16 state=16 expand=1 residual=False deg=True colour_op=full3x3 freq=False gate=False fadapter=False dcnres=off (inference returns J only)
+[staged] loaded runs/F_nores/best.pt params=1.902M groups head/mid/early=0.541/1.093/0.268M epoch=30 val=0.05633091245992826
+[model] FineSSM head ch=48 grid=16 state=16 expand=1 residual=False deg=True colour_op=full3x3 freq=False gate=False fadapter=False dcnres=off (inference returns J only)
+[staged] frozen anchor base on gids=[1] weights={'uieb': 0.0, 'euvp': 0.2, 'coral': 0.0}
+[staged] loader crop=256 batch=48 steps=16 train pairs (uieb,euvp,coral)=[712, 9515, 587] workers=6
+[staged] loader crop=512 batch=12 steps=12 train pairs (uieb,euvp,coral)=[712, 9515, 587] workers=3
+[replay] val cache n=1352 groups={'coral': 73, 'uieb': 89, 'euvp': 1190} (8s)
+[staged] step0 val crop256 weighted=24.3933 groups={'coral': 35.0432, 'uieb': 20.4256, 'euvp': 24.0275}
+[staged] ep 1/30 phase=['head'] tr=0.54M loss=0.12627 anchor=0.00476 val_raw=24.2308 (c 34.245 u 20.332 e 23.899) val_ema=24.4014 (c 35.158 u 20.438 e 24.029) euvp_ok=1 lr=1.00e-04 t=130s
+[staged] new best ep1 val_w=24.4014 -> runs/F_STAGED2/best.pt
+[staged] ep 2/30 phase=['head'] tr=0.54M loss=0.12744 anchor=0.00736 val_raw=24.2525 (c 35.177 u 20.352 e 23.865) val_ema=24.4041 (c 35.212 u 20.451 e 24.027) euvp_ok=1 lr=9.97e-05 t=81s
+[staged] new best ep2 val_w=24.4041 -> runs/F_STAGED2/best.pt
+[staged] ep 3/30 phase=['head'] tr=0.54M loss=0.12811 anchor=0.00720 val_raw=24.2183 (c 34.928 u 20.555 e 23.826) val_ema=24.4122 (c 35.245 u 20.478 e 24.032) euvp_ok=1 lr=9.89e-05 t=82s
+[staged] new best ep3 val_w=24.4122 -> runs/F_STAGED2/best.pt
+[staged] ep 4/30 phase=['head'] tr=0.54M loss=0.12726 anchor=0.00703 val_raw=24.2629 (c 34.749 u 20.437 e 23.897) val_ema=24.4188 (c 35.285 u 20.506 e 24.035) euvp_ok=1 lr=9.76e-05 t=80s
+[staged] new best ep4 val_w=24.4188 -> runs/F_STAGED2/best.pt
+[staged] ep 5/30 phase=['head'] tr=0.54M loss=0.12432 anchor=0.00665 val_raw=24.2863 (c 34.697 u 20.424 e 23.927) val_ema=24.4155 (c 35.257 u 20.496 e 24.034) euvp_ok=1 lr=9.58e-05 t=79s
+[staged] ep 6/30 phase=['head', 'mid'] tr=1.63M loss=0.12670 anchor=0.00612 val_raw=24.2325 (c 34.730 u 20.067 e 23.891) val_ema=24.4107 (c 35.291 u 20.489 e 24.027) euvp_ok=1 lr=9.34e-05 t=190s
+[staged] ep 7/30 phase=['head', 'mid'] tr=1.63M loss=0.12592 anchor=0.00698 val_raw=24.2871 (c 34.992 u 20.488 e 23.905) val_ema=24.4074 (c 35.325 u 20.452 e 24.024) euvp_ok=1 lr=9.06e-05 t=190s
+[staged] ep 8/30 phase=['head', 'mid'] tr=1.63M loss=0.12709 anchor=0.00774 val_raw=24.2816 (c 34.686 u 20.384 e 23.926) val_ema=24.4074 (c 35.356 u 20.473 e 24.020) euvp_ok=1 lr=8.74e-05 t=188s
+[staged] ep 9/30 phase=['head', 'mid'] tr=1.63M loss=0.12657 anchor=0.00705 val_raw=24.3780 (c 35.398 u 20.463 e 23.985) val_ema=24.4093 (c 35.401 u 20.473 e 24.020) euvp_ok=1 lr=8.38e-05 t=189s
+[staged] ep 10/30 phase=['head', 'mid'] tr=1.63M loss=0.12610 anchor=0.00631 val_raw=24.3798 (c 35.185 u 20.510 e 23.997) val_ema=24.4101 (c 35.357 u 20.494 e 24.022) euvp_ok=1 lr=7.98e-05 t=187s
+[staged] ep 11/30 phase=['head', 'mid'] tr=1.63M loss=0.12737 anchor=0.00607 val_raw=24.2736 (c 34.758 u 20.495 e 23.904) val_ema=24.4108 (c 35.313 u 20.508 e 24.024) euvp_ok=1 lr=7.55e-05 t=186s
+[staged] ep 12/30 phase=['head', 'mid'] tr=1.63M loss=0.12973 anchor=0.00760 val_raw=24.2438 (c 34.921 u 20.629 e 23.850) val_ema=24.4100 (c 35.297 u 20.538 e 24.022) euvp_ok=1 lr=7.09e-05 t=182s
+[staged] ep 13/30 phase=['early', 'head', 'mid'] tr=1.90M loss=0.12794 anchor=0.00697 val_raw=24.2912 (c 34.693 u 20.435 e 23.932) val_ema=24.4114 (c 35.306 u 20.547 e 24.023) euvp_ok=1 lr=6.61e-05 t=187s
+[staged] ep 14/30 phase=['early', 'head', 'mid'] tr=1.90M loss=0.12614 anchor=0.00769 val_raw=24.3248 (c 34.859 u 20.525 e 23.954) val_ema=24.4070 (c 35.264 u 20.543 e 24.021) euvp_ok=1 lr=6.12e-05 t=188s
+[staged] ep 15/30 phase=['early', 'head', 'mid'] tr=1.90M loss=0.12623 anchor=0.00782 val_raw=24.2617 (c 34.812 u 20.670 e 23.874) val_ema=24.4028 (c 35.292 u 20.611 e 24.009) euvp_ok=1 lr=5.61e-05 t=184s
+[staged] ep 16/30 phase=['early', 'head', 'mid'] tr=1.90M loss=0.12774 anchor=0.00861 val_raw=24.3488 (c 35.267 u 20.721 e 23.941) val_ema=24.4037 (c 35.296 u 20.641 e 24.007) euvp_ok=1 lr=5.10e-05 t=186s
+[staged] ep 17/30 phase=['early', 'head', 'mid'] tr=1.90M loss=0.12691 anchor=0.00726 val_raw=24.3431 (c 34.935 u 20.496 e 23.972) val_ema=24.4111 (c 35.375 u 20.652 e 24.010) euvp_ok=1 lr=4.59e-05 t=188s
+[staged] ep 18/30 phase=['early', 'head', 'mid'] tr=1.90M loss=0.12661 anchor=0.00600 val_raw=24.3611 (c 35.223 u 20.668 e 23.961) val_ema=24.4123 (c 35.388 u 20.632 e 24.012) euvp_ok=1 lr=4.08e-05 t=190s
+[staged] ep 19/30 phase=['early', 'head', 'mid'] tr=1.90M loss=0.12586 anchor=0.00667 val_raw=24.3397 (c 35.219 u 20.649 e 23.939) val_ema=24.4096 (c 35.376 u 20.645 e 24.009) euvp_ok=1 lr=3.59e-05 t=195s
+[staged] ep 20/30 phase=['early', 'head', 'mid'] tr=1.90M loss=0.12519 anchor=0.00625 val_raw=24.3323 (c 34.805 u 20.706 e 23.952) val_ema=24.4010 (c 35.337 u 20.658 e 24.001) euvp_ok=1 lr=3.11e-05 t=192s
+[staged] ep 21/30 phase=['early', 'head', 'mid'] tr=1.90M loss=0.12569 anchor=0.00592 val_raw=24.3317 (c 34.696 u 20.699 e 23.959) val_ema=24.3952 (c 35.274 u 20.666 e 23.997) euvp_ok=0 lr=2.65e-05 t=194s
+[staged] ep 22/30 phase=['early', 'head', 'mid'] tr=1.90M loss=0.12537 anchor=0.00649 val_raw=24.3617 (c 35.230 u 20.729 e 23.957) val_ema=24.3940 (c 35.276 u 20.682 e 23.995) euvp_ok=0 lr=2.22e-05 t=187s
+[staged] ep 23/30 phase=['early', 'head', 'mid'] tr=1.90M loss=0.12704 anchor=0.00579 val_raw=24.4110 (c 35.449 u 20.814 e 23.993) val_ema=24.3972 (c 35.281 u 20.706 e 23.996) euvp_ok=0 lr=1.82e-05 t=189s
+[staged] ep 24/30 phase=['early', 'head', 'mid'] tr=1.90M loss=0.12633 anchor=0.00616 val_raw=24.3906 (c 35.030 u 20.854 e 23.993) val_ema=24.4052 (c 35.310 u 20.753 e 24.000) euvp_ok=1 lr=1.46e-05 t=187s
+[staged] ep 25/30 phase=['early', 'head', 'mid'] tr=1.90M loss=0.12355 anchor=0.00534 val_raw=24.4065 (c 35.368 u 20.861 e 23.990) val_ema=24.4095 (c 35.311 u 20.781 e 24.003) euvp_ok=1 lr=1.14e-05 t=186s
+[staged] ep 26/30 phase=['early', 'head', 'mid'] tr=1.90M loss=0.12564 anchor=0.00577 val_raw=24.4224 (c 35.501 u 20.874 e 23.999) val_ema=24.4130 (c 35.343 u 20.807 e 24.003) euvp_ok=1 lr=8.56e-06 t=189s
+[staged] ep 27/30 phase=['early', 'head', 'mid'] tr=1.90M loss=0.12442 anchor=0.00533 val_raw=24.4175 (c 35.413 u 20.876 e 23.998) val_ema=24.4165 (c 35.386 u 20.826 e 24.003) euvp_ok=1 lr=6.24e-06 t=191s
+[staged] ep 28/30 phase=['early', 'head', 'mid'] tr=1.90M loss=0.12539 anchor=0.00513 val_raw=24.4132 (c 35.296 u 20.877 e 24.001) val_ema=24.4169 (c 35.381 u 20.840 e 24.002) euvp_ok=1 lr=4.40e-06 t=194s
+[staged] ep 29/30 phase=['early', 'head', 'mid'] tr=1.90M loss=0.12387 anchor=0.00542 val_raw=24.4213 (c 35.342 u 20.854 e 24.009) val_ema=24.4183 (c 35.374 u 20.847 e 24.004) euvp_ok=1 lr=3.07e-06 t=194s
+[staged] ep 30/30 phase=['early', 'head', 'mid'] tr=1.90M loss=0.12805 anchor=0.00559 val_raw=24.4198 (c 35.354 u 20.848 e 24.007) val_ema=24.4189 (c 35.367 u 20.849 e 24.005) euvp_ok=1 lr=2.27e-06 t=191s
+[staged] new best ep30 val_w=24.4189 -> runs/F_STAGED2/best.pt
+[staged] done 6207s best_ep=30 best_val=24.4189 (any_ep=30 any_val=24.4189)
+[model] FineSSM head ch=48 grid=16 state=16 expand=1 residual=False deg=True colour_op=full3x3 freq=False gate=False fadapter=False dcnres=off (inference returns J only)
+    [eval test] 100/1352 38s (0.38s/img)
+    [eval test] 200/1352 76s (0.38s/img)
+    [eval test] 300/1352 112s (0.37s/img)
+    [eval test] 400/1352 149s (0.37s/img)
+    [eval test] 500/1352 186s (0.37s/img)
+    [eval test] 600/1352 225s (0.37s/img)
+    [eval test] 700/1352 262s (0.37s/img)
+    [eval test] 800/1352 300s (0.37s/img)
+    [eval test] 900/1352 337s (0.37s/img)
+    [eval test] 1000/1352 377s (0.38s/img)
+    [eval test] 1100/1352 417s (0.38s/img)
+    [eval test] 1200/1352 478s (0.40s/img)
+    [eval test] 1300/1352 735s (0.57s/img)
+    [eval test] 1352/1352 912s (0.67s/img)
+[staged] TEST SUMMARY {"n": 1352, "psnr_pooled": 24.213090466944315, "psnr_weighted": 24.213090466944315, "psnr_groups": {"coral": 35.789719031875876, "uieb": 20.38302410757561, "euvp": 23.7792850776919}, "ssim_pooled": 0.8721057343236088, "ssim_weighted": 0.8721057343236088, "ssim_groups": {"coral": 0.9876182812291223, "uieb": 0.8579306461837855, "euvp": 0.8659776051170792}, "tag": "staged_unfreeze_best", "best_epoch": 30, "best_val_weighted_crop256": 24.418904351245594, "step0_val_weighted_crop256": 24.39332136273001, "step0_val_groups": {"coral": 35.04324565521658, "uieb": 20.42563711659292, "euvp": 24.02749251517929}, "best_epoch_any": 30, "best_val_any": 24.418904351245594, "euvp_floor_tol": 0.03, "best_euvp_floor_ok": true, "mix": [0.06579739217652959, 0.8794383149448345, 0.05476429287863591], "anchor_w_by_gid": {"uieb": 0.0, "euvp": 0.2, "coral": 0.0}, "val_at_best_raw": 24.419759309685137, "val_at_best_ema": 24.418904351245594}
+[staged2] exit=0 2026-12-24 01:32:34
