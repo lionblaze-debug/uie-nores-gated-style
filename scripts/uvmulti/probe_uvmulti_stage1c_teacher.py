@@ -156,7 +156,10 @@ def build_aligned_cache(args, triplets, frames_meta, cdir: Path):
     first = _imread_rgb(str(args.data / frames_meta[0]["raw"]))
     H, W = first.shape[:2]
     print(f"[s1b] building aligned cache N={N} {H}x{W} workers={args.cache_workers}", flush=True)
-    names = ["center_raw", "prev_raw", "next_raw", "prev_gt", "next_gt"]
+    need_gt = "gtnbr" in [h.strip() for h in args.heads.split(",")]
+    names = ["center_raw", "prev_raw", "next_raw"]
+    if need_gt:
+        names += ["prev_gt", "next_gt"]
     arrs = {}
     for nm in names:
         arrs[nm] = np.lib.format.open_memmap(cdir / f"{nm}.npy", mode="w+",
@@ -186,8 +189,9 @@ def build_aligned_cache(args, triplets, frames_meta, cdir: Path):
             arrs["center_raw"][i] = c
             arrs["prev_raw"][i] = wp
             arrs["next_raw"][i] = wn
-            arrs["prev_gt"][i] = wgp
-            arrs["next_gt"][i] = wgn
+            if need_gt:
+                arrs["prev_gt"][i] = wgp
+                arrs["next_gt"][i] = wgn
             arrs["mask_prev"][i] = mp_
             arrs["mask_next"][i] = mn_
             if (k + 1) % 200 == 0 or k + 1 == N:

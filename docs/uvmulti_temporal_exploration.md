@@ -175,6 +175,36 @@ mean 3 seeds, full-res PSNR; `results/uvmulti/causal_neighbor_ablation.json`):
   base24 single-frame baseline. More training-video diversity (16–24+) is the
   remaining untested lever before closing the line.
 
+## Training-video expansion: 8 → 16 (job 5320881)
+
+Last lever after the dropout result: does more training-video diversity make the
+unregularised nbr branch generalise? Added 8 train videos (video5, 24, 40, 62,
+84, 100, 123, 137) to the original 8; val/test videos unchanged. Dataset: 22
+videos (16/3/3), 3520 frames, 3476 triplets (train 2528 / val 474 / test 474).
+Recipe identical to Stage 1C (base32, 64 ep, 3 seeds). To stay under the 500 GB
+Lustre quota, the aligned cache skips prev_gt/next_gt (heads center,nbr only)
+and old 14-video caches were removed.
+
+| run | center test | center val | nbr test | nbr val | nbr − center [95% CI] |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Stage 1C (8 train videos) | 20.1218 ± 0.4354 | 30.2412 | 19.9192 ± 0.3975 | 29.6301 | −0.2026 [−0.2336,−0.1717] |
+| Ext16 (16 train videos) | 19.7938 ± 0.3803 | 25.4466 | 20.0327 ± 0.1994 | 25.9487 | **+0.2389 [+0.1845,+0.2936]** |
+
+Per-seed test (center / nbr / delta): s42 19.2739 / 20.2478 / +0.9739; s43
+19.9346 / 20.0831 / +0.1486; s44 20.1729 / 19.7672 / −0.4057 (seed-level SD
+0.70, 2/3 positive, frame win rate 63.1%). Per-video nbr − center: video114
++0.630, video23 −0.466, video7 +0.553.
+
+Reading: more video diversity flips nbr − center from −0.203 to +0.239
+(+0.442 dB), consistent with the overfitting explanation, but absolute nbr
+(20.033) still does not beat the 8-video center (20.122) or the dropout nbr
+models (20.361 / 20.329); the center baseline itself drops (20.122 → 19.794,
+val 30.24 → 25.45) on the fixed val/test sets when trained on 16 videos. No
+robust, practically useful temporal gain over the strong single-frame baseline
+(oracle +3.17 dB remains far away). Temporal line closed; P14 stays final.
+Results `results/uvmulti/uvmulti_ext16_*`, summary
+`results/uvmulti/uvmulti_ext16_summary.md`.
+
 ## Implications for EUVP / UIEB
 
 No positive evidence yet that temporal learning can be transferred to EUVP or

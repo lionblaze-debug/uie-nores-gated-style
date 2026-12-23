@@ -142,6 +142,14 @@ Full detail in `docs/uvmulti_temporal_exploration.md`; artifacts under
   cuts neighbour sensitivity 4.6× (0.065 → 0.014/0.013), but active ≈ zero and
   zero-input already beats center (20.12) — the gain is a regularised
   centre-like path, not temporal. No generalisable test-time temporal gain at
-  base32/8 videos; only remaining lever is more training videos.
+  base32/8 videos.
+- Training-video expansion 8 → 16 (job 5320881, adds video5,24,40,62,84,100,
+  123,137; val/test fixed; base32/64ep/3 seeds): center 19.7938 (val 25.45),
+  nbr 20.0327 (val 25.95), nbr − center **+0.2389 [+0.1845,+0.2936]**
+  (per-seed +0.974/+0.149/−0.406; by video +0.630/−0.466/+0.553) — sign flips
+  from −0.203 at 8 videos, consistent with overfitting, but absolute best
+  (nbr 20.033) still below 8-video center 20.122 and dropout nbr 20.36/20.33;
+  center also drops to 19.794. No robust practical temporal gain; P14 stays
+  final. Results `results/uvmulti/uvmulti_ext16_*`.
 - Conclusion: no positive evidence yet that temporal learning transfers to
   EUVP/UIEB single-frame models; P14 stays final.

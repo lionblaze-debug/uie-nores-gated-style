@@ -109,8 +109,9 @@ per-image PSNR (computed with the HPC protocol). Individual strips are under
   removes the zero-input collapse and recovers +0.21–0.24 dB over center on 3
   seeds, but active ≈ zero, i.e. the gain is a regularised centre path, not
   temporal); single-frame distillation only recovers +0.15 dB over the weak
-  baseline. Not used in the final model — see
-  `docs/uvmulti_temporal_exploration.md`.
+  baseline; expanding training videos 8→16 flips the neighbour delta to +0.24
+  but the absolute 20.03 still trails the 8-video center 20.12. Not used in
+  the final model — see `docs/uvmulti_temporal_exploration.md`.
 
 ## Repository Layout
 
