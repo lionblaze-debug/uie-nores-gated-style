@@ -110,8 +110,11 @@ per-image PSNR (computed with the HPC protocol). Individual strips are under
   seeds, but active ≈ zero, i.e. the gain is a regularised centre path, not
   temporal); single-frame distillation only recovers +0.15 dB over the weak
   baseline; expanding training videos 8→16 flips the neighbour delta to +0.24
-  but the absolute 20.03 still trails the 8-video center 20.12. Not used in
-  the final model — see `docs/uvmulti_temporal_exploration.md`.
+  but the absolute 20.03 still trails the 8-video center 20.12. A temporal
+  self-supervised degradation-prior probe (S0) also failed: temporal InfoNCE
+  features predict per-frame degradation attributes worse than colour stats
+  (0.540 vs 0.836 test R² on well-conditioned targets). Not used in the final
+  model — see `docs/uvmulti_temporal_exploration.md`.
 
 ## Repository Layout
 

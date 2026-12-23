@@ -151,5 +151,15 @@ Full detail in `docs/uvmulti_temporal_exploration.md`; artifacts under
   (nbr 20.033) still below 8-video center 20.122 and dropout nbr 20.36/20.33;
   center also drops to 19.794. No robust practical temporal gain; P14 stays
   final. Results `results/uvmulti/uvmulti_ext16_*`.
+- S0 temporal-prior probe (job 5326423, new framing: learn a single-frame
+  degradation prior from sequences): 0.9M CNN adjacent-frame InfoNCE vs
+  far-frame control / random / supervised reference, 13 per-frame targets on
+  22 UVMulti videos. Gate failed: macro test R² color_stats 0.323 vs
+  enc_time −1.025 (well-conditioned 8 attrs: 0.836 vs 0.540; far-frame control
+  0.699); supervised reference macro 0.028 (<0.50); sequence-derived
+  temporal_instability not single-frame predictable (R² < 0). InfoNCE learned
+  temporal proximity (loss 1.0 vs 2.2) but features add nothing over colour
+  statistics. S1 stopped; P14 stays final. See
+  `docs/uvmulti_temporal_exploration.md`, `results/uvmulti/s0_*`.
 - Conclusion: no positive evidence yet that temporal learning transfers to
   EUVP/UIEB single-frame models; P14 stays final.
