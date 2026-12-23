@@ -101,14 +101,23 @@ per-image PSNR (computed with the HPC protocol). Individual strips are under
   guardrail: 3-band FDFEF (full and isolated), multi-scale FFT loss, zero-init
   bottleneck FFT branch (frozen backbone), Stage A2 global affine head, and
   30-epoch NORES continuation. See `docs/EXPERIMENTS_AND_FAILURES.md`.
+- Temporal exploration on UVMulti (14 videos, 160 frames each): flow-aligned
+  neighbour raw frames carry real pixel-level temporal signal (oracle +3.17 dB
+  over center; +0.40 dB for a base24 spatial residual head), but the gain
+  vanishes against a stronger single-frame head (base32: −0.20 dB) because the
+  neighbour branch overfits the 8 training videos; single-frame distillation
+  only recovers +0.15 dB over the weak baseline. Not used in the final model —
+  see `docs/uvmulti_temporal_exploration.md`.
 
 ## Repository Layout
 
 ```text
 scripts/            enhancement modules, probes, diagnostics, sbatch/sh runners
 scripts/fusion_src/ FUSION (CVPRW 2025) source used for the same-data control
+scripts/uvmulti/   UVMulti temporal exploration probes and sbatch scripts
 configs/            archived run configs (NORES, FUSION) and P14 inference config
 results/            compact JSON/NPZ metrics, experiment logs, legacy evaluations
+results/uvmulti/   UVMulti temporal exploration results (JSON/NPZ)
 docs/               method notes, result tables, failures, reproducibility
 assets/             qualitative montages
 checkpoints/        key weights (not tracked in git; see checkpoints/README.md)

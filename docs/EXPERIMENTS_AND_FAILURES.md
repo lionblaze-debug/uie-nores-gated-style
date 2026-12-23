@@ -99,3 +99,37 @@ validation first and only run on test when validation passed.
   P14 (24.3299). Conclusion: anchor preserves EUVP but halves UIEB gain;
   coral still drifts; UIEB (6.6% weight) cannot lift weighted PSNR enough.
   Keep P14; see `RESULTS.md`.
+
+## 6. UVMulti temporal exploration (exploratory, 2026-12-22/23)
+
+Full detail in `docs/uvmulti_temporal_exploration.md`; artifacts under
+`scripts/uvmulti/` and `results/uvmulti/`.
+
+- Stage 0 audit (14 videos × 160 frames, 2,240 raw/enhanced-reference pairs):
+  raw gap1 PSNR 29.4 / 28.1 / 33.9 dB; residual is temporally smooth (cos
+  > 0.97); single-frame global features do not determine the residual (val R²
+  inconsistent).
+- Stage 1A (global features, residual affine head): nbr 21.4457 vs center
+  21.4023 (+0.043, CI crosses 0); gtnbr 20.30 (oracle negative) — global
+  read-out fails.
+- Stage 1B (Farneback-aligned 14-channel residual U-Net, base24, 32 ep):
+  center 19.4461, nbr 19.8509 (+0.405 [+0.341,+0.470]), gtnbr 22.6187
+  (+3.173), shuf 19.5732 (+0.127). Temporal info exists (oracle +3.17) but
+  gain concentrated in video7 and nbr−shuf unstable across seeds.
+- Stage 1C (base32, 64 ep): center 20.1218, nbr 19.9192 (−0.203
+  [−0.234,−0.172]); Stage-1B gain disappears against the stronger
+  single-frame baseline.
+- Stage 2A (nbr teacher → single-frame student, base24/32 ep/seed 42): kd 0.5
+  **19.6653** (+0.154 vs center 19.5118), kd 1.0 19.6500 (+0.138); absorbs
+  ~34% of teacher gain but val does not rise and still −0.46 below the strong
+  single-frame center. (First run 5300342 was invalid: teacher was trained
+  with zeroed neighbour inputs; fixed and rerun.)
+- Diagnosis (2×2 factorial + neighbour ablation, `results/uvmulti/`): sign
+  flip tracks capacity (base24 → base32), not epochs; base32 nbr has larger
+  train-test gap (+0.86 dB), collapses with zeroed neighbours (19.92 → 15.93)
+  and with other-video neighbours (18.16), nearly invariant to prev/next swap
+  (19.92) → overfits the 8 training videos using neighbour appearance rather
+  than motion. A causal dropout follow-up (p=0.5/0.75) is in
+  `run_uvmulti_causal_dropout.sbatch`.
+- Conclusion: no positive evidence yet that temporal learning transfers to
+  EUVP/UIEB single-frame models; P14 stays final.

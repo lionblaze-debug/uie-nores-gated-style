@@ -1,0 +1,148 @@
+# UVMulti temporal exploration (exploratory; not used in the final model)
+
+Status: closed (2026-12-23). Question: does temporal information from adjacent
+raw frames improve underwater image enhancement on top of the frozen NORES
+backbone — and is any of it learnable by a **single-frame** model that could
+later transfer to EUVP / UIEB?
+
+Data: 14 videos (train 8: video1, 13, 22, 46, 63, 82, 119, 140; val 3: video4,
+55, 108; test 3: video7, 23, 114), frames 00030–00189 (160 per video), 720x1280,
+2,240 `(raw, enhanced-reference)` pairs, split by video. `raw` is the degraded
+frame, `gt` is the dataset's enhanced reference (not a sensor ground truth).
+The full UVMulti archive has 100 videos (70/10/20 split); only the 14-video
+subset above was packaged for this study.
+
+## Stage 0 — data audit (`uvmulti_stage0_audit.json`)
+
+| split | raw→enh PSNR | raw gap1 PSNR | raw gap8 PSNR | enh gap1 PSNR | residual drift | residual cos |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| train (8) | 17.58 | 29.44 | 24.51 | 25.59 | 0.183 | 0.971 |
+| val (3) | 16.34 | 28.05 | 23.30 | 24.88 | 0.165 | 0.984 |
+| test (3) | 18.60 | 33.92 | 28.16 | 28.66 | 0.167 | 0.972 |
+
+Temporal signal is present in raw frames (gap1 29–34 dB for a 2.4–10 dB
+raw→enh gap), residual (`gt − raw`) is temporally smooth (cos > 0.97), and a
+single-frame global-feature linear model of the residual has inconsistent R²
+(per-video val R² ranges from −52 to +0.94), i.e. single-frame global colour
+statistics alone do not determine the per-frame target.
+
+## Stage 1A — temporal probe on global features (`stage1a_oracle.json`)
+
+Frozen NORES `y0` + 678-dim global features, 12-dim residual affine head
+(128 hidden), 4 arms × 3 seeds × 40 ep.
+
+- Test PSNR: center 21.4023 ± 0.4015; nbr 21.4457 ± 0.4750
+  (+0.0434 [−0.029, +0.117], per-frame win rate 54%); rand 20.5972 (−0.805);
+  gtnbr 20.2960 (−1.106).
+- Global-feature fusion does not read out temporal information (oracle is not
+  positive) → probe read-out is the bottleneck.
+
+## Stage 1B — spatially aligned temporal probe (`stage1b_oracle.json`)
+
+Farneback (half-res) flow aligns neighbour raw/GT onto the centre frame
+(warped neighbour raw PSNR to centre raw rises 25.9 → 35.5 dB; forward-backward
+consistency masks). 14-channel input: `[y0, center raw, warp(raw t−1),
+warp(raw t+1), mask−, mask+]`; residual U-Net (`SpatialHead`, base24 =
+678,939 params), frozen `y0`, zero-init output, crop 256 / batch 32 / L1 /
+AdamW 2e-4 cosine / 32 ep / 3 seeds (42, 43, 44); 2,212 triplets (train 1,264
+/ val 474 / test 474); full-res val/test PSNR.
+
+| arm | test PSNR | Δ vs center [95% CI] |
+| --- | ---: | ---: |
+| center | 19.4461 ± 0.2585 | — |
+| nbr | 19.8509 ± 0.2435 | **+0.4048 [+0.3406, +0.4705]** |
+| gtnbr (oracle) | 22.6187 ± 0.2691 | +3.1726 [+3.1055, +3.2405] |
+| shuf (other-video) | 19.5732 ± 0.3310 | +0.1271 [+0.1027, +0.1510] |
+
+nbr−shuf +0.2777 [+0.2100, +0.3443] (per-seed +0.754 / +0.012 / +0.067);
+per-video nbr−center: video7 +1.333, video114 −0.175, video23 +0.057.
+Spatial alignment exposes real pixel-level temporal information (oracle +3.17),
+but the gain at this capacity is concentrated in video7 and nbr−shuf is
+unstable across seeds.
+
+## Stage 1C — stronger single-frame teacher (`uvmulti_stage1c_oracle.json`)
+
+base32 (~1.2M params), 64 ep, 3 seeds, same recipe.
+
+| arm | test PSNR | val PSNR | Δ vs center [95% CI] |
+| --- | ---: | ---: | ---: |
+| center | 20.1218 ± 0.4354 | 30.2412 | — |
+| nbr | 19.9192 ± 0.3975 | 29.6301 | **−0.2026 [−0.2336, −0.1717]** |
+
+Widening + longer training lifts single-frame center by +0.676 dB while nbr
+only gains +0.068 dB; the Stage-1B +0.405 dB gain disappears against the
+stronger single-frame baseline (all three test videos negative).
+
+## Stage 2A — temporal teacher → single-frame student distillation (`stage2a_distill.json`)
+
+base24 / 32 ep / seed 42; teacher = nbr (reproduces Stage 1B: 19.9629, +0.4511
+vs center 19.5118); student = center input with `L1 + w·L1(pred, teacher_output)`.
+
+| model | test PSNR | Δ vs center [95% CI] | val PSNR |
+| --- | ---: | ---: | ---: |
+| center | 19.5118 | — | 28.0273 |
+| kd w=0.5 | 19.6653 | +0.1535 [+0.1094, +0.1994] | 27.9286 |
+| kd w=1.0 | 19.6499 | +0.1381 [+0.1020, +0.1732] | 28.0573 |
+
+The single-frame student absorbs ~34% of the teacher's +0.451 dB (single seed,
+3 test videos, val does not improve, gain still concentrated in video7), and
+remains −0.457 dB below the strong single-frame center (20.1218). Net gain
+over a strong single-frame baseline: not established.
+
+## Why the Stage-1B gain vanished — 2×2 factorial and neighbour ablation
+
+2×2 factorial (seed 42, test PSNR; `uvmulti_fact_b24e64_oracle.json`,
+`uvmulti_fact_b32e32_oracle.json`):
+
+| config | center | nbr | nbr − center |
+| --- | ---: | ---: | ---: |
+| base24, 32 ep (Stage 1B) | 19.5118 | 19.9629 | +0.4511 |
+| base24, 64 ep | 19.9955 | 20.2691 | +0.2736 |
+| base32, 32 ep | 20.4459 | 19.7292 | −0.7167 |
+| base32, 64 ep (Stage 1C) | 20.2280 | 19.7029 | −0.5251 |
+
+→ the sign flip tracks **capacity** (base24 → base32), not epochs.
+
+Neighbour-channel ablation (`neighbor_ablation.json`; Stage 1C base32/64,
+mean of 3 seeds; PSNR):
+
+| condition | test | val | train_sub |
+| --- | ---: | ---: | ---: |
+| center model | 20.1219 | 30.2409 | 34.1514 |
+| nbr active | 19.9191 | 29.6300 | 34.8088 |
+| nbr zero (neighbour channels zeroed) | 15.9320 | 19.9479 | 21.8483 |
+| nbr shuf (other-video neighbours) | 18.1567 | 22.7368 | 25.1264 |
+| nbr swap (t−1 ↔ t+1) | 19.9164 | 29.6409 | 34.8041 |
+
+Sensitivity |active − zero| = 0.065 test / 0.068 train. Train-test gap is
+14.03 dB for center vs 14.89 dB for nbr (+0.86 dB). Stage-2A teacher
+(base24/32ep, seed42): active 19.9629, zero 13.3687, shuf 18.2772, swap
+19.9654, sensitivity 0.1129; train 33.7184 vs zero 18.6908.
+
+Interpretation: at base32 capacity the nbr branch overfits the 8 training
+videos — it scores higher on train (+0.66), lower on test (−0.20), has a
+larger generalisation gap, collapses when neighbours are zeroed (−3.99 dB)
+or replaced by another video (−1.76 dB), and is nearly insensitive to swapping
+prev/next (so it mostly uses neighbour appearance/pixels, not motion
+direction). Neighbour pixels contain real temporally-aligned information
+(oracle +3.17 dB), but a branch that consumes them generalises only when the
+single-frame baseline is weak (base24); once the single-frame head is strong
+(base32), the temporal branch is net negative.
+
+## Causal follow-up currently running
+
+`run_uvmulti_causal_dropout.sbatch` / `probe_uvmulti_stage1c_teacher.py
+--nbr-drop`: base32 / 64 ep / 3 seeds for nbr with per-sample neighbour-channel
+dropout p = 0.5 and p = 0.75 (zero channels 6:14 during training). If
+overfitting to the 8 training videos is the cause, nbr test PSNR should move
+back toward or above the center baseline 20.1218.
+
+## Implications for EUVP / UIEB
+
+No positive evidence yet that temporal learning can be transferred to EUVP or
+UIEB single-frame models: (1) the +0.40 dB Stage-1B gain is erased by a
+stronger single-frame head, (2) distillation to a single-frame student yields
++0.15 dB but only relative to the weak baseline and remains below the strong
+single-frame baseline, (3) the only dataset with per-frame enhanced references
+and time-ordered video is UVMulti, while EUVP/UIEB are independent still
+images without temporal neighbours. P14 remains the final model.
