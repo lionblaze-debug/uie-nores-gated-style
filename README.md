@@ -43,6 +43,13 @@ tag at inference. Without domain tags the deployable equivalent is raising
 `tau` to 0.9, worth only +0.002 dB on test (noise level). See
 `docs/RESULTS.md`.
 
+**Promotion / tie-break rule (updated 2026-12-23).** Candidates are first
+compared on official weighted PSNR with the same paired 1,352-pair bootstrap.
+If overall weighted PSNR is similar (95% CI crosses 0 or |Δ| <= 0.05 dB), the
+candidate with the higher unweighted three-dataset macro PSNR
+`(coral + UIEB + EUVP) / 3` is promoted; report weighted and macro deltas with
+CIs. If the macro is also a statistical tie, keep the incumbent.
+
 
 ## Per-Dataset Results (base -> P14, delta)
 
@@ -134,6 +141,7 @@ scripts/uvmulti/   UVMulti temporal exploration probes and sbatch scripts
 configs/            archived run configs (NORES, FUSION) and P14 inference config
 results/            compact JSON/NPZ metrics, experiment logs, legacy evaluations
 results/uvmulti/   UVMulti temporal exploration results (JSON/NPZ)
+exports/            P14 ONNX model (opset 20) + usage/validation notes
 docs/               method notes, result tables, failures, reproducibility
 assets/             qualitative montages
 checkpoints/        key weights (not tracked in git; see checkpoints/README.md)
@@ -176,6 +184,12 @@ python scripts/probe_p14_fullmetrics.py \
 
 Retrain NORES from `Multi-V7-best.pt` (30 epochs, a100x4): see
 `scripts/run_F_nores.sh` and `configs/nores_run_config.json`.
+
+**ONNX export:** the complete P14 model is exported to
+`exports/p14.onnx` (opset 20, 18 MB, input `image` RGB float32 `[N,3,H,W]`
+with H,W multiples of 8, output `output` in `[0,1]`). See
+`exports/README.md` for hashing, runtime/usage and PyTorch-vs-ONNX validation;
+`scripts/export_p14_onnx.py` re-exports it.
 
 ## External Controls (same protocol)
 

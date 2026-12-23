@@ -9,6 +9,15 @@
   (EUVP dominates at 88%). "Pooled" is the plain mean over the 1,352 pairs.
 - Significance: paired stratified bootstrap, 20,000 resamples.
 - Metrics: PSNR, SSIM, LPIPS (AlexNet), Edge-PSNR, GradSim, UIQM, UCIQE.
+- Promotion / tie-break rule (updated 2026-12-23): a candidate must first be
+  compared to the incumbent on official weighted PSNR (coral/UIEB/EUVP =
+  74/89/1189) with the same 1,352-pair paired stratified bootstrap. If the
+  overall weighted PSNR is similar (paired 95% CI crosses 0, or
+  |Δ weighted| <= 0.05 dB), the candidate is promoted when its unweighted
+  three-dataset macro PSNR `(PSNR_coral + PSNR_UIEB + PSNR_EUVP) / 3` is
+  higher than the incumbent's. Always report both the weighted delta and the
+  macro delta with paired CIs; if the macro is also a statistical tie the
+  incumbent stays.
 
 ## P14 final metrics (base -> TTA -> final)
 
