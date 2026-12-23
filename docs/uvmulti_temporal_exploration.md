@@ -149,8 +149,31 @@ seeds positive; seed-level diff SD ≈ 0.98 / 0.74), so with 3 seeds the effect
 is directional, not seed-level significant. Val PSNR is below center while test
 is above, shrinking the val-test gap (center 10.12 dB, nbr 9.71, drop50 8.90,
 drop75 8.68). Results `results/uvmulti/uvmulti_causal_*`, summary
-`results/uvmulti/uvmulti_causal_summary.md`; neighbour ablation diagnostics for
-these checkpoints in job 5316934.
+`results/uvmulti/uvmulti_causal_summary.md`.
+
+Neighbour ablation of the dropout checkpoints (job 5316934, a100x4, 40 min;
+mean 3 seeds, full-res PSNR; `results/uvmulti/causal_neighbor_ablation.json`):
+
+| model | test active | test zero | test shuf | test swap | sens | val active | val zero | train active | train zero |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Stage 1C nbr | 19.9191 | 15.9320 | 18.1567 | 19.9164 | 0.0651 | 29.6300 | 19.9479 | 34.8088 | 21.8483 |
+| nbr drop 0.50 | 20.3609 | 20.3401 | 19.3707 | 20.3623 | 0.0141 | 29.2641 | 29.3324 | 34.5249 | 34.3359 |
+| nbr drop 0.75 | 20.3287 | 20.5474 | 19.7255 | 20.3264 | 0.0133 | 29.0045 | 29.2756 | 33.7885 | 34.3075 |
+
+- Catastrophic neighbour dependence is removed: zero-input no longer collapses
+  (Stage 1C nbr −3.99 test / −7.78 val / −12.96 train; drop50 ≈ 0 / +0.07 /
+  −0.19; drop75 +0.22 / +0.27 / +0.52). Sensitivity drops 4.6× (0.065 →
+  0.014 / 0.013); swap stays neutral; shuffled neighbours still cost ~1.0 dB.
+- The recovered test gain is **not temporal**: with dropout active ≈ zero
+  (drop50 +0.021, drop75 −0.219), and the zero-input model (20.34 / 20.55)
+  already beats Stage 1C center (20.1218) by +0.22 / +0.43. Dropout regularises
+  the centre-like residual path rather than unlocking a generalisable neighbour
+  branch.
+- Overall at base32/8 videos: neighbour signal exists in the data (oracle
+  +3.17 dB) but no test-time temporal gain survives regularisation; the only
+  positive temporal result (Stage 1B +0.40) exists solely against a weak
+  base24 single-frame baseline. More training-video diversity (16–24+) is the
+  remaining untested lever before closing the line.
 
 ## Implications for EUVP / UIEB
 
@@ -158,6 +181,9 @@ No positive evidence yet that temporal learning can be transferred to EUVP or
 UIEB single-frame models: (1) the +0.40 dB Stage-1B gain is erased by a
 stronger single-frame head, (2) distillation to a single-frame student yields
 +0.15 dB but only relative to the weak baseline and remains below the strong
-single-frame baseline, (3) the only dataset with per-frame enhanced references
-and time-ordered video is UVMulti, while EUVP/UIEB are independent still
-images without temporal neighbours. P14 remains the final model.
+single-frame baseline, (3) neighbour-channel dropout removes the base32
+overfitting collapse but leaves active ≈ zero (no test-time temporal gain), and
+the residual gain is just a better centre-like path, (4) the only dataset with
+per-frame enhanced references and time-ordered video is UVMulti, while
+EUVP/UIEB are independent still images without temporal neighbours. P14 remains
+the final model.

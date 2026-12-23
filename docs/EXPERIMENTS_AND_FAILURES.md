@@ -136,7 +136,12 @@ Full detail in `docs/uvmulti_temporal_exploration.md`; artifacts under
   all three test videos positive on seed average. Seed-level variance is large
   (drop50 +0.56/+1.02/−0.86; drop75 −0.23/+1.06/−0.21), so with 3 seeds this
   is directional, not seed-level significant; val PSNR stays below center
-  (29.26/29.00 vs 30.24), val-test gap shrinks by ~1.4 dB. Supports the
-  overfitting interpretation.
+  (29.26/29.00 vs 30.24), val-test gap shrinks by ~1.4 dB. Neighbour ablation
+  (job 5316934): dropout removes the zero-input collapse (Stage 1C nbr test
+  zero 15.93 / train zero 21.85; drop50 20.34 / 34.34; drop75 20.55 / 34.31),
+  cuts neighbour sensitivity 4.6× (0.065 → 0.014/0.013), but active ≈ zero and
+  zero-input already beats center (20.12) — the gain is a regularised
+  centre-like path, not temporal. No generalisable test-time temporal gain at
+  base32/8 videos; only remaining lever is more training videos.
 - Conclusion: no positive evidence yet that temporal learning transfers to
   EUVP/UIEB single-frame models; P14 stays final.

@@ -106,9 +106,11 @@ per-image PSNR (computed with the HPC protocol). Individual strips are under
   over center; +0.40 dB for a base24 spatial residual head), but the gain
   vanishes against a stronger single-frame head (base32: −0.20 dB) because the
   neighbour branch overfits the 8 training videos (neighbour-channel dropout
-  during training recovers +0.21–0.24 dB over center on 3 seeds, noisy);
-  single-frame distillation only recovers +0.15 dB over the weak baseline. Not
-  used in the final model — see `docs/uvmulti_temporal_exploration.md`.
+  removes the zero-input collapse and recovers +0.21–0.24 dB over center on 3
+  seeds, but active ≈ zero, i.e. the gain is a regularised centre path, not
+  temporal); single-frame distillation only recovers +0.15 dB over the weak
+  baseline. Not used in the final model — see
+  `docs/uvmulti_temporal_exploration.md`.
 
 ## Repository Layout
 
