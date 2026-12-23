@@ -113,6 +113,9 @@ def main():
                     default=Path("/project/liuziang/ARC-Depth/phys_head/results_E/uvmulti_stage2a/ckpt"))
     ap.add_argument("--out", type=Path,
                     default=Path("/project/liuziang/ARC-Depth/phys_head/results_E/uvmulti_diag/neighbor_ablation.json"))
+    ap.add_argument("--extra", action="append", default=[],
+                    help="extra nbr ckpt dirs as name:path (seeds 42,43,44; nbr_s{seed}.pt)")
+    ap.add_argument("--only-extra", action="store_true")
     ap.add_argument("--device", default="cuda")
     args = ap.parse_args()
     device = torch.device(args.device if torch.cuda.is_available() else "cpu")
@@ -131,7 +134,7 @@ def main():
     t0 = time.time()
 
     # Stage 1C: center models + nbr models with ablations
-    for seed in [42, 43, 44]:
+    for seed in ([] if args.only_extra else [42, 43, 44]):
         cp = args.stage1c_ckpt / f"center_s{seed}.pt"
         if cp.exists():
             model, _ = load_ckpt(cp, device)
@@ -160,9 +163,9 @@ def main():
                   f"zero={r['train_sub']['zero']:.4f}", flush=True)
 
     # Stage 2A: weak teacher and its center baseline
-    for name, modes in [("teacher_nbr_s42", ["active", "zero", "shuf", "swap"]),
+    for name, modes in ([] if args.only_extra else [("teacher_nbr_s42", ["active", "zero", "shuf", "swap"]),
                         ("center_s42", ["zero"]),
-                        ("kd0.5_s42", ["zero"])]:
+                        ("kd0.5_s42", ["zero"])]):
         p = args.stage2a_ckpt / f"{name}.pt"
         if not p.exists():
             continue
@@ -177,6 +180,32 @@ def main():
         print(f"[diag] stage2a {name} test={ {m: round(r['test'][m],4) for m in modes} } "
               f"val={ {m: round(r['val'][m],4) for m in modes} } "
               f"train={ {m: round(r['train_sub'][m],4) for m in modes} }", flush=True)
+
+    # Extra nbr checkpoint dirs (e.g. causal dropout runs)
+    results["causal"] = {}
+    for spec in args.extra:
+        name, d = spec.split(":", 1)
+        ckdir = Path(d)
+        results["causal"][name] = {}
+        for seed in [42, 43, 44]:
+            p = ckdir / f"nbr_s{seed}.pt"
+            if not p.exists():
+                print(f"[diag] missing {p}", flush=True)
+                continue
+            model, _ = load_ckpt(p, device)
+            r = {}
+            for sp, idx in [("train_sub", tr), ("val", va), ("test", te)]:
+                modes = ["active", "zero", "shuf", "swap"]
+                rr = eval_modes(model, pack, idx, modes, device)
+                r[sp] = {m: float(rr[m].mean()) for m in modes}
+                r[sp]["sens_active_zero"] = float(rr["sens_active_zero"])
+            results["causal"][name][f"nbr_s{seed}"] = r
+            print(f"[diag] causal {name} s{seed} test active={r['test']['active']:.4f} "
+                  f"zero={r['test']['zero']:.4f} shuf={r['test']['shuf']:.4f} "
+                  f"swap={r['test']['swap']:.4f} sens={r['test']['sens_active_zero']:.5f} | "
+                  f"val active={r['val']['active']:.4f} zero={r['val']['zero']:.4f} "
+                  f"shuf={r['val']['shuf']:.4f} | train active={r['train_sub']['active']:.4f} "
+                  f"zero={r['train_sub']['zero']:.4f}", flush=True)
 
     results["seconds"] = round(time.time() - t0, 1)
     args.out.write_text(json.dumps(results, indent=2), encoding="utf-8")

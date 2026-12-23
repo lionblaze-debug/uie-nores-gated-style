@@ -129,13 +129,28 @@ direction). Neighbour pixels contain real temporally-aligned information
 single-frame baseline is weak (base24); once the single-frame head is strong
 (base32), the temporal branch is net negative.
 
-## Causal follow-up currently running
+## Causal follow-up: neighbour-channel dropout (job 5313363)
 
 `run_uvmulti_causal_dropout.sbatch` / `probe_uvmulti_stage1c_teacher.py
 --nbr-drop`: base32 / 64 ep / 3 seeds for nbr with per-sample neighbour-channel
-dropout p = 0.5 and p = 0.75 (zero channels 6:14 during training). If
-overfitting to the 8 training videos is the cause, nbr test PSNR should move
-back toward or above the center baseline 20.1218.
+dropout (zero channels 6:14 with probability p) p = 0.5 and p = 0.75.
+
+| model | test PSNR | val PSNR | Δ vs 1C center (frame bootstrap) | Δ vs 1C nbr |
+| --- | ---: | ---: | ---: | ---: |
+| 1C nbr | 19.9192 ± 0.3975 | 29.6301 | −0.2026 [−0.2336,−0.1717] | — |
+| nbr drop 0.50 | **20.3609 ± 0.4533** | 29.2641 | **+0.2391 [+0.2102,+0.2672]** (win 90.3%) | +0.4417 [+0.4281,+0.4550] |
+| nbr drop 0.75 | **20.3287 ± 0.2539** | 29.0045 | **+0.2069 [+0.1859,+0.2278]** (win 82.9%) | +0.4095 [+0.3810,+0.4368] |
+
+Seed-averaged per-video delta vs 1C center: drop50 video114 +0.134 / video23
++0.233 / video7 +0.350; drop75 +0.133 / +0.261 / +0.227 — all three test videos
+positive (1C nbr was negative on all three). Seed-level deltas are noisy
+(drop50 +0.558 / +1.020 / −0.861; drop75 −0.234 / +1.065 / −0.210; 2/3 and 1/3
+seeds positive; seed-level diff SD ≈ 0.98 / 0.74), so with 3 seeds the effect
+is directional, not seed-level significant. Val PSNR is below center while test
+is above, shrinking the val-test gap (center 10.12 dB, nbr 9.71, drop50 8.90,
+drop75 8.68). Results `results/uvmulti/uvmulti_causal_*`, summary
+`results/uvmulti/uvmulti_causal_summary.md`; neighbour ablation diagnostics for
+these checkpoints in job 5316934.
 
 ## Implications for EUVP / UIEB
 

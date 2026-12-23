@@ -129,7 +129,14 @@ Full detail in `docs/uvmulti_temporal_exploration.md`; artifacts under
   train-test gap (+0.86 dB), collapses with zeroed neighbours (19.92 → 15.93)
   and with other-video neighbours (18.16), nearly invariant to prev/next swap
   (19.92) → overfits the 8 training videos using neighbour appearance rather
-  than motion. A causal dropout follow-up (p=0.5/0.75) is in
-  `run_uvmulti_causal_dropout.sbatch`.
+  than motion.
+- Causal follow-up (neighbour-channel dropout at training, base32/64ep/3 seeds,
+  job 5313363): drop0.50 test **20.3609** (+0.239 [+0.210,+0.267] vs center
+  20.1218; +0.442 vs 1C nbr), drop0.75 **20.3287** (+0.207 [+0.186,+0.228]);
+  all three test videos positive on seed average. Seed-level variance is large
+  (drop50 +0.56/+1.02/−0.86; drop75 −0.23/+1.06/−0.21), so with 3 seeds this
+  is directional, not seed-level significant; val PSNR stays below center
+  (29.26/29.00 vs 30.24), val-test gap shrinks by ~1.4 dB. Supports the
+  overfitting interpretation.
 - Conclusion: no positive evidence yet that temporal learning transfers to
   EUVP/UIEB single-frame models; P14 stays final.
