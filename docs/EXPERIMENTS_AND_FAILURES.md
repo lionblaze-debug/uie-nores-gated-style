@@ -172,3 +172,31 @@ Full detail in `docs/uvmulti_temporal_exploration.md`; artifacts under
   P14 stays final. Results `results/uvmulti/s0b_*`.
 - Conclusion: no positive evidence yet that temporal learning transfers to
   EUVP/UIEB single-frame models; P14 stays final.
+
+## 10. Staged backbone unfreeze (directions 1+2, job 5329518)
+
+Goal: stop freezing the backbone; test a conservative staged unfreeze from
+`runs/F_nores/best.pt` with evaluation-weight sampling and an output anchor.
+Recipe (`scripts/finetune_backbone_staged.py`): phase 1 head+decoder only
+(0.541M) for 5 ep; phase 2 + `net.enc3`/`net.ssm` (+1.093M) to ep 12; phase 3
++ `net.enc1/enc2` (+0.268M) to ep 20. Group LRs 3e-5 / 0.5× / 0.25× cosine to
+2e-6; per epoch 16×48 crops-256 + 12×12 crops-512; sampling aligned with
+evaluation weights (uieb/euvp/coral = 0.0656/0.8768/0.0546); anchor
+0.5·L1(student, frozen NORES) on EUVP+coral only; EMA 0.99, best selected by
+weighted val crop-256 PSNR. 20 epochs, 4039 s training, 1h25m job.
+
+Best ep18 (EMA) val weighted 24.4066 (step0 24.3933; +0.013). Full-res test
+1352: **24.1533** PSNR (base 24.1371, P14 24.3299), SSIM 0.87194 (base
+0.87191, P14 0.87335). Delta vs base **+0.0162 [+0.0075,+0.0250]**; vs P14
+−0.1766 [−0.2310,−0.1240]. Groups vs base: coral +0.0085 (35.380), UIEB
++0.1169 (19.957), EUVP +0.0091 (23.769).
+
+Reading: safe (no forbidden forgetting) but tiny. Full backbone was only
+unfrozen for the last 8 epochs at ≤7.5e-6 and the 0.5 anchor on 88%-weight EUVP
+suppresses movement; each phase added ~+0.004–0.005 weighted. This proves
+"staged unfreeze + aligned sampling + anchor" avoids collapse but a
+conservative recipe cannot approach P14's +0.193 style-head gain. Next real
+test needs stronger LR/longer full-backbone phase (or anchor-only on EUVP)
+plus re-fitting the P14 style heads on the new backbone.
+Artifacts: `results/backbone_staged/{history.json,test_summary.json,compare.json,test_pred_metrics.npz}`,
+`scripts/finetune_backbone_staged.py`, `scripts/run_staged_unfreeze*.sbatch`.

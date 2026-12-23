@@ -97,6 +97,10 @@ per-image PSNR (computed with the HPC protocol). Individual strips are under
   UIEB gain (20.69, +0.85 vs base) and still drifts coral (-0.21), pooled
   24.16 (+0.02, n.s.). Neither beats P14; UIEB is 6.6% of the weighted metric.
   See `docs/RESULTS.md`.
+- Staged backbone unfreeze with evaluation-weight sampling, dual crops and a
+  frozen-output anchor (20 ep, 1.9M) is safe but small: test 24.1533 vs base
+  24.1371 (+0.0162 [+0.0075,+0.0250]) and P14 24.3299 (−0.177); UIEB +0.117,
+  EUVP +0.009, coral +0.009. See `docs/EXPERIMENTS_AND_FAILURES.md` §10.
 - Structural retraining arms all failed to beat the base under the EUVP
   guardrail: 3-band FDFEF (full and isolated), multi-scale FFT loss, zero-init
   bottleneck FFT branch (frozen backbone), Stage A2 global affine head, and
