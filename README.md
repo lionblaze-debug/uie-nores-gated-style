@@ -75,14 +75,17 @@ per-image PSNR (computed with the HPC protocol). Individual strips are under
 
 ## Key Findings
 
-- **Current best (2026-12-24, P14-refit-v2):** refitting the P14 style-head
-  stack + 5-seed domain gate on the staged-v2 backbone gives test **24.3635**
-  PSNR (base 24.2131, +0.1504 [+0.1033,+0.1980]) and macro **27.5393**. vs P14
-  (24.3299 / 27.4654): weighted **+0.0335 [−0.0008,+0.0693]** (tie by the
-  promotion rule), macro **+0.0739** -> promoted. Groups vs P14: coral +0.060
-  (CI [+0.020,+0.101]), UIEB +0.138, EUVP +0.024. SSIM 0.87321 (P14 0.87335;
-  UIEB SSIM higher, EUVP slightly lower). See `results/p14_refit_v2/` and
-  `docs/RESULTS.md`.
+- **Current best by the PSNR/macro rule (2026-12-24, P14-refit-v2):** refitting
+  the P14 style-head stack + 5-seed domain gate on the staged-v2 backbone gives
+  test **24.3635** PSNR (base 24.2131, +0.1504 [+0.1033,+0.1980]) and macro
+  **27.5393**. vs P14 (24.3299 / 27.4654): weighted **+0.0335 [−0.0008,+0.0693]**
+  (tie) -> macro **+0.0739** -> promoted on PSNR/macro. Groups vs P14: coral
+  +0.060 (CI [+0.020,+0.101]), UIEB +0.138, EUVP +0.024. **Caveat — not
+  uniformly better:** full 7-metric re-run shows SSIM/Edge tie, but LPIPS
+  +0.00134, GradSim −0.00005, UIQM −0.00071, UCIQE −0.00160 worse than P14
+  (mostly EUVP; UIEB LPIPS/SSIM improve). Val-chosen tau (0.9) gives no test
+  gain; tau 0.8 kept. The released ONNX stays P14 for now. See
+  `results/p14_refit_v2/` and `docs/RESULTS.md`.
 - Full-image style adaptation is the strongest single add-on: +0.19 dB overall
   with `+2.16` dB on coral and `+1.28` dB on UIEB.
 - The style head must be gated: an always-open style head is strongly negative on

@@ -269,7 +269,16 @@ EUVP 23.773; macro 27.5393; SSIM 0.87321). vs P14: weighted +0.0335
 best under the promotion tie-break rule**. Group deltas vs P14: coral +0.060
 [+0.020,+0.101], UIEB +0.138 [−0.183,+0.486], EUVP +0.024 [−0.007,+0.055].
 Gate open on 165 test images (slightly fewer EUVP false opens than P14's 170).
-Caveats: weighted delta CI crosses zero; gains are mostly coral/UIEB; LPIPS /
-edge / UIQM / UCIQE and ONNX export not yet done for the new model.
-Artifacts: `results/p14_refit_v2/`, `scripts/refit_p14_on_v2.py`,
-`scripts/run_refit_p14_v2.sbatch`.
+Caveats: weighted delta CI crosses zero; gains are mostly coral/UIEB. Full
+7-metric re-run (job 5351345) shows refit-v2 is NOT uniformly non-inferior:
+SSIM (-0.00013) and Edge-PSNR (+0.023) are ties, PSNR +0.0335 (tie), but LPIPS
+(+0.00134), GradSim (-0.00005), UIQM (-0.00071) and UCIQE (-0.00160) are worse
+than P14 (LPIPS/UIQM losses concentrated in EUVP, while UIEB LPIPS/SSIM
+improve). Val tau calibration (job 5351346) prefers 0.9 (+0.008 val weighted
+over 0.8) but gives no test gain (24.3623 vs 24.3635); tau 0.8 kept. ONNX
+export code supports `--variant p14_refit_v2` (exported and validated locally:
+maxdiff 7.7e-6 on an open-gate UIEB image / 2.4e-7 closed on EUVP), but the
+file is not released — `exports/p14.onnx` stays P14 pending a decision on the
+metric tradeoff. Artifacts: `results/p14_refit_v2/`,
+`scripts/refit_p14_on_v2.py`, `scripts/fullmetrics_refit_v2.py`,
+`scripts/eval_refit_val_tau.py`, `scripts/run_refit_*.sbatch`.

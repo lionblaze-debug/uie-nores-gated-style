@@ -69,12 +69,34 @@ neg; 5-seed DomainClf gate, tau 0.8; hflip TTA; evaluator and cache rebuilt by
   mlp123 25.972, wide 25.930.
 - SSIM: 0.87321 overall (P14 0.87335) — UIEB higher (0.87396 vs 0.87242),
   EUVP slightly lower (0.86597 vs 0.86624), coral equal (0.98867).
-- Caveat: the weighted gain is inside noise (CI barely crosses 0); the
-  promotion rests on the higher 3-dataset macro. LPIPS/edge/UIQM/UCIQE for
-  this model have not been re-run yet.
+
+### Full 7-metric suite vs P14 (job 5351345, from cache; tau 0.8)
+
+| Metric | P14 final | P14-refit-v2 | Delta | Paired 95% CI | Verdict |
+| --- | ---: | ---: | ---: | --- | --- |
+| PSNR | 24.32994 | 24.36349 | +0.03355 | [−0.00088,+0.06940] | tie (higher mean) |
+| SSIM | 0.87335 | 0.87321 | −0.00013 | [−0.00073,+0.00044] | tie |
+| LPIPS | 0.20615 | 0.20749 | +0.00134 | [+0.00077,+0.00189] | **worse** |
+| Edge-PSNR | 22.92729 | 22.95013 | +0.02284 | [−0.00388,+0.05065] | tie (higher mean) |
+| GradSim | 0.98438 | 0.98433 | −0.00005 | [−0.00009,−0.00002] | **slightly worse** |
+| UIQM | 0.41510 | 0.41440 | −0.00071 | [−0.00095,−0.00047] | **worse** |
+| UCIQE | 0.32437 | 0.32277 | −0.00160 | [−0.00195,−0.00125] | **worse** |
+
+- **Not uniformly non-inferior.** Refit-v2 trades perceptual/chroma metrics for
+  PSNR/macro: LPIPS loss is concentrated in EUVP (+0.00168; UIEB improves
+  −0.00236), UIQM loss in EUVP (−0.00085; coral +0.00098), UCIQE lower in all
+  three groups; edge-PSNR improves on UIEB (+0.176) and is flat on EUVP (+0.014).
+  Under the PSNR/macro promotion rule refit-v2 advances, but the released ONNX
+  (`exports/p14.onnx`) stays P14 until a decision on the metric tradeoff.
+- Val tau re-check (job 5351346, 1352 val): base 24.3259 / TTA 24.3473 /
+  ungated style 24.3962 / tau 0.8 24.4685. Best val weighted tau = 0.9
+  (24.4764, +0.0079 over 0.8; val macro best at 0.5). On test, tau 0.9 gives
+  24.3623 / macro 27.5347 vs tau 0.8 24.3635 / 27.5393 — plateau, no real gain;
+  keep tau = 0.8. Artifacts: `results/p14_refit_v2/p14_refit_v2_val_tau.*`.
 
 Per-image arrays and compare: `results/p14_refit_v2/{p14_refit_v2.npz,compare.json,p14_refit_v2.json}`;
-weights: `results/p14_refit_v2/p14_refit_v2_heads.pt`.
+weights: `results/p14_refit_v2/p14_refit_v2_heads.pt`; full metrics:
+`results/p14_refit_v2/p14_refit_v2_fullmetrics.{json,npz}`, `metrics_vs_p14.json`.
 
 
 ## Per-dataset metrics: base vs P14

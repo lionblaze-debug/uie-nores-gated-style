@@ -1,0 +1,47 @@
+[p14vt] start 2026-12-24 12:08:50 host=g0042 gpu=Tesla V100-SXM2-16GB
+[model] FineSSM head ch=48 grid=16 state=16 expand=1 residual=False deg=True colour_op=full3x3 freq=False gate=False fadapter=False dcnres=off (inference returns J only)
+[valtau] model=1.902M heads=['neg', 'mlp123', 'wide', 'mse', 'pca'] clfs=5
+  [valtau] 50/1352 54s eta 1396s
+  [valtau] 100/1352 98s eta 1229s
+  [valtau] 150/1352 142s eta 1139s
+  [valtau] 200/1352 186s eta 1073s
+  [valtau] 250/1352 231s eta 1018s
+  [valtau] 300/1352 275s eta 964s
+  [valtau] 350/1352 317s eta 908s
+  [valtau] 400/1352 362s eta 863s
+  [valtau] 450/1352 410s eta 821s
+  [valtau] 500/1352 454s eta 774s
+  [valtau] 550/1352 499s eta 727s
+  [valtau] 600/1352 543s eta 681s
+  [valtau] 650/1352 587s eta 634s
+  [valtau] 700/1352 631s eta 588s
+  [valtau] 750/1352 676s eta 543s
+  [valtau] 800/1352 720s eta 497s
+  [valtau] 850/1352 765s eta 452s
+  [valtau] 900/1352 809s eta 406s
+  [valtau] 950/1352 856s eta 362s
+  [valtau] 1000/1352 904s eta 318s
+  [valtau] 1050/1352 952s eta 274s
+  [valtau] 1100/1352 1001s eta 229s
+  [valtau] 1150/1352 1048s eta 184s
+  [valtau] 1200/1352 1137s eta 144s
+  [valtau] 1250/1352 1303s eta 106s
+  [valtau] 1300/1352 1668s eta 67s
+  [valtau] 1350/1352 2010s eta 3s
+  [valtau] 1352/1352 2024s eta 0s
+[valtau] tau=0.500 weighted=24.4622 macro=27.6260 groups={'coral': 37.582, 'uieb': 21.423, 'euvp': 23.873} open=171
+[valtau] tau=0.600 weighted=24.4620 macro=27.6121 groups={'coral': 37.582, 'uieb': 21.378, 'euvp': 23.876} open=167
+[valtau] tau=0.700 weighted=24.4640 macro=27.6084 groups={'coral': 37.582, 'uieb': 21.364, 'euvp': 23.88} open=161
+[valtau] tau=0.750 weighted=24.4689 macro=27.6102 groups={'coral': 37.582, 'uieb': 21.364, 'euvp': 23.885} open=159
+[valtau] tau=0.800 weighted=24.4685 macro=27.6083 groups={'coral': 37.582, 'uieb': 21.358, 'euvp': 23.885} open=158
+[valtau] tau=0.850 weighted=24.4739 macro=27.6091 groups={'coral': 37.582, 'uieb': 21.354, 'euvp': 23.892} open=155
+[valtau] tau=0.900 weighted=24.4764 macro=27.6101 groups={'coral': 37.582, 'uieb': 21.354, 'euvp': 23.894} open=154
+[valtau] tau=0.950 weighted=24.4725 macro=27.5942 groups={'coral': 37.582, 'uieb': 21.307, 'euvp': 23.894} open=152
+[valtau] tau=0.970 weighted=24.4740 macro=27.5948 groups={'coral': 37.582, 'uieb': 21.307, 'euvp': 23.895} open=151
+[valtau] tau=0.980 weighted=24.4716 macro=27.5827 groups={'coral': 37.582, 'uieb': 21.271, 'euvp': 23.895} open=150
+[valtau] tau=0.990 weighted=24.4696 macro=27.5727 groups={'coral': 37.582, 'uieb': 21.241, 'euvp': 23.895} open=148
+[valtau] tau=0.995 weighted=24.4665 macro=27.5544 groups={'coral': 37.582, 'uieb': 21.186, 'euvp': 23.896} open=144
+[valtau] tau=1.010 weighted=24.3473 macro=26.8397 groups={'coral': 36.045, 'uieb': 20.573, 'euvp': 23.902} open=0
+[valtau] best tau weighted=0.9 macro=0.5 saved results_E/p14_refit_v2_val_tau.json
+[valtau] saved results_E/p14_refit_v2_val_tau.npz
+[p14vt] exit=0 2026-12-24 12:42:53

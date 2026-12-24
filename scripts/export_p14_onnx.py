@@ -444,10 +444,65 @@ def load_p14(root: Path, device: torch.device):
     return wrapper
 
 
+def load_p14_refit_v2(root: Path, device: torch.device, ckpt_path: Path | None = None,
+                      heads_path: Path | None = None, tau: float = 0.8):
+    """Load P14-refit-v2: staged-v2 backbone + refit P14 heads/gate (stored in one file)."""
+    ck = root / "checkpoints"
+    ckpt_path = ckpt_path or (ck / "F_STAGED2_best.pt")
+    heads_path = heads_path or (ck / "p14_refit_v2_heads.pt")
+    base, meta, kwargs, n_param, _ = xbench.load_model(ckpt_path, device)
+    base.eval()
+    for p in base.parameters():
+        p.requires_grad_(False)
+    flags = {
+        "use_dcn": getattr(base, "use_dcn", None), "use_hybrid": getattr(base, "use_hybrid", None),
+        "use_gate": getattr(base, "use_gate", None), "use_fadapter": getattr(base, "use_fadapter", None),
+        "use_dcnres": getattr(base, "use_dcnres", None),
+    }
+    print(f"[p14v2-export] backbone={ckpt_path.name} params={n_param/1e6:.3f}M flags={flags}", flush=True)
+    if flags["use_dcn"] or flags["use_hybrid"] or flags["use_fadapter"] or flags["use_dcnres"] or flags["use_gate"]:
+        raise RuntimeError(f"Unexpected NORES branch flags: {flags}")
+    hc = torch.load(heads_path, map_location="cpu", weights_only=False)
+    xm = torch.as_tensor(hc["xm"], dtype=torch.float32)
+    xs = torch.as_tensor(hc["xs"], dtype=torch.float32)
+    d_in = int(xm.numel())
+    if d_in != 678:
+        raise RuntimeError(f"expected d_in=678, got {d_in}")
+    hs = hc["heads"]
+
+    def load_head(mod, sd):
+        mod.load_state_dict(sd, strict=True)
+        mod.eval()
+        return mod
+
+    heads = {
+        "neg": load_head(GatedStyleHead(d_in, 256), hs["neg"]),
+        "mlp123": load_head(GatedStyleHead(d_in, 256), hs["mlp123"]),
+        "wide": load_head(GatedStyleHead(d_in, 512), hs["wide"]),
+        "pca": load_head(LowRankStyleHead(d_in, hc["basis"].float(), 256), hs["pca"]),
+        "mse": load_head(GatedStyleHead(d_in, 256), hs["mse"]),
+    }
+    clfs = []
+    for st in hc["gate"]["clfs"]:
+        clf = DomainClf(d_in)
+        clf.load_state_dict(st, strict=True)
+        clf.eval()
+        clfs.append(clf)
+    for h in list(heads.values()) + clfs:
+        for p in h.parameters():
+            p.requires_grad_(False)
+    wrapper = P14Onnx(base, heads, clfs, xm, xs, tau=tau).to(device).eval()
+    return wrapper
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--root", type=Path, default=ROOT)
-    ap.add_argument("--out", type=Path, default=ROOT / "exports" / "p14.onnx")
+    ap.add_argument("--variant", choices=["p14", "p14_refit_v2"], default="p14")
+    ap.add_argument("--ckpt", type=Path, default=None)
+    ap.add_argument("--heads", type=Path, default=None)
+    ap.add_argument("--tau", type=float, default=0.8)
+    ap.add_argument("--out", type=Path, default=None)
     ap.add_argument("--dummy-h", type=int, default=128)
     ap.add_argument("--dummy-w", type=int, default=128)
     ap.add_argument("--opset", type=int, default=20)
@@ -455,7 +510,14 @@ def main():
     args = ap.parse_args()
 
     device = torch.device("cpu")
-    wrapper = load_p14(args.root, device)
+    if args.variant == "p14":
+        wrapper = load_p14(args.root, device)
+        if args.out is None:
+            args.out = args.root / "exports" / "p14.onnx"
+    else:
+        wrapper = load_p14_refit_v2(args.root, device, args.ckpt, args.heads, args.tau)
+        if args.out is None:
+            args.out = args.root / "exports" / "p14_refit_v2.onnx"
     args.out.parent.mkdir(parents=True, exist_ok=True)
 
     # Patch FDFEF / SimpleSSM to export-friendly equivalents for the whole graph.
