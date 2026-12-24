@@ -41,6 +41,42 @@ Per-image arrays: `results/p14_fullmetrics.npz` (`names`, `groups`, `pdom`,
 `{base,tta,final}_{psnr,ssim,lpips,edge_psnr,grad_sim,uiqm,uciqe}`).
 
 
+## Current best: P14-refit-v2 on the staged-v2 backbone (2026-12-24)
+
+Backbone = staged v2 (`runs/F_STAGED2/best.pt`, base 24.2131). Same P14 recipe
+re-trained on its features (probe-train = 587 coral + 712 UIEB + 1600 EUVP,
+289 / 2610 stratified holdout; heads mlp42/mlp123/wide/pca/mse + OOF-weighted
+neg; 5-seed DomainClf gate, tau 0.8; hflip TTA; evaluator and cache rebuilt by
+`scripts/refit_p14_on_v2.py`, job 5348653, 1h55m). Full-res 1352 test:
+
+| Model | PSNR | vs base [CI] | coral | UIEB | EUVP | macro | SSIM |
+| --- | ---: | --- | ---: | ---: | ---: | ---: | ---: |
+| NORES base | 24.1371 | — | 35.372 | 19.840 | 23.760 | 26.3237 | 0.87191 |
+| P14 (previous best) | 24.3299 | +0.1928 | 37.530 | 21.118 | 23.749 | 27.4654 | 0.87335 |
+| staged v2 backbone | 24.2131 | +0.0760 [+0.0402,+0.1127] | 35.790 | 20.383 | 23.779 | 26.6507 | 0.87211 |
+| v2 + frozen P14 heads | 24.3338 | +0.1967 | 37.363 | 21.168 | 23.760 | 27.4303 | 0.87299 |
+| **P14-refit-v2 (new best)** | **24.3635** | **+0.1504 [+0.1033,+0.1980]** | **37.589** | **21.255** | **23.773** | **27.5393** | 0.87321 |
+
+- vs P14: weighted **+0.0335 CI [−0.0008,+0.0693]** (tie) -> macro
+  **27.5393 vs 27.4654 (+0.0739)** -> **promoted** under the tie-break rule.
+  Group deltas vs P14: coral +0.0598 (CI [+0.0203,+0.1008]), UIEB +0.1379
+  (CI [−0.1826,+0.4863]), EUVP +0.0241 (CI [−0.0066,+0.0551]).
+- Pipeline sanity: base 24.2131 and TTA 24.2363 reproduce the earlier frozen
+  run exactly; ungated style 24.2700 (EUVP −0.113); gated final 24.3635.
+- Gate: 5-seed ensemble test acc 98.4%; pdom>=0.8 on 165 test images
+  (coral 74/74, UIEB 81/89, EUVP 10/1189); pdom correlates 0.988 with P14's.
+  Head holdout PSNR: neg 26.114, mse 26.071, mlp42 25.986, pca 25.982,
+  mlp123 25.972, wide 25.930.
+- SSIM: 0.87321 overall (P14 0.87335) — UIEB higher (0.87396 vs 0.87242),
+  EUVP slightly lower (0.86597 vs 0.86624), coral equal (0.98867).
+- Caveat: the weighted gain is inside noise (CI barely crosses 0); the
+  promotion rests on the higher 3-dataset macro. LPIPS/edge/UIQM/UCIQE for
+  this model have not been re-run yet.
+
+Per-image arrays and compare: `results/p14_refit_v2/{p14_refit_v2.npz,compare.json,p14_refit_v2.json}`;
+weights: `results/p14_refit_v2/p14_refit_v2_heads.pt`.
+
+
 ## Per-dataset metrics: base vs P14
 
 Paired stratified bootstrap (20k) per group; `base` is frozen NORES, `P14` is

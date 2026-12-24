@@ -251,3 +251,25 @@ Full-res test 1352 (base 24.1371, P14 24.3299, v1 24.1533):
 Artifacts: `results/backbone_staged/staged2/{history.json,test_summary.json,compare.json,test_pred_metrics.npz,staged2_p14_frozen.json,staged2_p14_frozen.npz,arc_STAGED2.log,arc_STG2P14.log}`,
 `scripts/finetune_backbone_staged.py`, `scripts/run_staged_unfreeze_v2*.sbatch`,
 `scripts/run_staged2_p14eval.sbatch`.
+
+## 12. P14 style heads/gate refit on the staged-v2 backbone (positive, job 5348653)
+
+Follow-up to §11: the frozen P14 heads on the v2 backbone only tied P14, so the
+full P14 recipe was re-run on v2 features with `scripts/refit_p14_on_v2.py`:
+cache of 2899 probe-train images (587 coral + 712 UIEB + 1600 sampled EUVP) +
+1352 test with hflip TTA y0; 10% stratified holdout; mlp42 / mlp123 / wide /
+pca(k=8) / mse (warm-start from mlp42, 8 ep MSE lr 2e-4) + OOF-weighted neg
+(4 folds x 22 ep, weight 1 if OOF delta > 0.02 else 0.25) + 5-seed DomainClf
+ensemble (60 ep). 1h55m on a V100 (cache build 6110 s, heads/OOF ~10 min).
+
+Full-res 1352 test: base 24.2131 -> TTA 24.2363 -> ungated style 24.2700
+(EUVP -0.113) -> **gated final 24.3635** (coral 37.589 / UIEB 21.255 /
+EUVP 23.773; macro 27.5393; SSIM 0.87321). vs P14: weighted +0.0335
+[−0.0008,+0.0693] (tie) and macro +0.0739 -> **P14-refit-v2 becomes the new
+best under the promotion tie-break rule**. Group deltas vs P14: coral +0.060
+[+0.020,+0.101], UIEB +0.138 [−0.183,+0.486], EUVP +0.024 [−0.007,+0.055].
+Gate open on 165 test images (slightly fewer EUVP false opens than P14's 170).
+Caveats: weighted delta CI crosses zero; gains are mostly coral/UIEB; LPIPS /
+edge / UIQM / UCIQE and ONNX export not yet done for the new model.
+Artifacts: `results/p14_refit_v2/`, `scripts/refit_p14_on_v2.py`,
+`scripts/run_refit_p14_v2.sbatch`.

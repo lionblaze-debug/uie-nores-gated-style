@@ -1,0 +1,92 @@
+[p14refit] start 2026-12-24 08:31:20 host=g0049 gpu=Tesla V100-SXM2-16GB
+[model] FineSSM head ch=48 grid=16 state=16 expand=1 residual=False deg=True colour_op=full3x3 freq=False gate=False fadapter=False dcnres=off (inference returns J only)
+[refit] collecting cache: train=2899 test=1352 groups_train={'coral': 587, 'uieb': 712, 'euvp': 1600}
+  [collect train train] 100/2899 (306s)
+  [collect train train] 200/2899 (612s)
+  [collect train train] 300/2899 (916s)
+  [collect train train] 400/2899 (1219s)
+  [collect train train] 500/2899 (1523s)
+  [collect train train] 600/2899 (1807s)
+  [collect train train] 700/2899 (2005s)
+  [collect train train] 800/2899 (2155s)
+  [collect train train] 900/2899 (2331s)
+  [collect train train] 1000/2899 (2517s)
+  [collect train train] 1100/2899 (2737s)
+  [collect train train] 1200/2899 (3154s)
+  [collect train train] 1300/2899 (3393s)
+  [collect train train] 1400/2899 (3446s)
+  [collect train train] 1500/2899 (3498s)
+  [collect train train] 1600/2899 (3551s)
+  [collect train train] 1700/2899 (3603s)
+  [collect train train] 1800/2899 (3655s)
+  [collect train train] 1900/2899 (3707s)
+  [collect train train] 2000/2899 (3760s)
+  [collect train train] 2100/2899 (3813s)
+  [collect train train] 2200/2899 (3866s)
+  [collect train train] 2300/2899 (3921s)
+  [collect train train] 2400/2899 (3973s)
+  [collect train train] 2500/2899 (4025s)
+  [collect train train] 2600/2899 (4079s)
+  [collect train train] 2700/2899 (4135s)
+  [collect train train] 2800/2899 (4191s)
+  [collect train train] 2899/2899 (4244s)
+  [collect test test] 100/1352 (84s)
+  [collect test test] 200/1352 (170s)
+  [collect test test] 300/1352 (255s)
+  [collect test test] 400/1352 (340s)
+  [collect test test] 500/1352 (425s)
+  [collect test test] 600/1352 (510s)
+  [collect test test] 700/1352 (595s)
+  [collect test test] 800/1352 (680s)
+  [collect test test] 900/1352 (766s)
+  [collect test test] 1000/1352 (856s)
+  [collect test test] 1100/1352 (948s)
+  [collect test test] 1200/1352 (1072s)
+  [collect test test] 1300/1352 (1512s)
+  [collect test test] 1352/1352 (1841s)
+[refit] cache saved results_E/refit_cache_staged2.pt (6110s)
+[refit] p14_refit_v2: train=2899 test=1352 d_in=678 test base PSNR 24.213 (coral 35.790, uieb 20.383, euvp 23.779)
+[refit] fit=2610 hold=289
+  [head mlp42] holdout 25.9856 @ep36 (94s)
+  [head mlp123] holdout 25.9724 @ep24 (94s)
+  [head wide] holdout 25.9299 @ep36 (94s)
+  [head pca] holdout 25.9820 @ep40 (97s)
+  [head mse] holdout 26.0707 @ep8 (24s)
+  [gate 0] hold_bal=0.995 test_acc=0.985
+  [gate 1] hold_bal=0.996 test_acc=0.977
+  [gate 2] hold_bal=0.994 test_acc=0.971
+  [gate 3] hold_bal=0.996 test_acc=0.967
+  [gate 4] hold_bal=0.993 test_acc=0.979
+  [head oof0] holdout 25.8847 @ep20 (43s)
+  [oof fold 0] n_val=654 mean_delta=+0.347 frac_pos=0.55 (45s)
+  [head oof1] holdout 25.7618 @ep18 (41s)
+  [oof fold 1] n_val=652 mean_delta=+0.188 frac_pos=0.50 (87s)
+  [head oof2] holdout 25.9555 @ep18 (43s)
+  [oof fold 2] n_val=652 mean_delta=+0.238 frac_pos=0.56 (132s)
+  [head oof3] holdout 25.8302 @ep22 (41s)
+  [oof fold 3] n_val=652 mean_delta=+0.266 frac_pos=0.54 (175s)
+[refit] OOF delta frac_pos=0.538 w_neg mean=0.653
+  [head neg] holdout 26.1141 @ep38 (91s)
+[refit] saved heads results_E/p14_refit_v2_heads.pt
+  [eval] 100/1352 1s eta 17s
+  [eval] 200/1352 2s eta 14s
+  [eval] 300/1352 4s eta 13s
+  [eval] 400/1352 5s eta 11s
+  [eval] 500/1352 6s eta 10s
+  [eval] 600/1352 7s eta 9s
+  [eval] 700/1352 8s eta 8s
+  [eval] 800/1352 9s eta 6s
+  [eval] 900/1352 10s eta 5s
+  [eval] 1000/1352 11s eta 4s
+  [eval] 1100/1352 13s eta 3s
+  [eval] 1200/1352 14s eta 2s
+  [eval] 1300/1352 16s eta 1s
+  [eval] 1352/1352 17s eta 0s
+[refit] p14_refit_v2 base  pooled 24.2131 d=+0.0000 CI[+0.0000,+0.0000] win=0.000 groups={'coral': 35.79, 'uieb': 20.383, 'euvp': 23.779} d_groups={'coral': 0.0, 'uieb': 0.0, 'euvp': 0.0}
+[refit] p14_refit_v2 tta   pooled 24.2363 d=+0.0232 CI[+0.0171,+0.0295] win=0.641 groups={'coral': 35.897, 'uieb': 20.414, 'euvp': 23.797} d_groups={'coral': 0.107, 'uieb': 0.03, 'euvp': 0.017}
+[refit] p14_refit_v2 style pooled 24.2700 d=+0.0569 CI[-0.0042,+0.1174] win=0.534 groups={'coral': 37.589, 'uieb': 21.267, 'euvp': 23.666} d_groups={'coral': 1.799, 'uieb': 0.884, 'euvp': -0.113}
+[refit] p14_refit_v2 final pooled 24.3635 d=+0.1504 CI[+0.1033,+0.1980] win=0.646 groups={'coral': 37.589, 'uieb': 21.255, 'euvp': 23.773} d_groups={'coral': 1.799, 'uieb': 0.872, 'euvp': -0.006}
+[refit] macro PSNR: base=26.6508, tta=26.7024, style=27.5073, final=27.5393
+[refit] saved results_E/p14_refit_v2.json
+[refit] saved results_E/p14_refit_v2.npz
+[p14refit] exit=0 2026-12-24 10:26:31

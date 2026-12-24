@@ -75,6 +75,14 @@ per-image PSNR (computed with the HPC protocol). Individual strips are under
 
 ## Key Findings
 
+- **Current best (2026-12-24, P14-refit-v2):** refitting the P14 style-head
+  stack + 5-seed domain gate on the staged-v2 backbone gives test **24.3635**
+  PSNR (base 24.2131, +0.1504 [+0.1033,+0.1980]) and macro **27.5393**. vs P14
+  (24.3299 / 27.4654): weighted **+0.0335 [−0.0008,+0.0693]** (tie by the
+  promotion rule), macro **+0.0739** -> promoted. Groups vs P14: coral +0.060
+  (CI [+0.020,+0.101]), UIEB +0.138, EUVP +0.024. SSIM 0.87321 (P14 0.87335;
+  UIEB SSIM higher, EUVP slightly lower). See `results/p14_refit_v2/` and
+  `docs/RESULTS.md`.
 - Full-image style adaptation is the strongest single add-on: +0.19 dB overall
   with `+2.16` dB on coral and `+1.28` dB on UIEB.
 - The style head must be gated: an always-open style head is strongly negative on
@@ -114,11 +122,11 @@ per-image PSNR (computed with the HPC protocol). Individual strips are under
   [+0.0402,+0.1127]** (+0.0598 vs v1), UIEB +0.543, coral +0.418, EUVP +0.020;
   unweighted 3-dataset macro 26.651 vs base 26.324 (+0.327). The EUVP guardrail
   (floor gate) fired at epochs 21–23 and the selected best (ep30) stays within
-  tolerance. However the frozen P14 style head re-applied to the new backbone
-  ties P14 (24.3338 vs 24.3299, +0.0039 [−0.0323,+0.0406]) with slightly lower
-  macro (27.430 vs 27.465), so **P14 remains the final single model**; the new
-  backbone is the better base for any future head re-fit. See
-  `docs/EXPERIMENTS_AND_FAILURES.md` §11 and `results/backbone_staged/staged2/`.
+  tolerance. The frozen P14 style head re-applied to the new backbone ties P14
+  (24.3338 vs 24.3299, +0.0039 [−0.0323,+0.0406]); **refitting** the heads and
+  gate on the v2 backbone then gives 24.3635 and promotes it as the new best
+  (see the first bullet). See `docs/EXPERIMENTS_AND_FAILURES.md` §11–12 and
+  `results/backbone_staged/staged2/`.
 - Promotion rule (docs/RESULTS.md): when weighted PSNR is tied (paired CI
   crosses 0 or |Δ| ≤ 0.05 dB), the unweighted 3-dataset macro PSNR decides;
   if that also ties, keep the incumbent.
