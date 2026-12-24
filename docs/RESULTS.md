@@ -504,11 +504,14 @@ on the new backbone; weight 0.8 gate.
 Full 7-metric deltas of refit-v3 vs P14: SSIM +0.00035 (tie), LPIPS +0.00026
 (tie; refit-v2 was +0.00134 worse), Edge-PSNR +0.0203 (tie), GradSim 0.00000
 (tie), **UIQM -0.00056 and UCIQE -0.00127 (worse)**. Weighted PSNR tie by
-|Δ|<=0.05; macro +0.0079. Still not uniformly non-inferior -> ONNX stays P14.
+|Δ|<=0.05; macro +0.0079. **Accepted (2026-12-24) as the released model**:
+strongest single-backbone candidate, LPIPS/SSIM at parity, UIQM/UCIQE slightly
+lower; exported to `exports/p14_refit_v3.onnx` (sha256 42fb29e5...4e201,
+PyTorch-vs-ONNX maxdiff 8.05e-6 / 2.98e-7). `exports/p14.onnx` is kept for P14.
 
 Hybrid routing (refit-v2 style where its gate opens 165/1352, P14 NORES TTA
 otherwise) is the only candidate non-worse on all 7 metrics (6 ties + GradSim
-+0.00002 better). It uses two backbones.
++0.00002 better). It uses two backbones and was not chosen.
 
-Artifacts: `results/p14_refit_v3/` (json/npz/heads/fullmetrics/compare),
+Artifacts: `results/p14_refit_v3/` (json/npz/heads/fullmetrics/compare/onnx_validation),
 `results/backbone_staged/staged3/`, `results/p14_refit_v2/hybrid_routing.json`.

@@ -75,33 +75,28 @@ per-image PSNR (computed with the HPC protocol). Individual strips are under
 
 ## Key Findings
 
-- **Current best by the PSNR/macro rule (2026-12-24, P14-refit-v2):** refitting
-  the P14 style-head stack + 5-seed domain gate on the staged-v2 backbone gives
-  test **24.3635** PSNR (base 24.2131, +0.1504 [+0.1033,+0.1980]) and macro
-  **27.5393**. vs P14 (24.3299 / 27.4654): weighted **+0.0335 [−0.0008,+0.0693]**
-  (tie) -> macro **+0.0739** -> promoted on PSNR/macro. Groups vs P14: coral
-  +0.060 (CI [+0.020,+0.101]), UIEB +0.138, EUVP +0.024. **Caveat — not
-  uniformly better:** full 7-metric re-run shows SSIM/Edge tie, but LPIPS
-  +0.00134, GradSim −0.00005, UIQM −0.00071, UCIQE −0.00160 worse than P14
-  (mostly EUVP; UIEB LPIPS/SSIM improve). Val-chosen tau (0.9) gives no test
-  gain; tau 0.8 kept. The released ONNX stays P14 for now. See
-  `results/p14_refit_v2/` and `docs/RESULTS.md`.
-- **EUVP-perceptual-protected retrain (2026-12-24, P14-refit-v3):** the
-  refit-v2 losses were traced to the backbone itself (they exist at base/TTA,
-  before any style head; EUVP opens the gate on only 10/1189 images), so the
-  staged-v2 backbone was fine-tuned 12 ep with an EUVP teacher anchor
-  (L1 0.6 + LPIPS-Alex 0.2 to NORES) and a val EUVP-LPIPS floor gate. Backbone
-  EUVP drift shrinks (LPIPS +0.00171 -> +0.00028, SSIM -0.00024 -> +0.00019 vs
-  P14) at the cost of UIEB backbone gain (+0.391 vs +0.543). Full system
-  **24.3642** PSNR / macro **27.4733**; vs P14 weighted +0.0343
-  [+0.0075,+0.0632], LPIPS/SSIM/Edge/GradSim tie, but **UIQM −0.00056 and
-  UCIQE −0.00127 still worse** -> still not uniformly non-inferior, not
-  released. A zero-training **gate-routed hybrid** (refit-v2 head path where
-  the gate opens, P14/NORES TTA otherwise) is the only candidate that is
-  non-worse on all 7 metrics vs P14 (PSNR 24.3515, macro 27.5256; 6 ties +
-  GradSim better) but needs two backbones. See `results/p14_refit_v3/`,
-  `results/p14_refit_v2/hybrid_routing.json`, `docs/EXPERIMENTS_AND_FAILURES.md`
-  §13.
+- **Current best / released model (2026-12-24, P14-refit-v3):** a 12-epoch
+  EUVP-perceptual-protected fine-tune of the staged-v2 backbone (teacher anchor
+  NORES: L1 0.6 + LPIPS-Alex 0.2 on EUVP, val EUVP-LPIPS floor gate) followed
+  by a full P14 style-head/gate refit gives test **24.3642** PSNR (coral 37.565
+  / UIEB 21.065 / EUVP 23.790), macro **27.4733**, SSIM **0.87370**. vs P14
+  (24.3299 / 27.4654): weighted +0.0343 [+0.0075,+0.0632] (|Δ| ≤ 0.05 ->
+  tie), macro +0.0079 -> promoted. SSIM / LPIPS / Edge-PSNR / GradSim are ties
+  vs P14 (LPIPS drift fixed: +0.00134 -> +0.00026); UIQM −0.00056 and UCIQE
+  −0.00127 remain slightly below P14 (mostly UIEB head colour). This trade-off
+  was accepted and the model is released as `exports/p14_refit_v3.onnx`
+  (18.0 MB, validated maxdiff 8.0e-6 open / 3.0e-7 closed). See
+  `results/p14_refit_v3/`, `exports/README.md`, `docs/RESULTS.md` and
+  `docs/EXPERIMENTS_AND_FAILURES.md` §13.
+- **Earlier candidate (P14-refit-v2, superseded):** refitting the P14 style-head
+  stack + 5-seed gate on the staged-v2 backbone gave 24.3635 / macro 27.5393,
+  slightly higher PSNR/macro than v3 but with significantly worse LPIPS
+  (+0.00134), UIQM and UCIQE than P14 (mostly EUVP backbone drift). Its gate
+  was refit again in v3 to fix the EUVP perceptual regression. A zero-training
+  **gate-routed hybrid** (refit-v2 head path where the gate opens, P14/NORES
+  TTA otherwise) is the only candidate non-worse on all 7 metrics vs P14
+  (24.3515 / 27.5256; 6 ties + GradSim better) but needs two backbones. See
+  `results/p14_refit_v2/` and `results/p14_refit_v2/hybrid_routing.json`.
 - Full-image style adaptation is the strongest single add-on: +0.19 dB overall
   with `+2.16` dB on coral and `+1.28` dB on UIEB.
 - The style head must be gated: an always-open style head is strongly negative on
@@ -182,7 +177,7 @@ scripts/uvmulti/   UVMulti temporal exploration probes and sbatch scripts
 configs/            archived run configs (NORES, FUSION) and P14 inference config
 results/            compact JSON/NPZ metrics, experiment logs, legacy evaluations
 results/uvmulti/   UVMulti temporal exploration results (JSON/NPZ)
-exports/            P14 ONNX model (opset 20) + usage/validation notes
+exports/            ONNX models (opset 20): p14_refit_v3.onnx (best), p14.onnx + notes
 docs/               method notes, result tables, failures, reproducibility
 assets/             qualitative montages
 checkpoints/        key weights (not tracked in git; see checkpoints/README.md)
@@ -226,11 +221,12 @@ python scripts/probe_p14_fullmetrics.py \
 Retrain NORES from `Multi-V7-best.pt` (30 epochs, a100x4): see
 `scripts/run_F_nores.sh` and `configs/nores_run_config.json`.
 
-**ONNX export:** the complete P14 model is exported to
-`exports/p14.onnx` (opset 20, 18 MB, input `image` RGB float32 `[N,3,H,W]`
-with H,W multiples of 8, output `output` in `[0,1]`). See
-`exports/README.md` for hashing, runtime/usage and PyTorch-vs-ONNX validation;
-`scripts/export_p14_onnx.py` re-exports it.
+**ONNX export:** the released best model (P14-refit-v3) is exported to
+`exports/p14_refit_v3.onnx`, and the original P14 is kept as `exports/p14.onnx`
+(both opset 20, 18 MB, input `image` RGB float32 `[N,3,H,W]` with H,W
+multiples of 8, output `output` in `[0,1]`). See `exports/README.md` for
+hashing, runtime/usage and PyTorch-vs-ONNX validation;
+`scripts/export_p14_onnx.py` re-exports them (`--variant p14|p14_refit_v2|p14_refit_v3`).
 
 ## External Controls (same protocol)
 

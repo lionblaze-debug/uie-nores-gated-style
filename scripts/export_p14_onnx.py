@@ -445,11 +445,16 @@ def load_p14(root: Path, device: torch.device):
 
 
 def load_p14_refit_v2(root: Path, device: torch.device, ckpt_path: Path | None = None,
-                      heads_path: Path | None = None, tau: float = 0.8):
-    """Load P14-refit-v2: staged-v2 backbone + refit P14 heads/gate (stored in one file)."""
+                      heads_path: Path | None = None, tau: float = 0.8,
+                      variant: str = "p14_refit_v2"):
+    """Load a refit P14 variant: staged backbone + refit P14 heads/gate (stored in one file)."""
     ck = root / "checkpoints"
-    ckpt_path = ckpt_path or (ck / "F_STAGED2_best.pt")
-    heads_path = heads_path or (ck / "p14_refit_v2_heads.pt")
+    if variant == "p14_refit_v3":
+        ckpt_path = ckpt_path or (ck / "F_STAGED3_best.pt")
+        heads_path = heads_path or (ck / "p14_refit_v3_heads.pt")
+    else:
+        ckpt_path = ckpt_path or (ck / "F_STAGED2_best.pt")
+        heads_path = heads_path or (ck / "p14_refit_v2_heads.pt")
     base, meta, kwargs, n_param, _ = xbench.load_model(ckpt_path, device)
     base.eval()
     for p in base.parameters():
@@ -498,7 +503,7 @@ def load_p14_refit_v2(root: Path, device: torch.device, ckpt_path: Path | None =
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--root", type=Path, default=ROOT)
-    ap.add_argument("--variant", choices=["p14", "p14_refit_v2"], default="p14")
+    ap.add_argument("--variant", choices=["p14", "p14_refit_v2", "p14_refit_v3"], default="p14")
     ap.add_argument("--ckpt", type=Path, default=None)
     ap.add_argument("--heads", type=Path, default=None)
     ap.add_argument("--tau", type=float, default=0.8)
@@ -515,9 +520,10 @@ def main():
         if args.out is None:
             args.out = args.root / "exports" / "p14.onnx"
     else:
-        wrapper = load_p14_refit_v2(args.root, device, args.ckpt, args.heads, args.tau)
+        wrapper = load_p14_refit_v2(args.root, device, args.ckpt, args.heads, args.tau,
+                                    variant=args.variant)
         if args.out is None:
-            args.out = args.root / "exports" / "p14_refit_v2.onnx"
+            args.out = args.root / "exports" / f"{args.variant}.onnx"
     args.out.parent.mkdir(parents=True, exist_ok=True)
 
     # Patch FDFEF / SimpleSSM to export-friendly equivalents for the whole graph.

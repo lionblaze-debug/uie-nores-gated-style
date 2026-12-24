@@ -277,9 +277,9 @@ than P14 (LPIPS/UIQM losses concentrated in EUVP, while UIEB LPIPS/SSIM
 improve). Val tau calibration (job 5351346) prefers 0.9 (+0.008 val weighted
 over 0.8) but gives no test gain (24.3623 vs 24.3635); tau 0.8 kept. ONNX
 export code supports `--variant p14_refit_v2` (exported and validated locally:
-maxdiff 7.7e-6 on an open-gate UIEB image / 2.4e-7 closed on EUVP), but the
-file is not released — `exports/p14.onnx` stays P14 pending a decision on the
-metric tradeoff. Artifacts: `results/p14_refit_v2/`,
+maxdiff 7.7e-6 on an open-gate UIEB image / 2.4e-7 closed on EUVP), but this
+file was not released; the released successor is refit-v3 (§13). Artifacts:
+`results/p14_refit_v2/`,
 `scripts/refit_p14_on_v2.py`, `scripts/fullmetrics_refit_v2.py`,
 `scripts/eval_refit_val_tau.py`, `scripts/run_refit_*.sbatch`.
 
@@ -324,8 +324,17 @@ open 167 = coral 74 / UIEB 82 / EUVP 11). Full 7 metrics (job 5353677) vs P14:
 Under the PSNR/macro rule refit-v3 ties P14 on weighted PSNR (|Δ| <= 0.05 dB)
 and edges macro by +0.0079, but LPIPS/SSIM are now ties while UIQM/UCIQE are
 still worse (EUVP closed subset UCIQE -0.00108 from the backbone, UIEB style
-heads UCIQE -0.0046), so it is still not uniformly non-inferior and the ONNX
-was not re-released.
+heads UCIQE -0.0046), so it is not uniformly non-inferior.
+
+Decision (2026-12-24): after weighing the single-backbone option against the
+two-backbone hybrid, refit-v3 was **accepted as the released model** because it
+is the strongest single-backbone candidate (PSNR +0.034, macro +0.008, LPIPS
+and SSIM at parity with P14, only UIQM -0.00056 / UCIQE -0.00127 lower) and it
+avoids the double-backbone cost of the hybrid. Exported and released as
+`exports/p14_refit_v3.onnx` (18.02 MB, opset 20, sha256 42fb29e5...4e201;
+PyTorch-vs-ONNX maxdiff 8.05e-6 open UIEB / 2.98e-7 closed EUVP, dynamic shapes
+<= 3.5e-6; `results/p14_refit_v3/onnx_validation.json`). `exports/p14.onnx`
+remains for the original P14.
 
 Zero-training alternative: gate-routed hybrid (refit-v2 final where its gate
 opens, P14/NORES TTA otherwise; `results/p14_refit_v2/hybrid_routing.json`)
