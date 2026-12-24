@@ -86,6 +86,22 @@ per-image PSNR (computed with the HPC protocol). Individual strips are under
   (mostly EUVP; UIEB LPIPS/SSIM improve). Val-chosen tau (0.9) gives no test
   gain; tau 0.8 kept. The released ONNX stays P14 for now. See
   `results/p14_refit_v2/` and `docs/RESULTS.md`.
+- **EUVP-perceptual-protected retrain (2026-12-24, P14-refit-v3):** the
+  refit-v2 losses were traced to the backbone itself (they exist at base/TTA,
+  before any style head; EUVP opens the gate on only 10/1189 images), so the
+  staged-v2 backbone was fine-tuned 12 ep with an EUVP teacher anchor
+  (L1 0.6 + LPIPS-Alex 0.2 to NORES) and a val EUVP-LPIPS floor gate. Backbone
+  EUVP drift shrinks (LPIPS +0.00171 -> +0.00028, SSIM -0.00024 -> +0.00019 vs
+  P14) at the cost of UIEB backbone gain (+0.391 vs +0.543). Full system
+  **24.3642** PSNR / macro **27.4733**; vs P14 weighted +0.0343
+  [+0.0075,+0.0632], LPIPS/SSIM/Edge/GradSim tie, but **UIQM −0.00056 and
+  UCIQE −0.00127 still worse** -> still not uniformly non-inferior, not
+  released. A zero-training **gate-routed hybrid** (refit-v2 head path where
+  the gate opens, P14/NORES TTA otherwise) is the only candidate that is
+  non-worse on all 7 metrics vs P14 (PSNR 24.3515, macro 27.5256; 6 ties +
+  GradSim better) but needs two backbones. See `results/p14_refit_v3/`,
+  `results/p14_refit_v2/hybrid_routing.json`, `docs/EXPERIMENTS_AND_FAILURES.md`
+  §13.
 - Full-image style adaptation is the strongest single add-on: +0.19 dB overall
   with `+2.16` dB on coral and `+1.28` dB on UIEB.
 - The style head must be gated: an always-open style head is strongly negative on

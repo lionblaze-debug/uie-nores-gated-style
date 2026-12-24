@@ -486,3 +486,29 @@ Backbone-only retrain from `runs/F_nores/best.pt` (1.902M): 30 ep, phase split
 Artifacts: `results/backbone_staged/staged2/`, `docs/EXPERIMENTS_AND_FAILURES.md` §11,
 `scripts/finetune_backbone_staged.py`, `scripts/run_staged_unfreeze_v2*.sbatch`,
 `scripts/run_staged2_p14eval.sbatch`.
+
+## P14-refit-v3: EUVP-perceptual-protected backbone retrain (2026-12-24, 1352 test)
+
+Backbone `F_STAGED3` = `F_STAGED2` fine-tuned 12 ep with EUVP teacher anchor
+(NORES; L1 0.6 + LPIPS 0.2) and val EUVP-LPIPS/PNSR floor gate (selected ep8,
+val 24.4381, EUVP val LPIPS 0.21571 vs teacher 0.21517). P14 heads/gate refit
+on the new backbone; weight 0.8 gate.
+
+| Model | PSNR | vs P14 (paired CI) | coral | UIEB | EUVP | macro | SSIM |
+| --- | ---: | --- | ---: | ---: | ---: | ---: | ---: |
+| P14 (incumbent) | 24.3299 | — | 37.530 | 21.118 | 23.749 | 27.4654 | 0.87335 |
+| refit-v2 | 24.3635 | +0.0335 [-0.0009,+0.0694] | 37.589 | 21.255 | 23.773 | 27.5393 | 0.87321 |
+| **refit-v3** | **24.3642** | **+0.0343 [+0.0075,+0.0632]** | 37.565 | 21.065 | 23.790 | 27.4733 | 0.87370 |
+| hybrid (refit-v2 open + P14 closed) | 24.3515 | +0.0216 [-0.0011,+0.0461] | 37.589 | 21.226 | 23.762 | 27.5256 | 0.87351 |
+
+Full 7-metric deltas of refit-v3 vs P14: SSIM +0.00035 (tie), LPIPS +0.00026
+(tie; refit-v2 was +0.00134 worse), Edge-PSNR +0.0203 (tie), GradSim 0.00000
+(tie), **UIQM -0.00056 and UCIQE -0.00127 (worse)**. Weighted PSNR tie by
+|Δ|<=0.05; macro +0.0079. Still not uniformly non-inferior -> ONNX stays P14.
+
+Hybrid routing (refit-v2 style where its gate opens 165/1352, P14 NORES TTA
+otherwise) is the only candidate non-worse on all 7 metrics (6 ties + GradSim
++0.00002 better). It uses two backbones.
+
+Artifacts: `results/p14_refit_v3/` (json/npz/heads/fullmetrics/compare),
+`results/backbone_staged/staged3/`, `results/p14_refit_v2/hybrid_routing.json`.

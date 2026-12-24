@@ -1,0 +1,50 @@
+[staged3] start 2026-12-24 13:10:13 host=g0098 gpu=Tesla V100-SXM2-16GB
+[staged] mix uieb/euvp/coral=['0.0658', '0.8794', '0.0548'] lr=5e-05 anchor={'uieb': 0.0, 'euvp': 0.6, 'coral': 0.0} euvp_floor_tol=0.03 stages=(2,5)/12 crops=256x48 x16 + 512x12 x12 ema=0.99
+[model] FineSSM head ch=48 grid=16 state=16 expand=1 residual=False deg=True colour_op=full3x3 freq=False gate=False fadapter=False dcnres=off (inference returns J only)
+[staged] loaded runs/F_STAGED2/best.pt params=1.902M groups head/mid/early=0.541/1.093/0.268M epoch=60 val=0.05633091245992826
+[model] FineSSM head ch=48 grid=16 state=16 expand=1 residual=False deg=True colour_op=full3x3 freq=False gate=False fadapter=False dcnres=off (inference returns J only)
+[staged] frozen anchor teacher runs/F_nores/best.pt on gids=[1] weights={'uieb': 0.0, 'euvp': 0.6, 'coral': 0.0} lpips_w=0.2
+Setting up [LPIPS] perceptual loss: trunk [alex], v[0.1], spatial [off]
+/home/liuziang/project/ARC-Depth/venv/lib64/python3.9/site-packages/torchvision/models/_utils.py:208: UserWarning: The parameter 'pretrained' is deprecated since 0.13 and may be removed in the future, please use 'weights' instead.
+  warnings.warn(
+/home/liuziang/project/ARC-Depth/venv/lib64/python3.9/site-packages/torchvision/models/_utils.py:223: UserWarning: Arguments other than a weight enum or `None` for 'weights' are deprecated since 0.13 and may be removed in the future. The current behavior is equivalent to passing `weights=AlexNet_Weights.IMAGENET1K_V1`. You can also use `weights=AlexNet_Weights.DEFAULT` to get the most up-to-date weights.
+  warnings.warn(msg)
+Loading model from: /home/liuziang/project/ARC-Depth/venv/lib64/python3.9/site-packages/lpips/weights/v0.1/alex.pth
+[staged] LPIPS (alex) loaded for anchor/val
+[staged] loader crop=256 batch=48 steps=16 train pairs (uieb,euvp,coral)=[712, 9515, 587] workers=6
+[staged] loader crop=512 batch=12 steps=12 train pairs (uieb,euvp,coral)=[712, 9515, 587] workers=3
+[replay] val cache n=1352 groups={'coral': 73, 'uieb': 89, 'euvp': 1190} (5s)
+[staged] step0 val crop256 weighted=24.4189 groups={'coral': 35.3665, 'uieb': 20.8487, 'euvp': 24.0048} lpips={'coral': 0.03144, 'uieb': 0.16857, 'euvp': 0.21768}
+[staged] teacher val ref weighted=24.3933 euvp_psnr=24.0275 euvp_lpips=0.21517
+[staged] ep 1/12 phase=['head'] tr=0.54M loss=0.12854 anchor=0.00507 val_raw=24.3171 (c 34.678 u 20.728 e 23.941) val_ema=24.4222 (c 35.386 u 20.832 e 24.009) euvp_lp=0.21736(ref 0.21517) euvp_ok=1 lp_ok=0 lr=5.00e-05 t=116s
+[staged] ep 2/12 phase=['head'] tr=0.54M loss=0.12981 anchor=0.00537 val_raw=24.4138 (c 35.342 u 20.749 e 24.008) val_ema=24.4236 (c 35.349 u 20.815 e 24.014) euvp_lp=0.21706(ref 0.21517) euvp_ok=1 lp_ok=0 lr=4.92e-05 t=73s
+[staged] ep 3/12 phase=['head', 'mid'] tr=1.63M loss=0.12938 anchor=0.00442 val_raw=24.4202 (c 35.195 u 20.780 e 24.022) val_ema=24.4308 (c 35.368 u 20.809 e 24.021) euvp_lp=0.21668(ref 0.21517) euvp_ok=1 lp_ok=0 lr=4.67e-05 t=166s
+[staged] ep 4/12 phase=['head', 'mid'] tr=1.63M loss=0.12776 anchor=0.00392 val_raw=24.4233 (c 35.399 u 20.771 e 24.014) val_ema=24.4366 (c 35.379 u 20.819 e 24.026) euvp_lp=0.21644(ref 0.21517) euvp_ok=1 lp_ok=0 lr=4.28e-05 t=165s
+[staged] ep 5/12 phase=['head', 'mid'] tr=1.63M loss=0.12483 anchor=0.00375 val_raw=24.4157 (c 35.149 u 20.771 e 24.021) val_ema=24.4388 (c 35.394 u 20.808 e 24.029) euvp_lp=0.21625(ref 0.21517) euvp_ok=1 lp_ok=0 lr=3.78e-05 t=164s
+[staged] ep 6/12 phase=['early', 'head', 'mid'] tr=1.90M loss=0.12826 anchor=0.00380 val_raw=24.3970 (c 35.147 u 20.706 e 24.004) val_ema=24.4378 (c 35.374 u 20.793 e 24.030) euvp_lp=0.21605(ref 0.21517) euvp_ok=1 lp_ok=0 lr=3.18e-05 t=164s
+[staged] ep 7/12 phase=['early', 'head', 'mid'] tr=1.90M loss=0.12609 anchor=0.00294 val_raw=24.4275 (c 35.310 u 20.747 e 24.026) val_ema=24.4368 (c 35.377 u 20.775 e 24.030) euvp_lp=0.21596(ref 0.21517) euvp_ok=1 lp_ok=1 lr=2.55e-05 t=165s
+[staged] new best ep7 val_w=24.4368 -> runs/F_STAGED3/best.pt
+[staged] ep 8/12 phase=['early', 'head', 'mid'] tr=1.90M loss=0.12726 anchor=0.00286 val_raw=24.4255 (c 35.343 u 20.714 e 24.024) val_ema=24.4381 (c 35.382 u 20.769 e 24.032) euvp_lp=0.21587(ref 0.21517) euvp_ok=1 lp_ok=1 lr=1.92e-05 t=165s
+[staged] new best ep8 val_w=24.4381 -> runs/F_STAGED3/best.pt
+[staged] ep 9/12 phase=['early', 'head', 'mid'] tr=1.90M loss=0.12715 anchor=0.00276 val_raw=24.4298 (c 35.303 u 20.732 e 24.030) val_ema=24.4380 (c 35.390 u 20.756 e 24.032) euvp_lp=0.21580(ref 0.21517) euvp_ok=1 lp_ok=1 lr=1.33e-05 t=165s
+[staged] ep 10/12 phase=['early', 'head', 'mid'] tr=1.90M loss=0.12601 anchor=0.00261 val_raw=24.4314 (c 35.274 u 20.748 e 24.032) val_ema=24.4377 (c 35.369 u 20.754 e 24.033) euvp_lp=0.21575(ref 0.21517) euvp_ok=1 lp_ok=1 lr=8.18e-06 t=165s
+[staged] ep 11/12 phase=['early', 'head', 'mid'] tr=1.90M loss=0.12706 anchor=0.00231 val_raw=24.4317 (c 35.327 u 20.757 e 24.029) val_ema=24.4367 (c 35.360 u 20.756 e 24.032) euvp_lp=0.21573(ref 0.21517) euvp_ok=1 lp_ok=1 lr=4.28e-06 t=164s
+[staged] ep 12/12 phase=['early', 'head', 'mid'] tr=1.90M loss=0.12904 anchor=0.00248 val_raw=24.4332 (c 35.297 u 20.760 e 24.032) val_ema=24.4359 (c 35.346 u 20.758 e 24.032) euvp_lp=0.21571(ref 0.21517) euvp_ok=1 lp_ok=1 lr=1.83e-06 t=164s
+[staged] done 2307s best_ep=8 best_val=24.4381 (any_ep=5 any_val=24.4388)
+[model] FineSSM head ch=48 grid=16 state=16 expand=1 residual=False deg=True colour_op=full3x3 freq=False gate=False fadapter=False dcnres=off (inference returns J only)
+    [eval test] 100/1352 33s (0.33s/img)
+    [eval test] 200/1352 67s (0.33s/img)
+    [eval test] 300/1352 100s (0.33s/img)
+    [eval test] 400/1352 134s (0.33s/img)
+    [eval test] 500/1352 167s (0.33s/img)
+    [eval test] 600/1352 200s (0.33s/img)
+    [eval test] 700/1352 234s (0.33s/img)
+    [eval test] 800/1352 267s (0.33s/img)
+    [eval test] 900/1352 301s (0.33s/img)
+    [eval test] 1000/1352 337s (0.34s/img)
+    [eval test] 1100/1352 373s (0.34s/img)
+    [eval test] 1200/1352 427s (0.36s/img)
+    [eval test] 1300/1352 651s (0.50s/img)
+    [eval test] 1352/1352 808s (0.60s/img)
+[staged] TEST SUMMARY {"n": 1352, "psnr_pooled": 24.211515115608467, "psnr_weighted": 24.211515115608467, "psnr_groups": {"coral": 35.74113547487834, "uieb": 20.231136572222624, "euvp": 23.791886674713066}, "ssim_pooled": 0.8723945434717737, "ssim_weighted": 0.8723945434717737, "ssim_groups": {"coral": 0.9875790976189278, "uieb": 0.8565244962660115, "euvp": 0.8664137000692703}, "tag": "staged_unfreeze_best", "best_epoch": 8, "best_val_weighted_crop256": 24.438125361316768, "step0_val_weighted_crop256": 24.418904351245594, "step0_val_groups": {"coral": 35.366521312765876, "uieb": 20.848651832409118, "euvp": 24.00479906867532}, "best_epoch_any": 5, "best_val_any": 24.438820834676683, "euvp_floor_tol": 0.03, "best_euvp_floor_ok": true, "best_euvp_lpips_ok": true, "euvp_lpips_tol": 0.0008, "anchor_lpips_w": 0.2, "ref_val": {"per_group": {"coral": 35.04324565521658, "uieb": 20.42563711659292, "euvp": 24.02749251517929}, "weighted": 24.39332136273001, "pooled": 24.385173616324657, "n": 1352, "lpips_per_group": {"coral": 0.03284350369278699, "uieb": 0.1749471097012584, "euvp": 0.21517233913686096}, "lpips_pooled": 0.20267969830314347}, "mix": [0.06579739217652959, 0.8794383149448345, 0.05476429287863591], "anchor_w_by_gid": {"uieb": 0.0, "euvp": 0.6, "coral": 0.0}, "val_at_best_raw": 24.425511229598733, "val_at_best_ema": 24.438125361316768}
+[staged3] exit=0 2026-12-24 14:02:28

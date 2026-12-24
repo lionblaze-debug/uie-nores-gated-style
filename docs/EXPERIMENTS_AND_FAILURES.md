@@ -282,3 +282,56 @@ file is not released — `exports/p14.onnx` stays P14 pending a decision on the
 metric tradeoff. Artifacts: `results/p14_refit_v2/`,
 `scripts/refit_p14_on_v2.py`, `scripts/fullmetrics_refit_v2.py`,
 `scripts/eval_refit_val_tau.py`, `scripts/run_refit_*.sbatch`.
+
+## 13. EUVP-perceptual-protected retrain on the staged backbone (P14-refit-v3, job chain 5351775/5352103/5353677)
+
+Root-cause diagnosis of §12's metric regression: the EUVP losses already exist
+at the backbone output (refit-v2 vs P14, EUVP: base LPIPS +0.00171, UCIQE
+-0.00170, UIQM -0.00079, SSIM -0.00024, PSNR +0.020; TTA nearly identical),
+and EUVP opens the gate on only 10/1189 test images. Stricter gating or
+EUVP-weighted heads therefore cannot fix it; the backbone has to be protected.
+
+Recipe (`scripts/finetune_backbone_staged_v3.py`,
+`scripts/run_staged_unfreeze_v3_protect.sbatch`): start from `runs/F_STAGED2`,
+teacher anchor = `runs/F_nores`; 12 ep, phase ratio 2/3/7, LR 5e-5 / 2.5e-5 /
+1.25e-5 cosine to 1e-6; sampling as v2; on EUVP add L1 anchor 0.6 + LPIPS-Alex
+anchor 0.2 to the teacher; val selection keeps an epoch eligible only if EMA
+val EUVP PSNR is within 0.03 dB and EMA val EUVP LPIPS within 0.0008 of the
+teacher (EUVP LPIPS 0.21768 -> 0.21571 vs teacher 0.21517; gate passed from
+ep7, selected ep8 val weighted 24.4381). 52 min on a V100.
+
+Backbone-only 1352 test: 24.2115 (coral 35.741 / UIEB 20.231 / EUVP 23.792;
+SSIM 0.87239) vs v2 24.2131 / 35.790 / 20.383 / 23.779: EUVP +0.013 and SSIM
++0.00028 recovered, UIEB -0.152 given back. Backbone EUVP deltas vs P14:
+LPIPS +0.00171 -> +0.00028, SSIM -0.00024 -> +0.00019, UCIQE -0.00170 ->
+-0.00104, UIQM -0.00079 -> -0.00046; UIEB base PSNR +0.543 -> +0.391.
+
+Refit on the new backbone (job 5352103, cache 7930 s, 2h25m): base 24.2115 ->
+TTA 24.2363 -> style 24.29? -> gated **final 24.3642** (coral 37.565 / UIEB
+21.065 / EUVP 23.790; macro 27.4733; SSIM 0.87370; gate 5-seed acc ~0.981,
+open 167 = coral 74 / UIEB 82 / EUVP 11). Full 7 metrics (job 5353677) vs P14:
+
+| Metric | P14 | refit-v3 | Delta | 95% CI | verdict |
+| --- | ---: | ---: | ---: | --- | --- |
+| PSNR | 24.32994 | 24.36421 | +0.03427 | [+0.00745,+0.06318] | >0 but |Δ|<=0.05 tie |
+| SSIM | 0.87335 | 0.87370 | +0.00035 | [-0.00003,+0.00075] | tie |
+| LPIPS | 0.20615 | 0.20641 | +0.00026 | [-0.00017,+0.00067] | tie (fixed from +0.00134) |
+| Edge-PSNR | 22.92729 | 22.94760 | +0.02031 | [-0.00103,+0.04263] | tie |
+| GradSim | 0.98438 | 0.98439 | +0.00000 | [-0.00002,+0.00002] | tie |
+| UIQM | 0.41510 | 0.41455 | -0.00056 | [-0.00077,-0.00036] | worse |
+| UCIQE | 0.32437 | 0.32310 | -0.00127 | [-0.00153,-0.00100] | worse |
+
+Under the PSNR/macro rule refit-v3 ties P14 on weighted PSNR (|Δ| <= 0.05 dB)
+and edges macro by +0.0079, but LPIPS/SSIM are now ties while UIQM/UCIQE are
+still worse (EUVP closed subset UCIQE -0.00108 from the backbone, UIEB style
+heads UCIQE -0.0046), so it is still not uniformly non-inferior and the ONNX
+was not re-released.
+
+Zero-training alternative: gate-routed hybrid (refit-v2 final where its gate
+opens, P14/NORES TTA otherwise; `results/p14_refit_v2/hybrid_routing.json`)
+scores weighted 24.35155 (+0.0216 [-0.0011,+0.0461] vs P14, tie), macro
+27.5256, and is non-worse on all 7 metrics (6 ties, GradSim better) - but it
+holds two backbones. Artifacts: `results/p14_refit_v3/`,
+`results/backbone_staged/staged3/`, `scripts/finetune_backbone_staged_v3.py`,
+`scripts/run_staged_unfreeze_v3_protect.sbatch`, `scripts/run_refit_p14_v3.sbatch`,
+`scripts/run_refit_fullmetrics_v3.sbatch`.

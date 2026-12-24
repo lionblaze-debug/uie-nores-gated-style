@@ -1,0 +1,33 @@
+[p14fm3] start 2026-12-24 16:33:42 host=g0020 gpu=Tesla V100-SXM2-16GB
+[fm] loading cache results_E/refit_cache_staged3.pt
+[fm] cache loaded test=1352 (48s)
+Setting up [LPIPS] perceptual loss: trunk [alex], v[0.1], spatial [off]
+/home/liuziang/project/ARC-Depth/venv/lib64/python3.9/site-packages/torchvision/models/_utils.py:208: UserWarning: The parameter 'pretrained' is deprecated since 0.13 and may be removed in the future, please use 'weights' instead.
+  warnings.warn(
+/home/liuziang/project/ARC-Depth/venv/lib64/python3.9/site-packages/torchvision/models/_utils.py:223: UserWarning: Arguments other than a weight enum or `None` for 'weights' are deprecated since 0.13 and may be removed in the future. The current behavior is equivalent to passing `weights=AlexNet_Weights.IMAGENET1K_V1`. You can also use `weights=AlexNet_Weights.DEFAULT` to get the most up-to-date weights.
+  warnings.warn(msg)
+Loading model from: /home/liuziang/project/ARC-Depth/venv/lib64/python3.9/site-packages/lpips/weights/v0.1/alex.pth
+  [fm] 100/1352 70s eta 880s
+  [fm] 200/1352 79s eta 453s
+  [fm] 300/1352 87s eta 306s
+  [fm] 400/1352 96s eta 227s
+  [fm] 500/1352 104s eta 177s
+  [fm] 600/1352 112s eta 141s
+  [fm] 700/1352 121s eta 113s
+  [fm] 800/1352 129s eta 89s
+  [fm] 900/1352 137s eta 69s
+  [fm] 1000/1352 147s eta 52s
+  [fm] 1100/1352 156s eta 36s
+  [fm] 1200/1352 171s eta 22s
+  [fm] 1300/1352 233s eta 9s
+  [fm] 1352/1352 277s eta 0s
+[fm] psnr      base=24.21152 tta=24.23634 final=24.36421 d(base)=+0.15269 CI=[+0.11043,+0.19312] p=0.0000 groups={'coral': 37.5651, 'uieb': 21.0652, 'euvp': 23.7896}
+[fm] ssim      base=0.87239 tta=0.87279 final=0.87370 d(base)=+0.00131 CI=[+0.00076,+0.00188] p=0.0000 groups={'coral': 0.9886, 'uieb': 0.8731, 'euvp': 0.8666}
+[fm] lpips     base=0.20726 tta=0.20756 final=0.20641 d(base)=-0.00085 CI=[-0.00147,-0.00028] p=0.0039 groups={'coral': 0.0151, 'uieb': 0.1763, 'euvp': 0.2206}
+[fm] edge_psnr base=22.83156 tta=22.85521 final=22.94760 d(base)=+0.11604 CI=[+0.07592,+0.15484] p=0.0000 groups={'coral': 34.4978, 'uieb': 20.7151, 'euvp': 22.3959}
+[fm] grad_sim  base=0.98432 tta=0.98438 final=0.98439 d(base)=+0.00007 CI=[+0.00005,+0.00008] p=0.0000 groups={'coral': 0.9993, 'uieb': 0.9927, 'euvp': 0.9828}
+[fm] uiqm      base=0.41261 tta=0.41258 final=0.41455 d(base)=+0.00194 CI=[+0.00157,+0.00233] p=0.0000 groups={'coral': 0.4171, 'uieb': 0.2831, 'euvp': 0.4242}
+[fm] uciqe     base=0.32211 tta=0.32198 final=0.32310 d(base)=+0.00100 CI=[+0.00068,+0.00131] p=0.0000 groups={'coral': 0.2873, 'uieb': 0.3413, 'euvp': 0.324}
+[fm] saved results_E/p14_refit_v3_fullmetrics.npz
+[fm] saved results_E/p14_refit_v3_fullmetrics.json (286s)
+[p14fm3] exit=0 2026-12-24 16:39:02
